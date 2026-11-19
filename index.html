@@ -2,9 +2,67 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MultiThread — Narrative merge studio</title><link rel="stylesheet" href="/style.css"></head>
 <body>
-<header><a class="brand" href="/" aria-label="MultiThread home"><span class="brand-icon">⋈</span> MultiThread<span class="brand-tag">STORY LAB</span></a><span class="demo-label"><i></i> Interactive research prototype</span><button id="reset" class="quiet">Reset example ↺</button></header>
+<header><a class="brand" href="/" aria-label="MultiThread home"><span class="brand-icon">⋈</span> MultiThread<span class="brand-tag">STORY LAB</span></a><span class="demo-label"><i></i> Interactive research prototype</span><a class="quiet" href="/research.html">批量研究 ↗</a><button id="reset" class="quiet">Reset example ↺</button></header>
 <main>
 <div class="intro"><div><div class="eyebrow">THE LABORATORY / SCENE 03</div><h1>Every choice leaves a thread.</h1><p>Explore the story, follow its branches, and see what each choice carries forward.</p></div><span class="sample-badge">01 <span> / </span> KEY OWNERSHIP</span></div>
+<section class="import-studio" id="twine-workbench" aria-labelledby="twine-wb-title">
+<div class="eyebrow">TWINE M1 WORKBENCH · RUNS LOCALLY IN YOUR BROWSER</div><h2 id="twine-wb-title">Inspect choice roles, persistent consequences &amp; dead states</h2>
+<p>Paste Twee 3 or Twine 2 HTML (or load a walkthrough) to classify each choice point, trace where state is set and read after merges, flag dead variables, and compare against the 35-work Twine corpus. No downloaded code is executed and no prose leaves your browser.</p>
+<div class="import-actions"><label>Twine HTML / Twee file <input id="m1-wb-file" type="file" accept=".html,.htm,.twee,.tw,.txt"></label><button id="m1-wb-demo-persistent">Walkthrough 1: Persistent state</button><button id="m1-wb-demo-exploration">Walkthrough 2: Exploration hub</button><button id="m1-wb-demo-deadstate">Walkthrough 3: Dead state</button></div>
+<label for="m1-wb-source">Twine 2 HTML or Twee 3 source</label><textarea id="m1-wb-source" spellcheck="false" rows="6"></textarea>
+<div class="import-actions"><button id="m1-wb-run" class="primary">Analyze Twine source</button><button id="m1-wb-export-json" disabled>Export JSON report</button><button id="m1-wb-export-md" disabled>Export Markdown report</button></div>
+<p id="m1-wb-status" role="status">Loading walkthrough…</p>
+<div id="m1-wb-baseline" class="muted"></div>
+<div id="m1-wb-dead"></div>
+<div class="map-legend"><span><i style="background:#d97706;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px"></i>Exploration return</span><span><i style="background:#0f766e;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px"></i>Converging</span><span><i style="background:#7c3aed;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px"></i>Diverging</span><span><i style="background:#2563eb;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px"></i>Same-target state</span><span><i style="background:#6b7280;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px"></i>Customization / Meta</span></div>
+<div class="corpus-columns"><div class="canvas-wrap"><svg id="m1-workbench-svg" aria-label="Role-colored Twine choice graph"></svg></div><aside id="m1-workbench-inspector" class="scene-inspector" aria-live="polite"></aside></div>
+<div id="m1-wb-compare" class="corpus-method"><h3>Compare to corpus (descriptive reference)</h3><p id="m1-wb-compare-warn" class="import-warning" hidden></p><div class="corpus-table-wrap"><table class="corpus-table"><thead><tr><th>Pattern / metric</th><th>Your story</th><th>Corpus distribution &amp; percentile</th><th>Validation label</th></tr></thead><tbody id="m1-wb-compare-body"></tbody></table></div></div>
+<details class="corpus-method"><summary>Query M2 corpus data layer (deterministic spec builder)</summary>
+<p class="muted">External/local LLM provider is OFF by default (uses deterministic local rule parser). When enabled, only the instruction text + schema whitelist is sent; story prose is never sent.</p>
+<div class="import-actions"><label><input id="m2-nl-use-llm" type="checkbox"> Use local LM Studio (Qwen)</label><label>URL <input id="m2-nl-url" value="http://localhost:1234/v1/chat/completions" size="34"></label><label>Model <input id="m2-nl-model" value="qwen/qwen3.6-35b-a3b" size="22"></label></div>
+<div class="import-actions"><label>Instruction <input id="m2-nl-input" size="48" placeholder="e.g. median read delay for analyzable choice points by genre"></label><button id="m2-nl-translate">Translate to spec</button></div>
+<p id="m2-nl-status" class="muted"></p>
+<div class="import-actions">
+<label>Unit <select id="m2-q-unit"><option value="choice_point" selected>choice_point</option><option value="work">work</option></select></label>
+<label>Filter field <select id="m2-q-f1-field"><option value="coverage" selected>coverage</option><option value="role">role</option><option value="consequence_class">consequence_class</option><option value="genre">genre</option><option value="engine">engine</option><option value="size_band">size_band</option></select></label>
+<label>Op <select id="m2-q-f1-op"><option value="eq" selected>eq</option><option value="neq">neq</option><option value="lte">lte</option><option value="gte">gte</option></select></label>
+<label>Value <input id="m2-q-f1-val" value="analyzable" size="14"></label>
+<label>Group by <select id="m2-q-groupby"><option value="genre" selected>genre</option><option value="engine">engine</option><option value="size_band">size_band</option><option value="role">role</option><option value="">none</option></select></label>
+<label>Metric <select id="m2-q-metric"><option value="median" selected>median</option><option value="mean">mean</option><option value="rate">rate</option><option value="count">count</option></select></label>
+<label>Metric field <select id="m2-q-mfield"><option value="set_to_first_read_dist" selected>set_to_first_read_dist</option><option value="merge_distance">merge_distance</option><option value="depth_from_start">depth_from_start</option><option value="read_within_K">read_within_K</option><option value="exploration_rate">exploration_rate</option><option value="persistence_rate">persistence_rate</option><option value="dead_state_rate">dead_state_rate</option></select></label>
+</div>
+<label for="m2-q-spec">Validated JSON query spec</label><textarea id="m2-q-spec" spellcheck="false" rows="5"></textarea>
+<div class="import-actions"><button id="m2-q-run" class="secondary">Run query</button><button id="m2-q-export" disabled>Export query JSON</button></div>
+<p id="m2-q-status" role="status"></p>
+<pre id="m2-q-summary" class="muted"></pre>
+<div class="corpus-table-wrap"><table class="corpus-table"><thead><tr><th>Group</th><th>Works</th><th>Rows</th><th>Estimate</th><th>95% CI</th><th>Label</th></tr></thead><tbody id="m2-q-tbody"></tbody></table></div>
+</details>
+</section>
+<section class="corpus-studio" aria-labelledby="corpus-title">
+<div class="eyebrow">REAL STORIES / EXPLORATORY PILOT</div><h2 id="corpus-title">What happens when paths meet?</h2>
+<p>Read five small story extracts from the BRANCHES research corpus. Compare choice text, the paths it opens, and the passages where those paths may meet again.</p>
+<p id="corpus-status" role="status">Loading the short-story pilot…</p>
+<details class="corpus-method"><summary>How we measure length and what this pilot can tell us</summary>
+<p>Provisional bands use extracted body words across all reachable passages: short ≤2,500; medium 2,501–10,000; long &gt;10,000. These are working thresholds, not established literary definitions. Choice-label words are reported separately. Formatting tags are removed; whitespace and Unicode word tokens define the count. Speakers are not counted.</p>
+<p>Length along a route is a separate measure: we enumerate acyclic paths from start to observed graph sinks, stopping after 5,000 visits. The median is over distinct passage paths, not player choices or observed play. Conditions and call/return logic are not executed. A graph sink is not necessarily an authored ending. Missing edges, extracted code, and omitted fall-through links can affect all measures.</p>
+<p>This is a convenience sample of short extracts, including unfinished prototypes and one Russian-language example. It cannot establish differences between short, medium, and long stories. Regions show possible reconvergence through shortest paths, not proof that every route reconverges or that choices lose their meaning. Source text and graph rows are available for checking each candidate.</p>
+</details>
+<div class="corpus-actions"><label>Length band <select id="corpus-band" disabled><option>All</option><option selected>Short</option><option>Medium</option><option>Long</option></select></label><button id="corpus-download" disabled>Download analysis JSON</button></div>
+<div class="corpus-table-wrap"><table class="corpus-table"><caption>Pilot extracts, ordered by extracted body words</caption><thead><tr><th>Story extract</th><th>Band</th><th>Body words</th><th>Passages</th><th>Choice passages</th><th>Rejoin candidates</th></tr></thead><tbody id="corpus-table-body"></tbody></table></div>
+<p id="corpus-empty" hidden>No stories in this band yet. Only the short-extract pilot has been loaded.</p>
+<div class="corpus-actions"><label>Read a story <select id="corpus-story" disabled></select></label></div>
+<div id="corpus-meta"></div>
+<div class="corpus-columns"><section><h3>Compare a branch and rejoin</h3><label for="corpus-region-select">Candidate region</label><select id="corpus-region-select" disabled></select><div id="corpus-region"></div></section><section><h3>Read the source passages</h3><label for="corpus-passage">Passage</label><select id="corpus-passage"></select><div id="corpus-reader"></div></section></div>
+</section>
+<section class="import-studio" aria-labelledby="import-title">
+<div class="eyebrow">BRING YOUR OWN STORY</div><h2 id="import-title">Import and inspect a merge</h2>
+<p>Upload or paste a JSON story with passages, links, declared facts, and merge requirements. Analysis cites the last declaration on each incoming route; it does not infer facts from prose.</p>
+<div class="import-actions"><label>Story file <input id="import-file" type="file" accept=".json,application/json"></label><button id="import-template">Download example</button><button id="import-example">Load example</button></div>
+<details><summary>JSON format and limits</summary><p>Each passage has a unique id, text, and links (destination ids). Optional facts set named values; optional requires declare expected incoming values. Values may be strings, numbers, or booleans. Facts apply after requirements. Only unconditional links are supported. Maximum 100 passages and 1 MB. Cycles are skipped; exploration is capped at 500 passage visits. This importer does not read Twee or generate repairs.</p></details>
+<label for="import-source">Story JSON</label><textarea id="import-source" spellcheck="false" placeholder='{"start":"Start","passages":[{"id":"Start","text":"A beginning","links":[]}]}'></textarea>
+<div class="import-actions"><button id="import-load" class="secondary">Import pasted story</button><label>Inspect passage <select id="import-target" disabled aria-label="Imported passage"></select></label><button id="import-export" disabled>Export imported JSON</button></div>
+<p id="import-status" role="status">Choose a file or load the example to begin. Imported stories stay in this workspace; the sample map below remains available.</p>
+<div id="import-report" aria-live="polite"></div></section>
 <section class="story-map-section" aria-labelledby="map-title">
 <div class="map-heading"><div><span class="eyebrow">THE STORY, CONNECTED</span><h2 id="map-title">Follow the threads</h2></div><p>Choose a scene to read it. Follow a connection to walk the story.</p><button id="journey-restart" class="quiet">↺ Back to the beginning</button></div>
 <div class="map-shell"><div class="map-main"><div class="map-toolbar"><div class="map-filters" role="group" aria-label="Highlight story path"><button data-map-path="all" aria-pressed="true">All threads</button><button data-map-path="maya" aria-pressed="false"><i class="dot-maya"></i>Trust Maya</button><button data-map-path="player" aria-pressed="false"><i class="dot-player"></i>Keep control</button></div><label class="dependency-toggle"><input id="show-dependencies" type="checkbox"> Show fact dependencies</label></div>
@@ -26,4 +84,4 @@
 <label class="field-label" for="strategy">REPAIR APPROACH</label><select id="strategy"><option value="conditional">Shared scene + conditional text</option><option value="separate">Keep separate continuations</option></select><p class="hint" id="strategy-hint">Keep the setting shared; let the action follow each history.</p><button id="repair" class="secondary">Suggest a repair <span>→</span></button><p class="hint">Sample repair replaces your passage with a fixed template.</p></div></section>
 <section class="panel preview"><div class="panel-heading"><span class="step">03</span><h2>Read the result</h2><span class="count">Path preview</span></div><div class="preview-body"><div class="tabs" role="tablist" aria-label="Preview history"><button role="tab" aria-selected="true" id="tab-maya" data-path="maya">A · Trust Maya</button><button role="tab" aria-selected="false" id="tab-player" data-path="player">B · Keep control</button></div><div class="story-paper"><div class="eyebrow">THE LABORATORY</div><h3>At the threshold</h3><div id="preview-text" role="tabpanel" aria-live="polite"></div><div class="paper-rule"></div><span class="end-mark">✧</span></div><div id="result-note" class="result-note"></div><button id="export" class="export">↓ Export Twee <span>SugarCube 2</span></button><p class="hint">Import the .twee file into Twine to continue authoring.</p></div></section>
 </div><footer><span><strong>Designed for author decisions.</strong> Every suggested repair stays yours to accept or revise.</span><span>Sample-specific rules & templates · No model connected</span></footer>
-</main><script type="module" src="/app.js"></script></body></html>
+</main><script type="module" src="/app.js"></script><script type="module" src="/import-ui.js"></script><script type="module" src="/corpus-ui.js"></script><script type="module" src="/twine-m1-ui.js"></script><script type="module" src="/m2-query-ui.js"></script></body></html>

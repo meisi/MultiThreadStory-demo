@@ -1,0 +1,923 @@
+{
+  "script_version": "m2-patterns-3.0",
+  "input_hashes": {
+    "choice_points_jsonl": "1d85c3950b5c56affb04eb13570c0b2a9795a8a5d4502753a66162cc76a82d80",
+    "works_json": "3559ebc8a5ebc36639347061c7869224985cdc70db8367b333e7a81b9b73b30f",
+    "path_samples_jsonl": "15ad42fbab6e76d5f77b51180580e80a71beedf119c672413ab5c69258b699c2"
+  },
+  "seed": 20261117,
+  "K": 25,
+  "n_works": 35,
+  "n_choice_points": 1674,
+  "patterns": [
+    {
+      "id": "P1_read_delay",
+      "name": "Post-merge read delay vs. multi-read-min K-window permutation baseline",
+      "tested": true,
+      "null_value": 0.0,
+      "null_justification": "Compares observed first-read delay against min of m random reads (m = observed distinct read passages in K<=25) within the same K-window; expected delta under random placement is 0.0.",
+      "n_works": 20,
+      "n_works_excluded": 15,
+      "works_excluded": {
+        "1augrnmhob9xrmzd": "no_analyzable_persisting_choices",
+        "25n7s5glgkhz1gp2": "no_analyzable_persisting_choices",
+        "2p9vttogr2hm4v3h": "no_analyzable_persisting_choices",
+        "gj9pqvbisn6i5byx": "no_analyzable_persisting_choices",
+        "gp5q0wgrb2vvdg1c": "no_analyzable_persisting_choices",
+        "grmj2pkmo37x3fzs": "no_analyzable_persisting_choices",
+        "ic91gyl2wjqjlln": "no_analyzable_persisting_choices",
+        "inn5ebyt5oj6tcoe": "no_analyzable_persisting_choices",
+        "koki7eafawl1wst5": "no_analyzable_persisting_choices",
+        "n7k9ifncyz4acceb": "no_analyzable_persisting_choices",
+        "pwrb879h4ucu4x59": "no_analyzable_persisting_choices",
+        "rh69aufl9felo8y3": "no_analyzable_persisting_choices",
+        "u2yfmhhj04vtsbep": "no_analyzable_persisting_choices",
+        "v7pnzwavws874ka7": "no_analyzable_persisting_choices",
+        "xbam12q1k8h8jfzd": "no_analyzable_persisting_choices"
+      },
+      "inclusion_by_stratum": {
+        "engine": {
+          "chapbook": {
+            "included": 2,
+            "excluded": 0,
+            "excluded_share": 0.0,
+            "excluded_over_50pct": false
+          },
+          "harlowe": {
+            "included": 13,
+            "excluded": 8,
+            "excluded_share": 0.38095238095238093,
+            "excluded_over_50pct": false
+          },
+          "other": {
+            "included": 1,
+            "excluded": 3,
+            "excluded_share": 0.75,
+            "excluded_over_50pct": true
+          },
+          "sugarcube": {
+            "included": 4,
+            "excluded": 4,
+            "excluded_share": 0.5,
+            "excluded_over_50pct": false
+          }
+        },
+        "genre": {
+          "mixed": {
+            "included": 1,
+            "excluded": 0,
+            "excluded_share": 0.0,
+            "excluded_over_50pct": false
+          },
+          "romance": {
+            "included": 3,
+            "excluded": 7,
+            "excluded_share": 0.7,
+            "excluded_over_50pct": true
+          },
+          "sci-fi": {
+            "included": 2,
+            "excluded": 5,
+            "excluded_share": 0.7142857142857143,
+            "excluded_over_50pct": true
+          },
+          "suspense": {
+            "included": 14,
+            "excluded": 3,
+            "excluded_share": 0.17647058823529413,
+            "excluded_over_50pct": false
+          }
+        },
+        "size_band": {
+          "Long": {
+            "included": 11,
+            "excluded": 4,
+            "excluded_share": 0.26666666666666666,
+            "excluded_over_50pct": false
+          },
+          "Medium": {
+            "included": 6,
+            "excluded": 5,
+            "excluded_share": 0.45454545454545453,
+            "excluded_over_50pct": false
+          },
+          "Short": {
+            "included": 3,
+            "excluded": 6,
+            "excluded_share": 0.6666666666666666,
+            "excluded_over_50pct": true
+          }
+        }
+      },
+      "skewed_strata_over_50pct_excluded": [
+        "engine=other (3/4)",
+        "genre=romance (7/10)",
+        "genre=sci-fi (5/7)",
+        "size_band=Short (6/9)"
+      ],
+      "scope_caveat": "Included works (n=20) are mostly harlowe (13/20) and suspense (14/20). >50% excluded in: engine=other (3/4), genre=romance (7/10), genre=sci-fi (5/7), size_band=Short (6/9).",
+      "estimate": -0.6971696638224899,
+      "ci95": [
+        -1.5293428697207585,
+        0.11778747942546584
+      ],
+      "p_value": 0.1115,
+      "q_value": 0.3345,
+      "heldout_cv": {
+        "folds_evaluated": 100,
+        "same_direction_rate": 0.83,
+        "discovery_mean": -0.6971696638224898,
+        "heldout_mean": -0.69716966382249
+      },
+      "replication_label": "not_replicated",
+      "label_basis": {
+        "n_works_ge_8": true,
+        "ci_excludes_null": false,
+        "heldout_same_direction": true,
+        "bh_q_lt_0_05": false
+      },
+      "work_values": {
+        "3qkj39w2kk7rp7bo": -0.012363636363636354,
+        "48fza3orqfuo5k5b": -0.5163333333333333,
+        "7z1twdzm6ovz4hbc": -0.25216666666666665,
+        "8esrykyxn81ghbka": -2.317454545454545,
+        "bvpfkjeawcewjomk": 4.056071428571429,
+        "fpd03vud4z28qegt": 0.7258333333333336,
+        "gm0bta4s5j0pzbt2": -2.9045,
+        "htxgxs184utyqvvn": -2.595583333333334,
+        "j8cxm372cv1hqir6": -1.9312,
+        "l8tr8m9tlkgix1sk": 0.492,
+        "lfq8h9dg5zyp2pl8": 1.2685,
+        "mfvcyfbad9n4j4gd": 1.0133333333333328,
+        "namvy6r1sotkyznu": -0.7853000000000003,
+        "o3cdvqqrq89a1ph5": -1.3481515151515158,
+        "pmgkqufr0w5dxika": -0.7435555555555542,
+        "rq150gkem19z87ux": -2.279000000000001,
+        "sz9u6q8sj6yhb6x7": -5.206516666666667,
+        "vgl3gdu4a62k3yp": 0.19733333333333325,
+        "wkxx43787o66iilc": 0.13438518518518494,
+        "zlw8or2nlhy8h080": -0.9387246376811589
+      },
+      "extra": {
+        "descriptive_primary": {
+          "corpus_median_of_medians": 1.0,
+          "corpus_mean_share_le_3": 0.7283870133672505,
+          "by_work": {
+            "3qkj39w2kk7rp7bo": {
+              "median": 0.0,
+              "iqr": 0.0,
+              "share_le_3": 0.9834710743801653,
+              "n_choices": 121
+            },
+            "48fza3orqfuo5k5b": {
+              "median": 0.0,
+              "iqr": 0.0,
+              "share_le_3": 1.0,
+              "n_choices": 15
+            },
+            "7z1twdzm6ovz4hbc": {
+              "median": 0.0,
+              "iqr": 0.0,
+              "share_le_3": 1.0,
+              "n_choices": 6
+            },
+            "8esrykyxn81ghbka": {
+              "median": 1.0,
+              "iqr": 2.0,
+              "share_le_3": 0.9090909090909091,
+              "n_choices": 22
+            },
+            "bvpfkjeawcewjomk": {
+              "median": 5.5,
+              "iqr": 8.0,
+              "share_le_3": 0.35714285714285715,
+              "n_choices": 14
+            },
+            "fpd03vud4z28qegt": {
+              "median": 2.5,
+              "iqr": 3.75,
+              "share_le_3": 0.5,
+              "n_choices": 6
+            },
+            "gm0bta4s5j0pzbt2": {
+              "median": 0.5,
+              "iqr": 0.5,
+              "share_le_3": 1.0,
+              "n_choices": 2
+            },
+            "htxgxs184utyqvvn": {
+              "median": 2.0,
+              "iqr": 7.5,
+              "share_le_3": 0.6666666666666666,
+              "n_choices": 24
+            },
+            "j8cxm372cv1hqir6": {
+              "median": 1.0,
+              "iqr": 1.0,
+              "share_le_3": 0.8,
+              "n_choices": 5
+            },
+            "l8tr8m9tlkgix1sk": {
+              "median": 1.0,
+              "iqr": 1.0,
+              "share_le_3": 1.0,
+              "n_choices": 2
+            },
+            "lfq8h9dg5zyp2pl8": {
+              "median": 3.5,
+              "iqr": 1.5,
+              "share_le_3": 0.5,
+              "n_choices": 4
+            },
+            "mfvcyfbad9n4j4gd": {
+              "median": 4.0,
+              "iqr": 5.0,
+              "share_le_3": 0.4,
+              "n_choices": 45
+            },
+            "namvy6r1sotkyznu": {
+              "median": 0.5,
+              "iqr": 6.5,
+              "share_le_3": 0.7,
+              "n_choices": 10
+            },
+            "o3cdvqqrq89a1ph5": {
+              "median": 1.0,
+              "iqr": 6.0,
+              "share_le_3": 0.6666666666666666,
+              "n_choices": 33
+            },
+            "pmgkqufr0w5dxika": {
+              "median": 12.0,
+              "iqr": 12.0,
+              "share_le_3": 0.2222222222222222,
+              "n_choices": 9
+            },
+            "rq150gkem19z87ux": {
+              "median": 2.0,
+              "iqr": 4.0,
+              "share_le_3": 0.5555555555555556,
+              "n_choices": 9
+            },
+            "sz9u6q8sj6yhb6x7": {
+              "median": 0.0,
+              "iqr": 0.0,
+              "share_le_3": 0.9333333333333333,
+              "n_choices": 60
+            },
+            "vgl3gdu4a62k3yp": {
+              "median": 0.0,
+              "iqr": 1.0,
+              "share_le_3": 1.0,
+              "n_choices": 3
+            },
+            "wkxx43787o66iilc": {
+              "median": 3.0,
+              "iqr": 5.0,
+              "share_le_3": 0.5185185185185185,
+              "n_choices": 135
+            },
+            "zlw8or2nlhy8h080": {
+              "median": 0.0,
+              "iqr": 2.0,
+              "share_le_3": 0.855072463768116,
+              "n_choices": 69
+            }
+          }
+        },
+        "v2_single_read_baseline_sensitivity": {
+          "estimate": -4.410768504404577,
+          "ci95": [
+            -6.066800461811437,
+            -2.890412682901146
+          ]
+        }
+      },
+      "v2_replication_label": "replicated",
+      "label_changed_from_v2": true
+    },
+    {
+      "id": "P2_position_profile",
+      "name": "Early vs. late exploration-return asymmetry",
+      "tested": true,
+      "null_value": 0.0,
+      "null_justification": "Signed difference (Q1 - Q5) in [-1, 1] is symmetric around 0.0 (not a boundary null); valid two-sided comparison.",
+      "n_works": 11,
+      "n_works_excluded": 24,
+      "works_excluded": {
+        "25n7s5glgkhz1gp2": "empty_q1_or_q5_or_no_sink",
+        "2p9vttogr2hm4v3h": "no_analyzable_choices",
+        "3qkj39w2kk7rp7bo": "empty_q1_or_q5_or_no_sink",
+        "48fza3orqfuo5k5b": "empty_q1_or_q5_or_no_sink",
+        "7z1twdzm6ovz4hbc": "empty_q1_or_q5_or_no_sink",
+        "8esrykyxn81ghbka": "empty_q1_or_q5_or_no_sink",
+        "bvpfkjeawcewjomk": "empty_q1_or_q5_or_no_sink",
+        "gj9pqvbisn6i5byx": "empty_q1_or_q5_or_no_sink",
+        "ic91gyl2wjqjlln": "empty_q1_or_q5_or_no_sink",
+        "inn5ebyt5oj6tcoe": "empty_q1_or_q5_or_no_sink",
+        "j8cxm372cv1hqir6": "empty_q1_or_q5_or_no_sink",
+        "koki7eafawl1wst5": "empty_q1_or_q5_or_no_sink",
+        "l8tr8m9tlkgix1sk": "empty_q1_or_q5_or_no_sink",
+        "lfq8h9dg5zyp2pl8": "empty_q1_or_q5_or_no_sink",
+        "n7k9ifncyz4acceb": "empty_q1_or_q5_or_no_sink",
+        "pmgkqufr0w5dxika": "empty_q1_or_q5_or_no_sink",
+        "pwrb879h4ucu4x59": "no_analyzable_choices",
+        "rh69aufl9felo8y3": "empty_q1_or_q5_or_no_sink",
+        "rq150gkem19z87ux": "empty_q1_or_q5_or_no_sink",
+        "u2yfmhhj04vtsbep": "empty_q1_or_q5_or_no_sink",
+        "v7pnzwavws874ka7": "empty_q1_or_q5_or_no_sink",
+        "vgl3gdu4a62k3yp": "empty_q1_or_q5_or_no_sink",
+        "wkxx43787o66iilc": "empty_q1_or_q5_or_no_sink",
+        "zlw8or2nlhy8h080": "empty_q1_or_q5_or_no_sink"
+      },
+      "inclusion_by_stratum": {
+        "engine": {
+          "chapbook": {
+            "included": 0,
+            "excluded": 2,
+            "excluded_share": 1.0,
+            "excluded_over_50pct": true
+          },
+          "harlowe": {
+            "included": 8,
+            "excluded": 13,
+            "excluded_share": 0.6190476190476191,
+            "excluded_over_50pct": true
+          },
+          "other": {
+            "included": 1,
+            "excluded": 3,
+            "excluded_share": 0.75,
+            "excluded_over_50pct": true
+          },
+          "sugarcube": {
+            "included": 2,
+            "excluded": 6,
+            "excluded_share": 0.75,
+            "excluded_over_50pct": true
+          }
+        },
+        "genre": {
+          "mixed": {
+            "included": 0,
+            "excluded": 1,
+            "excluded_share": 1.0,
+            "excluded_over_50pct": true
+          },
+          "romance": {
+            "included": 3,
+            "excluded": 7,
+            "excluded_share": 0.7,
+            "excluded_over_50pct": true
+          },
+          "sci-fi": {
+            "included": 4,
+            "excluded": 3,
+            "excluded_share": 0.42857142857142855,
+            "excluded_over_50pct": false
+          },
+          "suspense": {
+            "included": 4,
+            "excluded": 13,
+            "excluded_share": 0.7647058823529411,
+            "excluded_over_50pct": true
+          }
+        },
+        "size_band": {
+          "Long": {
+            "included": 7,
+            "excluded": 8,
+            "excluded_share": 0.5333333333333333,
+            "excluded_over_50pct": true
+          },
+          "Medium": {
+            "included": 3,
+            "excluded": 8,
+            "excluded_share": 0.7272727272727273,
+            "excluded_over_50pct": true
+          },
+          "Short": {
+            "included": 1,
+            "excluded": 8,
+            "excluded_share": 0.8888888888888888,
+            "excluded_over_50pct": true
+          }
+        }
+      },
+      "skewed_strata_over_50pct_excluded": [
+        "engine=chapbook (2/2)",
+        "engine=harlowe (13/21)",
+        "engine=other (3/4)",
+        "engine=sugarcube (6/8)",
+        "genre=mixed (1/1)",
+        "genre=romance (7/10)",
+        "genre=suspense (13/17)",
+        "size_band=Long (8/15)",
+        "size_band=Medium (8/11)",
+        "size_band=Short (8/9)"
+      ],
+      "scope_caveat": "Included works (n=11) are mostly harlowe (8/11) and sci-fi (4/11). >50% excluded in: engine=chapbook (2/2), engine=harlowe (13/21), engine=other (3/4), engine=sugarcube (6/8), genre=mixed (1/1), genre=romance (7/10), genre=suspense (13/17), size_band=Long (8/15), size_band=Medium (8/11), size_band=Short (8/9).",
+      "estimate": 0.011336687028386631,
+      "ci95": [
+        -0.09917355371900825,
+        0.15348544735896513
+      ],
+      "p_value": 1.0,
+      "q_value": 1.0,
+      "heldout_cv": {
+        "folds_evaluated": 100,
+        "same_direction_rate": 0.0,
+        "discovery_mean": 0.011175834431269205,
+        "heldout_mean": 0.009406455862977598
+      },
+      "replication_label": "not_replicated",
+      "label_basis": {
+        "n_works_ge_8": true,
+        "ci_excludes_null": false,
+        "heldout_same_direction": false,
+        "bh_q_lt_0_05": false
+      },
+      "work_values": {
+        "1augrnmhob9xrmzd": 0.0,
+        "fpd03vud4z28qegt": 0.0,
+        "gm0bta4s5j0pzbt2": 0.0,
+        "gp5q0wgrb2vvdg1c": 0.6,
+        "grmj2pkmo37x3fzs": -0.043478260869565216,
+        "htxgxs184utyqvvn": 0.0,
+        "mfvcyfbad9n4j4gd": -0.06818181818181818,
+        "namvy6r1sotkyznu": 0.0,
+        "o3cdvqqrq89a1ph5": -0.36363636363636365,
+        "sz9u6q8sj6yhb6x7": 0.0,
+        "xbam12q1k8h8jfzd": 0.0
+      },
+      "extra": {},
+      "v2_replication_label": "not_replicated",
+      "label_changed_from_v2": false
+    },
+    {
+      "id": "P3_role_motifs",
+      "name": "Role bigram enrichment along sampled paths",
+      "tested": true,
+      "null_value": 0.0,
+      "null_justification": "log2(observed / expected) under 1,000 within-work role shuffles is symmetric around 0.0 (enrichment = 1.0).",
+      "n_works": 19,
+      "n_works_excluded": 16,
+      "works_excluded": {
+        "1augrnmhob9xrmzd": "no_valid_walks_len_ge_2",
+        "2p9vttogr2hm4v3h": "no_analyzable_choices",
+        "fpd03vud4z28qegt": "no_valid_walks_len_ge_2",
+        "gj9pqvbisn6i5byx": "no_valid_walks_len_ge_2",
+        "ic91gyl2wjqjlln": "no_valid_walks_len_ge_2",
+        "koki7eafawl1wst5": "no_valid_walks_len_ge_2",
+        "l8tr8m9tlkgix1sk": "no_valid_walks_len_ge_2",
+        "n7k9ifncyz4acceb": "no_valid_walks_len_ge_2",
+        "namvy6r1sotkyznu": "no_valid_walks_len_ge_2",
+        "pmgkqufr0w5dxika": "no_valid_walks_len_ge_2",
+        "pwrb879h4ucu4x59": "no_analyzable_choices",
+        "rh69aufl9felo8y3": "no_valid_walks_len_ge_2",
+        "sz9u6q8sj6yhb6x7": "no_valid_walks_len_ge_2",
+        "u2yfmhhj04vtsbep": "no_valid_walks_len_ge_2",
+        "vgl3gdu4a62k3yp": "no_valid_walks_len_ge_2",
+        "xbam12q1k8h8jfzd": "no_valid_walks_len_ge_2"
+      },
+      "inclusion_by_stratum": {
+        "engine": {
+          "chapbook": {
+            "included": 1,
+            "excluded": 1,
+            "excluded_share": 0.5,
+            "excluded_over_50pct": false
+          },
+          "harlowe": {
+            "included": 13,
+            "excluded": 8,
+            "excluded_share": 0.38095238095238093,
+            "excluded_over_50pct": false
+          },
+          "other": {
+            "included": 2,
+            "excluded": 2,
+            "excluded_share": 0.5,
+            "excluded_over_50pct": false
+          },
+          "sugarcube": {
+            "included": 3,
+            "excluded": 5,
+            "excluded_share": 0.625,
+            "excluded_over_50pct": true
+          }
+        },
+        "genre": {
+          "mixed": {
+            "included": 0,
+            "excluded": 1,
+            "excluded_share": 1.0,
+            "excluded_over_50pct": true
+          },
+          "romance": {
+            "included": 3,
+            "excluded": 7,
+            "excluded_share": 0.7,
+            "excluded_over_50pct": true
+          },
+          "sci-fi": {
+            "included": 4,
+            "excluded": 3,
+            "excluded_share": 0.42857142857142855,
+            "excluded_over_50pct": false
+          },
+          "suspense": {
+            "included": 12,
+            "excluded": 5,
+            "excluded_share": 0.29411764705882354,
+            "excluded_over_50pct": false
+          }
+        },
+        "size_band": {
+          "Long": {
+            "included": 11,
+            "excluded": 4,
+            "excluded_share": 0.26666666666666666,
+            "excluded_over_50pct": false
+          },
+          "Medium": {
+            "included": 5,
+            "excluded": 6,
+            "excluded_share": 0.5454545454545454,
+            "excluded_over_50pct": true
+          },
+          "Short": {
+            "included": 3,
+            "excluded": 6,
+            "excluded_share": 0.6666666666666666,
+            "excluded_over_50pct": true
+          }
+        }
+      },
+      "skewed_strata_over_50pct_excluded": [
+        "engine=sugarcube (5/8)",
+        "genre=mixed (1/1)",
+        "genre=romance (7/10)",
+        "size_band=Medium (6/11)",
+        "size_band=Short (6/9)"
+      ],
+      "scope_caveat": "Included works (n=19) are mostly harlowe (13/19) and suspense (12/19). >50% excluded in: engine=sugarcube (5/8), genre=mixed (1/1), genre=romance (7/10), size_band=Medium (6/11), size_band=Short (6/9).",
+      "estimate": -0.15759196931596509,
+      "ci95": [
+        -1.643044103916753,
+        1.0545666248361911
+      ],
+      "p_value": 0.8335,
+      "q_value": 1.0,
+      "heldout_cv": {
+        "folds_evaluated": 100,
+        "same_direction_rate": 0.11,
+        "discovery_mean": -0.15729337836251944,
+        "heldout_mean": -0.1516201502470536
+      },
+      "replication_label": "not_replicated",
+      "label_basis": {
+        "n_works_ge_8": true,
+        "ci_excludes_null": false,
+        "heldout_same_direction": false,
+        "bh_q_lt_0_05": false
+      },
+      "work_values": {
+        "25n7s5glgkhz1gp2": 0.4391723657862606,
+        "3qkj39w2kk7rp7bo": 0.8944498629863765,
+        "48fza3orqfuo5k5b": 0.06171310294218816,
+        "7z1twdzm6ovz4hbc": 0.2156794777472011,
+        "8esrykyxn81ghbka": 0.0903585664905272,
+        "bvpfkjeawcewjomk": 0.7915660924113177,
+        "gm0bta4s5j0pzbt2": -0.9323424944157126,
+        "gp5q0wgrb2vvdg1c": 0.5511092788806651,
+        "grmj2pkmo37x3fzs": -0.22736229227579358,
+        "htxgxs184utyqvvn": -3.5966000492855987,
+        "inn5ebyt5oj6tcoe": 0.0,
+        "j8cxm372cv1hqir6": -8.833522636424775,
+        "lfq8h9dg5zyp2pl8": -4.750606504835592,
+        "mfvcyfbad9n4j4gd": 1.0894359508144495,
+        "o3cdvqqrq89a1ph5": 2.9112878152200423,
+        "rq150gkem19z87ux": 4.723037773535665,
+        "v7pnzwavws874ka7": 4.075416980748179,
+        "wkxx43787o66iilc": -0.5906187646860219,
+        "zlw8or2nlhy8h080": 0.09357805735728593
+      },
+      "extra": {
+        "non_truncated_only": {
+          "n_works": 11,
+          "estimate": -0.10927144578283486,
+          "ci95": [
+            -1.3384444385302112,
+            0.8087054990055198
+          ]
+        },
+        "capped_len_10": {
+          "n_works": 19,
+          "estimate": -0.9465903301248302,
+          "ci95": [
+            -2.6957185962411643,
+            0.5658330244866538
+          ]
+        }
+      },
+      "v2_replication_label": "not_replicated",
+      "label_changed_from_v2": false
+    },
+    {
+      "id": "P4_cosmetic_branching",
+      "name": "Cosmetic short-rejoin branching rate",
+      "tested": false,
+      "null_value": null,
+      "null_justification": "Rate in [0, 1] has no natural non-arbitrary null; reported descriptively with creator-cluster 95% CI.",
+      "n_works": 25,
+      "n_works_excluded": 10,
+      "works_excluded": {
+        "2p9vttogr2hm4v3h": "no_analyzable_converging_choices",
+        "48fza3orqfuo5k5b": "no_analyzable_converging_choices",
+        "7z1twdzm6ovz4hbc": "no_analyzable_converging_choices",
+        "8esrykyxn81ghbka": "no_analyzable_converging_choices",
+        "ic91gyl2wjqjlln": "no_analyzable_converging_choices",
+        "inn5ebyt5oj6tcoe": "no_analyzable_converging_choices",
+        "koki7eafawl1wst5": "no_analyzable_converging_choices",
+        "pwrb879h4ucu4x59": "no_analyzable_converging_choices",
+        "rh69aufl9felo8y3": "no_analyzable_converging_choices",
+        "zlw8or2nlhy8h080": "no_analyzable_converging_choices"
+      },
+      "inclusion_by_stratum": {
+        "engine": {
+          "chapbook": {
+            "included": 1,
+            "excluded": 1,
+            "excluded_share": 0.5,
+            "excluded_over_50pct": false
+          },
+          "harlowe": {
+            "included": 18,
+            "excluded": 3,
+            "excluded_share": 0.14285714285714285,
+            "excluded_over_50pct": false
+          },
+          "other": {
+            "included": 2,
+            "excluded": 2,
+            "excluded_share": 0.5,
+            "excluded_over_50pct": false
+          },
+          "sugarcube": {
+            "included": 4,
+            "excluded": 4,
+            "excluded_share": 0.5,
+            "excluded_over_50pct": false
+          }
+        },
+        "genre": {
+          "mixed": {
+            "included": 1,
+            "excluded": 0,
+            "excluded_share": 0.0,
+            "excluded_over_50pct": false
+          },
+          "romance": {
+            "included": 5,
+            "excluded": 5,
+            "excluded_share": 0.5,
+            "excluded_over_50pct": false
+          },
+          "sci-fi": {
+            "included": 6,
+            "excluded": 1,
+            "excluded_share": 0.14285714285714285,
+            "excluded_over_50pct": false
+          },
+          "suspense": {
+            "included": 13,
+            "excluded": 4,
+            "excluded_share": 0.23529411764705882,
+            "excluded_over_50pct": false
+          }
+        },
+        "size_band": {
+          "Long": {
+            "included": 13,
+            "excluded": 2,
+            "excluded_share": 0.13333333333333333,
+            "excluded_over_50pct": false
+          },
+          "Medium": {
+            "included": 8,
+            "excluded": 3,
+            "excluded_share": 0.2727272727272727,
+            "excluded_over_50pct": false
+          },
+          "Short": {
+            "included": 4,
+            "excluded": 5,
+            "excluded_share": 0.5555555555555556,
+            "excluded_over_50pct": true
+          }
+        }
+      },
+      "skewed_strata_over_50pct_excluded": [
+        "size_band=Short (5/9)"
+      ],
+      "scope_caveat": "Included works (n=25) are mostly harlowe (18/25) and suspense (13/25). >50% excluded in: size_band=Short (5/9).",
+      "estimate": 0.3726163702773574,
+      "ci95": [
+        0.2508808460063463,
+        0.49779631341425445
+      ],
+      "p_value": null,
+      "q_value": null,
+      "heldout_cv": {
+        "folds_evaluated": 0,
+        "same_direction_rate": null,
+        "discovery_mean": null,
+        "heldout_mean": null
+      },
+      "replication_label": "descriptive_only",
+      "label_basis": {
+        "descriptive_only_no_meaningful_null": true
+      },
+      "work_values": {
+        "1augrnmhob9xrmzd": 0.0,
+        "25n7s5glgkhz1gp2": 0.3333333333333333,
+        "3qkj39w2kk7rp7bo": 0.25862068965517243,
+        "bvpfkjeawcewjomk": 0.4,
+        "fpd03vud4z28qegt": 0.14285714285714285,
+        "gj9pqvbisn6i5byx": 1.0,
+        "gm0bta4s5j0pzbt2": 0.3333333333333333,
+        "gp5q0wgrb2vvdg1c": 0.7333333333333333,
+        "grmj2pkmo37x3fzs": 0.8666666666666667,
+        "htxgxs184utyqvvn": 0.345679012345679,
+        "j8cxm372cv1hqir6": 1.0,
+        "l8tr8m9tlkgix1sk": 0.0,
+        "lfq8h9dg5zyp2pl8": 0.0,
+        "mfvcyfbad9n4j4gd": 0.08823529411764706,
+        "n7k9ifncyz4acceb": 0.5,
+        "namvy6r1sotkyznu": 0.5416666666666666,
+        "o3cdvqqrq89a1ph5": 0.44,
+        "pmgkqufr0w5dxika": 0.0,
+        "rq150gkem19z87ux": 0.35714285714285715,
+        "sz9u6q8sj6yhb6x7": 0.018518518518518517,
+        "u2yfmhhj04vtsbep": 0.6,
+        "v7pnzwavws874ka7": 0.3,
+        "vgl3gdu4a62k3yp": 0.0,
+        "wkxx43787o66iilc": 0.29411764705882354,
+        "xbam12q1k8h8jfzd": 0.7619047619047619
+      },
+      "extra": {},
+      "v2_replication_label": "descriptive_only",
+      "label_changed_from_v2": false
+    },
+    {
+      "id": "P5_dead_state_rate",
+      "name": "Dead-state rate among state-setting choices",
+      "tested": false,
+      "null_value": null,
+      "null_justification": "Boundary rate in [0, 1] cannot go below 0.0; testing against 0.0 is uninformative, so reported as descriptive_only with creator-cluster 95% CI.",
+      "n_works": 21,
+      "n_works_excluded": 14,
+      "works_excluded": {
+        "1augrnmhob9xrmzd": "no_analyzable_state_setting_choices",
+        "25n7s5glgkhz1gp2": "no_analyzable_state_setting_choices",
+        "2p9vttogr2hm4v3h": "no_analyzable_state_setting_choices",
+        "gj9pqvbisn6i5byx": "no_analyzable_state_setting_choices",
+        "grmj2pkmo37x3fzs": "no_analyzable_state_setting_choices",
+        "ic91gyl2wjqjlln": "no_analyzable_state_setting_choices",
+        "inn5ebyt5oj6tcoe": "no_analyzable_state_setting_choices",
+        "koki7eafawl1wst5": "no_analyzable_state_setting_choices",
+        "n7k9ifncyz4acceb": "no_analyzable_state_setting_choices",
+        "pwrb879h4ucu4x59": "no_analyzable_state_setting_choices",
+        "rh69aufl9felo8y3": "no_analyzable_state_setting_choices",
+        "u2yfmhhj04vtsbep": "no_analyzable_state_setting_choices",
+        "v7pnzwavws874ka7": "no_analyzable_state_setting_choices",
+        "xbam12q1k8h8jfzd": "no_analyzable_state_setting_choices"
+      },
+      "inclusion_by_stratum": {
+        "engine": {
+          "chapbook": {
+            "included": 2,
+            "excluded": 0,
+            "excluded_share": 0.0,
+            "excluded_over_50pct": false
+          },
+          "harlowe": {
+            "included": 14,
+            "excluded": 7,
+            "excluded_share": 0.3333333333333333,
+            "excluded_over_50pct": false
+          },
+          "other": {
+            "included": 1,
+            "excluded": 3,
+            "excluded_share": 0.75,
+            "excluded_over_50pct": true
+          },
+          "sugarcube": {
+            "included": 4,
+            "excluded": 4,
+            "excluded_share": 0.5,
+            "excluded_over_50pct": false
+          }
+        },
+        "genre": {
+          "mixed": {
+            "included": 1,
+            "excluded": 0,
+            "excluded_share": 0.0,
+            "excluded_over_50pct": false
+          },
+          "romance": {
+            "included": 3,
+            "excluded": 7,
+            "excluded_share": 0.7,
+            "excluded_over_50pct": true
+          },
+          "sci-fi": {
+            "included": 3,
+            "excluded": 4,
+            "excluded_share": 0.5714285714285714,
+            "excluded_over_50pct": true
+          },
+          "suspense": {
+            "included": 14,
+            "excluded": 3,
+            "excluded_share": 0.17647058823529413,
+            "excluded_over_50pct": false
+          }
+        },
+        "size_band": {
+          "Long": {
+            "included": 12,
+            "excluded": 3,
+            "excluded_share": 0.2,
+            "excluded_over_50pct": false
+          },
+          "Medium": {
+            "included": 6,
+            "excluded": 5,
+            "excluded_share": 0.45454545454545453,
+            "excluded_over_50pct": false
+          },
+          "Short": {
+            "included": 3,
+            "excluded": 6,
+            "excluded_share": 0.6666666666666666,
+            "excluded_over_50pct": true
+          }
+        }
+      },
+      "skewed_strata_over_50pct_excluded": [
+        "engine=other (3/4)",
+        "genre=romance (7/10)",
+        "genre=sci-fi (4/7)",
+        "size_band=Short (6/9)"
+      ],
+      "scope_caveat": "Included works (n=21) are mostly harlowe (14/21) and suspense (14/21). >50% excluded in: engine=other (3/4), genre=romance (7/10), genre=sci-fi (4/7), size_band=Short (6/9).",
+      "estimate": 0.007234639887701112,
+      "ci95": [
+        0.0,
+        0.019760285066407514
+      ],
+      "p_value": null,
+      "q_value": null,
+      "heldout_cv": {
+        "folds_evaluated": 0,
+        "same_direction_rate": null,
+        "discovery_mean": null,
+        "heldout_mean": null
+      },
+      "replication_label": "descriptive_only",
+      "label_basis": {
+        "descriptive_only_no_meaningful_null": true
+      },
+      "work_values": {
+        "3qkj39w2kk7rp7bo": 0.0,
+        "48fza3orqfuo5k5b": 0.0,
+        "7z1twdzm6ovz4hbc": 0.0,
+        "8esrykyxn81ghbka": 0.0,
+        "bvpfkjeawcewjomk": 0.0,
+        "fpd03vud4z28qegt": 0.0,
+        "gm0bta4s5j0pzbt2": 0.0,
+        "gp5q0wgrb2vvdg1c": 0.0,
+        "htxgxs184utyqvvn": 0.04081632653061224,
+        "j8cxm372cv1hqir6": 0.0,
+        "l8tr8m9tlkgix1sk": 0.0,
+        "lfq8h9dg5zyp2pl8": 0.0,
+        "mfvcyfbad9n4j4gd": 0.0,
+        "namvy6r1sotkyznu": 0.0,
+        "o3cdvqqrq89a1ph5": 0.1111111111111111,
+        "pmgkqufr0w5dxika": 0.0,
+        "rq150gkem19z87ux": 0.0,
+        "sz9u6q8sj6yhb6x7": 0.0,
+        "vgl3gdu4a62k3yp": 0.0,
+        "wkxx43787o66iilc": 0.0,
+        "zlw8or2nlhy8h080": 0.0
+      },
+      "extra": {},
+      "v2_replication_label": "not_replicated",
+      "label_changed_from_v2": true
+    }
+  ]
+}

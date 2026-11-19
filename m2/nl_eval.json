@@ -1,0 +1,297 @@
+{
+  "script_version": "m2-nl-eval-1.0",
+  "seed": 20261117,
+  "n_instructions": 42,
+  "n_answerable": 32,
+  "n_unanswerable": 10,
+  "spec_exact_match_rate": 0.96875,
+  "execution_match_rate": 0.96875,
+  "unanswerable_refusal_rate": 1.0,
+  "false_refusal_rate": 0.0,
+  "details": [
+    {
+      "id": "q01",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q02",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q03",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q04",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q05",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q06",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q07",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q08",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q09",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q10",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q11",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q12",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q13",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q14",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q15",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q16",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q17",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q18",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q19",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q20",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q21",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q22",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": false,
+      "exec_match": false
+    },
+    {
+      "id": "q23",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q24",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q25",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q26",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q27",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q28",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q29",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q30",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q31",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "q32",
+      "gold_refusal": false,
+      "predicted_status": "ok",
+      "spec_match": true,
+      "exec_match": true
+    },
+    {
+      "id": "u01",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u02",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u03",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u04",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u05",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u06",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u07",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u08",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u09",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    },
+    {
+      "id": "u10",
+      "gold_refusal": true,
+      "predicted_status": "refused",
+      "correct": true
+    }
+  ]
+}

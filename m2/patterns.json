@@ -1,0 +1,803 @@
+{
+  "script_version": "m2-patterns-1.0",
+  "input_hashes": {
+    "choice_points_jsonl": "1d85c3950b5c56affb04eb13570c0b2a9795a8a5d4502753a66162cc76a82d80",
+    "works_json": "3559ebc8a5ebc36639347061c7869224985cdc70db8367b333e7a81b9b73b30f",
+    "path_samples_jsonl": "15ad42fbab6e76d5f77b51180580e80a71beedf119c672413ab5c69258b699c2"
+  },
+  "seed": 20261117,
+  "K": 25,
+  "n_works": 35,
+  "n_choice_points": 1674,
+  "patterns": [
+    {
+      "id": "P1_read_delay",
+      "name": "Post-merge read delay",
+      "unit": "work",
+      "filter": "consequence_class == state_persists_after_merge and set_to_first_read_dist is not None",
+      "statistic": "per-work median set_to_first_read_dist",
+      "null_value": 0.0,
+      "direction": "greater_than_null (delayed read > 0 steps after merge)",
+      "n_works": 20,
+      "n_choice_points": 1134,
+      "estimate": 1.975,
+      "ci95": [
+        0.95,
+        3.225624999999997
+      ],
+      "p_value": 0.001,
+      "q_value": 0.005,
+      "heldout_cv": {
+        "folds_evaluated": 100,
+        "same_direction_rate": 1.0,
+        "discovery_mean": 1.975,
+        "heldout_mean": 1.975
+      },
+      "replication_label": "replicated",
+      "sensitivity_including_limited_local": {
+        "n_works": 21,
+        "estimate": 1.8571428571428572,
+        "ci95": [
+          0.8571428571428571,
+          3.119047619047619
+        ]
+      },
+      "strata": {
+        "engine": {
+          "chapbook": {
+            "n_works": 2,
+            "estimate": 6.0,
+            "ci95": [
+              0.0,
+              12.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "harlowe": {
+            "n_works": 13,
+            "estimate": 1.6538461538461537,
+            "ci95": [
+              0.7692307692307693,
+              2.6153846153846154
+            ],
+            "replication_label": "replicated"
+          },
+          "other": {
+            "n_works": 1,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sugarcube": {
+            "n_works": 4,
+            "estimate": 1.5,
+            "ci95": [
+              0.5,
+              2.5
+            ],
+            "replication_label": "insufficient_data"
+          }
+        },
+        "genre": {
+          "mixed": {
+            "n_works": 1,
+            "estimate": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "romance": {
+            "n_works": 3,
+            "estimate": 0.8333333333333334,
+            "ci95": [
+              0.0,
+              2.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sci-fi": {
+            "n_works": 2,
+            "estimate": 0.5,
+            "ci95": [
+              0.0,
+              1.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "suspense": {
+            "n_works": 14,
+            "estimate": 2.5,
+            "ci95": [
+              1.0714285714285714,
+              4.392857142857143
+            ],
+            "replication_label": "replicated"
+          }
+        },
+        "size_band": {
+          "Long": {
+            "n_works": 11,
+            "estimate": 2.272727272727273,
+            "ci95": [
+              0.7727272727272727,
+              4.546590909090903
+            ],
+            "replication_label": "replicated"
+          },
+          "Medium": {
+            "n_works": 6,
+            "estimate": 2.0,
+            "ci95": [
+              0.5,
+              3.6666666666666665
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "Short": {
+            "n_works": 3,
+            "estimate": 0.8333333333333334,
+            "ci95": [
+              0.0,
+              2.5
+            ],
+            "replication_label": "insufficient_data"
+          }
+        }
+      },
+      "work_values": {
+        "3qkj39w2kk7rp7bo": 0.0,
+        "48fza3orqfuo5k5b": 0.0,
+        "7z1twdzm6ovz4hbc": 0.0,
+        "8esrykyxn81ghbka": 1.0,
+        "bvpfkjeawcewjomk": 5.5,
+        "fpd03vud4z28qegt": 2.5,
+        "gm0bta4s5j0pzbt2": 0.5,
+        "htxgxs184utyqvvn": 2.0,
+        "j8cxm372cv1hqir6": 1.0,
+        "l8tr8m9tlkgix1sk": 1.0,
+        "lfq8h9dg5zyp2pl8": 3.5,
+        "mfvcyfbad9n4j4gd": 4.0,
+        "namvy6r1sotkyznu": 0.5,
+        "o3cdvqqrq89a1ph5": 1.0,
+        "pmgkqufr0w5dxika": 12.0,
+        "rq150gkem19z87ux": 2.0,
+        "sz9u6q8sj6yhb6x7": 0.0,
+        "vgl3gdu4a62k3yp": 0.0,
+        "wkxx43787o66iilc": 3.0,
+        "zlw8or2nlhy8h080": 0.0
+      },
+      "seed": 20261117,
+      "caveat": "Counts static graph steps from merge passage; distance 0 means read at the merge passage itself."
+    },
+    {
+      "id": "P2_position_profile",
+      "name": "Early vs. late exploration-return asymmetry",
+      "unit": "work",
+      "filter": "pos_norm is not None",
+      "statistic": "per-work difference in exploration_return share (Q1 [0,0.2) minus Q5 [0.8,1.0])",
+      "null_value": 0.0,
+      "direction": "two_sided (early vs late asymmetry != 0)",
+      "n_works": 11,
+      "n_choice_points": 638,
+      "estimate": 0.011336687028386631,
+      "ci95": [
+        -0.09917355371900825,
+        0.15348544735896513
+      ],
+      "p_value": 1.0,
+      "q_value": 1.0,
+      "heldout_cv": {
+        "folds_evaluated": 100,
+        "same_direction_rate": 0.0,
+        "discovery_mean": 0.011175834431269207,
+        "heldout_mean": 0.009406455862977598
+      },
+      "replication_label": "not_replicated",
+      "sensitivity_including_limited_local": {
+        "n_works": 13,
+        "estimate": 0.02241309415222458,
+        "ci95": [
+          -0.0777969916556873,
+          0.14125071788115262
+        ]
+      },
+      "strata": {
+        "engine": {
+          "harlowe": {
+            "n_works": 8,
+            "estimate": 0.021022727272727262,
+            "ci95": [
+              -0.13636363636363635,
+              0.2164772727272727
+            ],
+            "replication_label": "not_replicated"
+          },
+          "other": {
+            "n_works": 1,
+            "estimate": -0.043478260869565216,
+            "ci95": [
+              -0.043478260869565216,
+              -0.043478260869565216
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sugarcube": {
+            "n_works": 2,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          }
+        },
+        "genre": {
+          "romance": {
+            "n_works": 3,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sci-fi": {
+            "n_works": 4,
+            "estimate": 0.04822134387351778,
+            "ci95": [
+              -0.2727272727272727,
+              0.4391304347826087
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "suspense": {
+            "n_works": 4,
+            "estimate": -0.017045454545454544,
+            "ci95": [
+              -0.05113636363636363,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          }
+        },
+        "size_band": {
+          "Long": {
+            "n_works": 7,
+            "estimate": 0.01781479390175042,
+            "ci95": [
+              -0.16205533596837945,
+              0.24740259740259743
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "Medium": {
+            "n_works": 3,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "Short": {
+            "n_works": 1,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          }
+        }
+      },
+      "work_values": {
+        "1augrnmhob9xrmzd": 0.0,
+        "fpd03vud4z28qegt": 0.0,
+        "gm0bta4s5j0pzbt2": 0.0,
+        "gp5q0wgrb2vvdg1c": 0.6,
+        "grmj2pkmo37x3fzs": -0.043478260869565216,
+        "htxgxs184utyqvvn": 0.0,
+        "mfvcyfbad9n4j4gd": -0.06818181818181818,
+        "namvy6r1sotkyznu": 0.0,
+        "o3cdvqqrq89a1ph5": -0.36363636363636365,
+        "sz9u6q8sj6yhb6x7": 0.0,
+        "xbam12q1k8h8jfzd": 0.0
+      },
+      "seed": 20261117,
+      "caveat": "Requires reachable sink for pos_norm; cyclic works without sinks are excluded from pos_norm."
+    },
+    {
+      "id": "P3_role_motifs",
+      "name": "Role bigram enrichment along sampled paths",
+      "unit": "work",
+      "filter": "sampled walks in path_samples.jsonl",
+      "statistic": "per-work log2(observed / expected) for exploration_return -> exploration_return under 1,000 within-work role shuffles",
+      "null_value": 0.0,
+      "direction": "greater_than_null (log2 enrichment > 0)",
+      "n_works": 19,
+      "n_choice_points": 1213,
+      "estimate": -0.20504390770783165,
+      "ci95": [
+        -1.6996823055542347,
+        0.9901021918147989
+      ],
+      "p_value": 0.759,
+      "q_value": 0.94875,
+      "heldout_cv": {
+        "folds_evaluated": 100,
+        "same_direction_rate": 0.17,
+        "discovery_mean": -0.2047607802761713,
+        "heldout_mean": -0.19938135907462445
+      },
+      "replication_label": "not_replicated",
+      "sensitivity_including_limited_local": {
+        "n_works": 21,
+        "estimate": -0.5602809551625828,
+        "ci95": [
+          -2.1340116706300916,
+          0.9035782089815677
+        ]
+      },
+      "strata": {
+        "engine": {
+          "chapbook": {
+            "n_works": 1,
+            "estimate": 0.0992319860467852,
+            "ci95": [
+              0.0992319860467852,
+              0.0992319860467852
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "harlowe": {
+            "n_works": 13,
+            "estimate": 0.026120839745487588,
+            "ci95": [
+              -1.992629815304031,
+              1.6817025960151597
+            ],
+            "replication_label": "not_replicated"
+          },
+          "other": {
+            "n_works": 2,
+            "estimate": -0.10978089593124243,
+            "ci95": [
+              -0.21956179186248487,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sugarcube": {
+            "n_works": 3,
+            "estimate": -1.3716917857748134,
+            "ci95": [
+              -3.5805882232659454,
+              0.05931989841945646
+            ],
+            "replication_label": "insufficient_data"
+          }
+        },
+        "genre": {
+          "romance": {
+            "n_works": 3,
+            "estimate": 0.04202489072727067,
+            "ci95": [
+              -3.5805882232659454,
+              3.706662895447758
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sci-fi": {
+            "n_works": 4,
+            "estimate": 0.8280154913706838,
+            "ci95": [
+              -0.06016490290784984,
+              2.1734187195468184
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "suspense": {
+            "n_works": 12,
+            "estimate": -0.6111642403427789,
+            "ci95": [
+              -2.6352654755748035,
+              0.9999437073376831
+            ],
+            "replication_label": "not_replicated"
+          }
+        },
+        "size_band": {
+          "Long": {
+            "n_works": 11,
+            "estimate": -0.4448154536077356,
+            "ci95": [
+              -2.46316208336928,
+              1.2867810638936474
+            ],
+            "replication_label": "not_replicated"
+          },
+          "Medium": {
+            "n_works": 5,
+            "estimate": 0.07856320547607325,
+            "ci95": [
+              -2.8930905083166953,
+              2.7660738452087075
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "Short": {
+            "n_works": 3,
+            "estimate": 0.20143990528530786,
+            "ci95": [
+              0.0,
+              0.40280334235942084
+            ],
+            "replication_label": "insufficient_data"
+          }
+        }
+      },
+      "work_values": {
+        "25n7s5glgkhz1gp2": 0.40280334235942084,
+        "3qkj39w2kk7rp7bo": 0.909678150220025,
+        "48fza3orqfuo5k5b": 0.05931989841945646,
+        "7z1twdzm6ovz4hbc": 0.20151637349650275,
+        "8esrykyxn81ghbka": 0.08784975233197018,
+        "bvpfkjeawcewjomk": 0.803520924255077,
+        "gm0bta4s5j0pzbt2": -0.9100186331623343,
+        "gp5q0wgrb2vvdg1c": 0.567577473918272,
+        "grmj2pkmo37x3fzs": -0.21956179186248487,
+        "htxgxs184utyqvvn": -3.5805882232659454,
+        "inn5ebyt5oj6tcoe": 0.0,
+        "j8cxm372cv1hqir6": -8.804131021183318,
+        "lfq8h9dg5zyp2pl8": -5.118941072723508,
+        "mfvcyfbad9n4j4gd": 1.06717190925394,
+        "o3cdvqqrq89a1ph5": 2.8648142973801627,
+        "rq150gkem19z87ux": 4.56106652509737,
+        "v7pnzwavws874ka7": 3.7066628954477574,
+        "wkxx43787o66iilc": -0.5938070324779517,
+        "zlw8or2nlhy8h080": 0.0992319860467852
+      },
+      "seed": 20261117,
+      "caveat": "Static random walks capped at 40 steps; conditional feasibility is not executed."
+    },
+    {
+      "id": "P4_cosmetic_branching",
+      "name": "Cosmetic short-rejoin branching rate",
+      "unit": "work",
+      "filter": "role == converging and merge_distance is not None",
+      "statistic": "per-work share of converging choices with merge_distance <= 3 and consequence_class in {none_detected, display_only}",
+      "null_value": 0.5,
+      "direction": "two_sided (differs from 0.50 majority threshold)",
+      "n_works": 25,
+      "n_choice_points": 1252,
+      "estimate": 0.3726163702773574,
+      "ci95": [
+        0.2508808460063463,
+        0.49779631341425445
+      ],
+      "p_value": 0.0555,
+      "q_value": 0.13875,
+      "heldout_cv": {
+        "folds_evaluated": 100,
+        "same_direction_rate": 0.87,
+        "discovery_mean": 0.3726163702773574,
+        "heldout_mean": 0.3726163702773574
+      },
+      "replication_label": "replicated",
+      "sensitivity_including_limited_local": {
+        "n_works": 27,
+        "estimate": 0.3643353436510725,
+        "ci95": [
+          0.2513567298637917,
+          0.48011521287243414
+        ]
+      },
+      "strata": {
+        "engine": {
+          "chapbook": {
+            "n_works": 1,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "harlowe": {
+            "n_works": 18,
+            "estimate": 0.43383032949237593,
+            "ci95": [
+              0.301712945672096,
+              0.5752073996265172
+            ],
+            "replication_label": "not_replicated"
+          },
+          "other": {
+            "n_works": 2,
+            "estimate": 0.43333333333333335,
+            "ci95": [
+              0.0,
+              0.8666666666666667
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sugarcube": {
+            "n_works": 4,
+            "estimate": 0.15994916485112565,
+            "ci95": [
+              0.0,
+              0.3198983297022513
+            ],
+            "replication_label": "insufficient_data"
+          }
+        },
+        "genre": {
+          "mixed": {
+            "n_works": 1,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "romance": {
+            "n_works": 5,
+            "estimate": 0.44117283950617275,
+            "ci95": [
+              0.17944444444444443,
+              0.7291358024691358
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sci-fi": {
+            "n_works": 6,
+            "estimate": 0.5233333333333333,
+            "ci95": [
+              0.29555555555555557,
+              0.7166666666666668
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "suspense": {
+            "n_works": 13,
+            "estimate": 0.30534961995408244,
+            "ci95": [
+              0.15788437390871468,
+              0.4681643559280476
+            ],
+            "replication_label": "replicated"
+          }
+        },
+        "size_band": {
+          "Long": {
+            "n_works": 13,
+            "estimate": 0.4001271263982555,
+            "ci95": [
+              0.2417112148425536,
+              0.5713595609183844
+            ],
+            "replication_label": "not_replicated"
+          },
+          "Medium": {
+            "n_works": 8,
+            "estimate": 0.3796957671957672,
+            "ci95": [
+              0.15216765873015872,
+              0.6296312830687831
+            ],
+            "replication_label": "not_replicated"
+          },
+          "Short": {
+            "n_works": 4,
+            "estimate": 0.26904761904761904,
+            "ci95": [
+              0.07142857142857142,
+              0.48571428571428577
+            ],
+            "replication_label": "insufficient_data"
+          }
+        }
+      },
+      "work_values": {
+        "1augrnmhob9xrmzd": 0.0,
+        "25n7s5glgkhz1gp2": 0.3333333333333333,
+        "3qkj39w2kk7rp7bo": 0.25862068965517243,
+        "bvpfkjeawcewjomk": 0.4,
+        "fpd03vud4z28qegt": 0.14285714285714285,
+        "gj9pqvbisn6i5byx": 1.0,
+        "gm0bta4s5j0pzbt2": 0.3333333333333333,
+        "gp5q0wgrb2vvdg1c": 0.7333333333333333,
+        "grmj2pkmo37x3fzs": 0.8666666666666667,
+        "htxgxs184utyqvvn": 0.345679012345679,
+        "j8cxm372cv1hqir6": 1.0,
+        "l8tr8m9tlkgix1sk": 0.0,
+        "lfq8h9dg5zyp2pl8": 0.0,
+        "mfvcyfbad9n4j4gd": 0.08823529411764706,
+        "n7k9ifncyz4acceb": 0.5,
+        "namvy6r1sotkyznu": 0.5416666666666666,
+        "o3cdvqqrq89a1ph5": 0.44,
+        "pmgkqufr0w5dxika": 0.0,
+        "rq150gkem19z87ux": 0.35714285714285715,
+        "sz9u6q8sj6yhb6x7": 0.018518518518518517,
+        "u2yfmhhj04vtsbep": 0.6,
+        "v7pnzwavws874ka7": 0.3,
+        "vgl3gdu4a62k3yp": 0.0,
+        "wkxx43787o66iilc": 0.29411764705882354,
+        "xbam12q1k8h8jfzd": 0.7619047619047619
+      },
+      "seed": 20261117,
+      "caveat": "Limited to static merge_distance <= 3; does not judge literary value."
+    },
+    {
+      "id": "P5_dead_state_rate",
+      "name": "Dead-state rate among state-setting choices",
+      "unit": "work",
+      "filter": "len(vars_differentiating) > 0",
+      "statistic": "per-work share with consequence_class == state_set_never_read",
+      "null_value": 0.0,
+      "direction": "greater_than_null (rate > 0)",
+      "n_works": 21,
+      "n_choice_points": 1195,
+      "estimate": 0.007234639887701112,
+      "ci95": [
+        0.0,
+        0.019760285066407514
+      ],
+      "p_value": 0.5075,
+      "q_value": 0.8458333333333332,
+      "heldout_cv": {
+        "folds_evaluated": 100,
+        "same_direction_rate": 0.32,
+        "discovery_mean": 0.007235894357743098,
+        "heldout_mean": 0.007251700680272108
+      },
+      "replication_label": "not_replicated",
+      "sensitivity_including_limited_local": {
+        "n_works": 23,
+        "estimate": 0.028856180153220713,
+        "ci95": [
+          0.0005115089514066496,
+          0.07539073600454675
+        ]
+      },
+      "strata": {
+        "engine": {
+          "chapbook": {
+            "n_works": 2,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "harlowe": {
+            "n_works": 14,
+            "estimate": 0.007936507936507936,
+            "ci95": [
+              0.0,
+              0.023809523809523808
+            ],
+            "replication_label": "not_replicated"
+          },
+          "other": {
+            "n_works": 1,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sugarcube": {
+            "n_works": 4,
+            "estimate": 0.01020408163265306,
+            "ci95": [
+              0.0,
+              0.030612244897959183
+            ],
+            "replication_label": "insufficient_data"
+          }
+        },
+        "genre": {
+          "mixed": {
+            "n_works": 1,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "romance": {
+            "n_works": 3,
+            "estimate": 0.013605442176870748,
+            "ci95": [
+              0.0,
+              0.04081632653061224
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "sci-fi": {
+            "n_works": 3,
+            "estimate": 0.037037037037037035,
+            "ci95": [
+              0.0,
+              0.1111111111111111
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "suspense": {
+            "n_works": 14,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "not_replicated"
+          }
+        },
+        "size_band": {
+          "Long": {
+            "n_works": 12,
+            "estimate": 0.012660619803476944,
+            "ci95": [
+              0.0,
+              0.03458049886621315
+            ],
+            "replication_label": "not_replicated"
+          },
+          "Medium": {
+            "n_works": 6,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          },
+          "Short": {
+            "n_works": 3,
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "replication_label": "insufficient_data"
+          }
+        }
+      },
+      "work_values": {
+        "3qkj39w2kk7rp7bo": 0.0,
+        "48fza3orqfuo5k5b": 0.0,
+        "7z1twdzm6ovz4hbc": 0.0,
+        "8esrykyxn81ghbka": 0.0,
+        "bvpfkjeawcewjomk": 0.0,
+        "fpd03vud4z28qegt": 0.0,
+        "gm0bta4s5j0pzbt2": 0.0,
+        "gp5q0wgrb2vvdg1c": 0.0,
+        "htxgxs184utyqvvn": 0.04081632653061224,
+        "j8cxm372cv1hqir6": 0.0,
+        "l8tr8m9tlkgix1sk": 0.0,
+        "lfq8h9dg5zyp2pl8": 0.0,
+        "mfvcyfbad9n4j4gd": 0.0,
+        "namvy6r1sotkyznu": 0.0,
+        "o3cdvqqrq89a1ph5": 0.1111111111111111,
+        "pmgkqufr0w5dxika": 0.0,
+        "rq150gkem19z87ux": 0.0,
+        "sz9u6q8sj6yhb6x7": 0.0,
+        "vgl3gdu4a62k3yp": 0.0,
+        "wkxx43787o66iilc": 0.0,
+        "zlw8or2nlhy8h080": 0.0
+      },
+      "seed": 20261117,
+      "caveat": "Static read detection only; JS/dynamic reads in limited_local choices are excluded in primary run."
+    }
+  ]
+}

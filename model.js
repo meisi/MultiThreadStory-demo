@@ -9,7 +9,7 @@ export function analyze(text, preserve) {
     { re: /\byou\s+(?:take|pull|retrieve|draw)\b[^.!?]*\bkey\b[^.!?]*\bpocket\b|\byou\s+(?:use|hold|have|keep|carry)\b[^.!?]*\bkey\b/gi, owner: 'You', path: 'maya' },
     { re: /\bmaya\s+(?:takes?|pulls?|retrieves?|draws?|uses?|holds?|has|keeps?|carries)\b[^.!?]*\bkey\b/gi, owner: 'Maya', path: 'player' }
   ];
-  const conflicts = claims.flatMap(claim => [...text.matchAll(claim.re)].map(match => ({ path: claim.path, quote: match[0], message: `${claim.owner === 'You' ? 'You are' : 'Maya is'} assumed to hold the key, but this history assigns it to ${claim.owner === 'You' ? 'Maya' : 'you'}.` })));
+  const conflicts = claims.flatMap(claim => [...text.matchAll(claim.re)].map(match => ({ path: claim.path, quote: match[0], offset: match.index, evidence: paths.find(path => path.id === claim.path).history, message: `${claim.owner === 'You' ? 'You are' : 'Maya is'} assumed to hold the key, but this history assigns it to ${claim.owner === 'You' ? 'Maya' : 'you'}.` })));
   return { conflicts, consequenceRisk: preserve && !/\bkey\b/i.test(text) };
 }
 export function repair(preserve, strategy) {

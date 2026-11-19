@@ -1,0 +1,981 @@
+{
+  "script_version": "m2-datalayer-1.0",
+  "input_hashes": {
+    "twine_study_json": "a84c76805a2f14e81736248edbc548337e02aef96cfa21d3dca7f8351f2d2412",
+    "m1_choice_consequences_json": "1d513cf7a19681b9df5366d33c080612903f0f4fefa446f56da1b06714c9644a"
+  },
+  "seed": 20261117,
+  "K": 25,
+  "n_works": 35,
+  "n_choice_points": 1674,
+  "works": [
+    {
+      "work_id": "1augrnmhob9xrmzd",
+      "engine": "sugarcube",
+      "genre": "sci-fi",
+      "size_band": "Medium",
+      "era": "2021+",
+      "author_group": "author:emery joyce",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 23,
+      "n_edges": 29,
+      "n_choice_points": 7,
+      "counts_by_role": {
+        "diverging": 1,
+        "exploration_return": 1,
+        "converging": 4,
+        "interface_meta": 1
+      },
+      "counts_by_consequence": {
+        "structural_divergence": 1,
+        "none_detected": 6
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.14285714285714285,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 2
+    },
+    {
+      "work_id": "25n7s5glgkhz1gp2",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Short",
+      "era": "2016–2020",
+      "author_group": "author:john paul wohlscheid",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 58,
+      "n_edges": 114,
+      "n_choice_points": 24,
+      "counts_by_role": {
+        "exploration_return": 10,
+        "converging": 12,
+        "diverging": 2
+      },
+      "counts_by_consequence": {
+        "none_detected": 22,
+        "structural_divergence": 2
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.4166666666666667,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 38
+    },
+    {
+      "work_id": "2p9vttogr2hm4v3h",
+      "engine": "harlowe",
+      "genre": "romance",
+      "size_band": "Short",
+      "era": "2016–2020",
+      "author_group": "author:rhea dykoski",
+      "completion_tier": "explicit_partial",
+      "n_nodes": 36,
+      "n_edges": 53,
+      "n_choice_points": 12,
+      "counts_by_role": {
+        "converging": 11,
+        "diverging": 1
+      },
+      "counts_by_consequence": {
+        "none_detected": 2,
+        "display_only": 5,
+        "state_set_never_read": 5
+      },
+      "dead_state_rate": 0.5,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 0.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "3qkj39w2kk7rp7bo",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Long",
+      "era": "2016–2020",
+      "author_group": "author:wonaglot",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 294,
+      "n_edges": 629,
+      "n_choice_points": 187,
+      "counts_by_role": {
+        "converging": 58,
+        "exploration_return": 109,
+        "diverging": 20
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 121,
+        "state_read_before_merge_only": 20,
+        "none_detected": 27,
+        "display_only": 16,
+        "state_read_beyond_bound": 1,
+        "structural_divergence": 2
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.5828877005347594,
+      "persistence_rate": 0.7245508982035929,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 27
+    },
+    {
+      "work_id": "48fza3orqfuo5k5b",
+      "engine": "sugarcube",
+      "genre": "suspense",
+      "size_band": "Medium",
+      "era": "2021+",
+      "author_group": "author:julian grant",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 67,
+      "n_edges": 147,
+      "n_choice_points": 42,
+      "counts_by_role": {
+        "exploration_return": 41,
+        "interface_meta": 1
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 15,
+        "none_detected": 27
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.9761904761904762,
+      "persistence_rate": 0.36585365853658536,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "7z1twdzm6ovz4hbc",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Short",
+      "era": "2016–2020",
+      "author_group": "author:anonymous",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 21,
+      "n_edges": 40,
+      "n_choice_points": 8,
+      "counts_by_role": {
+        "exploration_return": 7,
+        "diverging": 1
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 6,
+        "state_read_before_merge_only": 1,
+        "none_detected": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.875,
+      "persistence_rate": 0.8571428571428571,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 106
+    },
+    {
+      "work_id": "8esrykyxn81ghbka",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Medium",
+      "era": "2016–2020",
+      "author_group": "author:johnathon posemato",
+      "completion_tier": "unverified",
+      "n_nodes": 67,
+      "n_edges": 117,
+      "n_choice_points": 27,
+      "counts_by_role": {
+        "exploration_return": 26,
+        "diverging": 1
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 22,
+        "none_detected": 4,
+        "state_read_before_merge_only": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.9629629629629629,
+      "persistence_rate": 0.8461538461538461,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "bvpfkjeawcewjomk",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Medium",
+      "era": "2016–2020",
+      "author_group": "author:kayleigh van overen",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 71,
+      "n_edges": 169,
+      "n_choice_points": 42,
+      "counts_by_role": {
+        "converging": 15,
+        "exploration_return": 26,
+        "diverging": 1
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 14,
+        "none_detected": 27,
+        "state_read_before_merge_only": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.6190476190476191,
+      "persistence_rate": 0.34146341463414637,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 199
+    },
+    {
+      "work_id": "fpd03vud4z28qegt",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Short",
+      "era": "2021+",
+      "author_group": "author:padraig o cinnéide",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 34,
+      "n_edges": 43,
+      "n_choice_points": 9,
+      "counts_by_role": {
+        "converging": 7,
+        "customization": 2
+      },
+      "counts_by_consequence": {
+        "none_detected": 1,
+        "state_persists_after_merge": 6,
+        "display_only": 2
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.8571428571428571,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "gj9pqvbisn6i5byx",
+      "engine": "harlowe",
+      "genre": "romance",
+      "size_band": "Medium",
+      "era": "2016–2020",
+      "author_group": "author:tangledvirus https://tangledvirus.itch.io/",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 5,
+      "n_edges": 5,
+      "n_choice_points": 2,
+      "counts_by_role": {
+        "diverging": 1,
+        "converging": 1
+      },
+      "counts_by_consequence": {
+        "structural_divergence": 1,
+        "none_detected": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "gm0bta4s5j0pzbt2",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Long",
+      "era": "2016–2020",
+      "author_group": "author:prop",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 351,
+      "n_edges": 615,
+      "n_choice_points": 113,
+      "counts_by_role": {
+        "exploration_return": 52,
+        "diverging": 18,
+        "converging": 42,
+        "interface_meta": 1
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 84,
+        "display_only": 3,
+        "none_detected": 9,
+        "state_read_before_merge_only": 15,
+        "state_read_beyond_bound": 1,
+        "structural_divergence": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.46017699115044247,
+      "persistence_rate": 0.8936170212765957,
+      "analyzable_rate": 0.07964601769911504,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 191
+    },
+    {
+      "work_id": "gp5q0wgrb2vvdg1c",
+      "engine": "harlowe",
+      "genre": "sci-fi",
+      "size_band": "Long",
+      "era": "2016–2020",
+      "author_group": "author:kit riemer",
+      "completion_tier": "unverified",
+      "n_nodes": 419,
+      "n_edges": 519,
+      "n_choice_points": 61,
+      "counts_by_role": {
+        "exploration_return": 34,
+        "diverging": 12,
+        "converging": 15
+      },
+      "counts_by_consequence": {
+        "none_detected": 26,
+        "display_only": 32,
+        "structural_divergence": 3
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.5573770491803278,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 98
+    },
+    {
+      "work_id": "grmj2pkmo37x3fzs",
+      "engine": "other",
+      "genre": "sci-fi",
+      "size_band": "Long",
+      "era": "pre2016",
+      "author_group": "author:samantha vick",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 281,
+      "n_edges": 592,
+      "n_choice_points": 133,
+      "counts_by_role": {
+        "exploration_return": 90,
+        "diverging": 13,
+        "converging": 30
+      },
+      "counts_by_consequence": {
+        "none_detected": 120,
+        "structural_divergence": 13
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.6766917293233082,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 83
+    },
+    {
+      "work_id": "htxgxs184utyqvvn",
+      "engine": "sugarcube",
+      "genre": "romance",
+      "size_band": "Long",
+      "era": "2021+",
+      "author_group": "author:writingmysoul",
+      "completion_tier": "explicit_partial",
+      "n_nodes": 268,
+      "n_edges": 513,
+      "n_choice_points": 147,
+      "counts_by_role": {
+        "converging": 81,
+        "exploration_return": 45,
+        "diverging": 3,
+        "customization": 4,
+        "same_target_state": 14
+      },
+      "counts_by_consequence": {
+        "display_only": 12,
+        "none_detected": 49,
+        "state_persists_after_merge": 24,
+        "state_read_beyond_bound": 56,
+        "state_read_before_merge_only": 2,
+        "state_set_never_read": 4
+      },
+      "dead_state_rate": 0.04081632653061224,
+      "exploration_rate": 0.30612244897959184,
+      "persistence_rate": 0.17142857142857143,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "ic91gyl2wjqjlln",
+      "engine": "sugarcube",
+      "genre": "romance",
+      "size_band": "Short",
+      "era": "2021+",
+      "author_group": "author:joey tanden",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 13,
+      "n_edges": 12,
+      "n_choice_points": 3,
+      "counts_by_role": {
+        "customization": 3
+      },
+      "counts_by_consequence": {
+        "none_detected": 3
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "inn5ebyt5oj6tcoe",
+      "engine": "other",
+      "genre": "romance",
+      "size_band": "Short",
+      "era": "pre2016",
+      "author_group": "author:monos",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 27,
+      "n_edges": 45,
+      "n_choice_points": 10,
+      "counts_by_role": {
+        "exploration_return": 10
+      },
+      "counts_by_consequence": {
+        "none_detected": 10
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 1.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "j8cxm372cv1hqir6",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Long",
+      "era": "2016–2020",
+      "author_group": "author:han-joo kim",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 262,
+      "n_edges": 398,
+      "n_choice_points": 18,
+      "counts_by_role": {
+        "exploration_return": 8,
+        "converging": 8,
+        "diverging": 2
+      },
+      "counts_by_consequence": {
+        "none_detected": 11,
+        "state_persists_after_merge": 5,
+        "state_read_before_merge_only": 2
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.4444444444444444,
+      "persistence_rate": 0.3125,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "koki7eafawl1wst5",
+      "engine": "other",
+      "genre": "romance",
+      "size_band": "Medium",
+      "era": "pre2016",
+      "author_group": "author:kimberly delande",
+      "completion_tier": "unverified",
+      "n_nodes": 63,
+      "n_edges": 64,
+      "n_choice_points": 2,
+      "counts_by_role": {
+        "diverging": 2
+      },
+      "counts_by_consequence": {
+        "structural_divergence": 2
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "l8tr8m9tlkgix1sk",
+      "engine": "sugarcube",
+      "genre": "mixed",
+      "size_band": "Long",
+      "era": "2021+",
+      "author_group": "author:ben jackson",
+      "completion_tier": "explicit_partial",
+      "n_nodes": 174,
+      "n_edges": 477,
+      "n_choice_points": 115,
+      "counts_by_role": {
+        "exploration_return": 96,
+        "converging": 7,
+        "diverging": 6,
+        "same_target_state": 5,
+        "interface_meta": 1
+      },
+      "counts_by_consequence": {
+        "history_read_after_merge": 38,
+        "state_persists_after_merge": 60,
+        "state_read_before_merge_only": 3,
+        "none_detected": 10,
+        "state_read_beyond_bound": 1,
+        "display_only": 1,
+        "structural_divergence": 1,
+        "state_set_never_read": 1
+      },
+      "dead_state_rate": 0.011764705882352941,
+      "exploration_rate": 0.8347826086956521,
+      "persistence_rate": 0.9074074074074074,
+      "analyzable_rate": 0.034782608695652174,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 180
+    },
+    {
+      "work_id": "lfq8h9dg5zyp2pl8",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Medium",
+      "era": "2016–2020",
+      "author_group": "author:seawolf design",
+      "completion_tier": "unverified",
+      "n_nodes": 38,
+      "n_edges": 48,
+      "n_choice_points": 9,
+      "counts_by_role": {
+        "diverging": 5,
+        "exploration_return": 1,
+        "converging": 3
+      },
+      "counts_by_consequence": {
+        "state_read_before_merge_only": 5,
+        "state_persists_after_merge": 4
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.1111111111111111,
+      "persistence_rate": 1.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "mfvcyfbad9n4j4gd",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Long",
+      "era": "2021+",
+      "author_group": "author:negsec",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 164,
+      "n_edges": 318,
+      "n_choice_points": 84,
+      "counts_by_role": {
+        "converging": 34,
+        "exploration_return": 30,
+        "diverging": 20
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 45,
+        "history_read_after_merge": 5,
+        "none_detected": 9,
+        "state_read_beyond_bound": 10,
+        "state_read_before_merge_only": 11,
+        "structural_divergence": 4
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.35714285714285715,
+      "persistence_rate": 0.78125,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 5
+    },
+    {
+      "work_id": "n7k9ifncyz4acceb",
+      "engine": "harlowe",
+      "genre": "sci-fi",
+      "size_band": "Medium",
+      "era": "2016–2020",
+      "author_group": "author:ingrid wolf",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 29,
+      "n_edges": 38,
+      "n_choice_points": 8,
+      "counts_by_role": {
+        "interface_meta": 1,
+        "converging": 6,
+        "diverging": 1
+      },
+      "counts_by_consequence": {
+        "none_detected": 7,
+        "structural_divergence": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "namvy6r1sotkyznu",
+      "engine": "harlowe",
+      "genre": "romance",
+      "size_band": "Long",
+      "era": "2016–2020",
+      "author_group": "author:raymond vermeulen",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 60,
+      "n_edges": 93,
+      "n_choice_points": 25,
+      "counts_by_role": {
+        "converging": 24,
+        "diverging": 1
+      },
+      "counts_by_consequence": {
+        "none_detected": 14,
+        "state_persists_after_merge": 10,
+        "state_read_before_merge_only": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.4166666666666667,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "o3cdvqqrq89a1ph5",
+      "engine": "harlowe",
+      "genre": "sci-fi",
+      "size_band": "Long",
+      "era": "2016–2020",
+      "author_group": "author:collin pointon",
+      "completion_tier": "unverified",
+      "n_nodes": 201,
+      "n_edges": 291,
+      "n_choice_points": 71,
+      "counts_by_role": {
+        "converging": 50,
+        "exploration_return": 14,
+        "diverging": 7
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 33,
+        "none_detected": 26,
+        "state_set_never_read": 5,
+        "state_read_beyond_bound": 2,
+        "state_read_before_merge_only": 5
+      },
+      "dead_state_rate": 0.1111111111111111,
+      "exploration_rate": 0.19718309859154928,
+      "persistence_rate": 0.515625,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 77
+    },
+    {
+      "work_id": "pmgkqufr0w5dxika",
+      "engine": "chapbook",
+      "genre": "suspense",
+      "size_band": "Long",
+      "era": "2016–2020",
+      "author_group": "author:john c. knudsen",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 260,
+      "n_edges": 325,
+      "n_choice_points": 61,
+      "counts_by_role": {
+        "converging": 60,
+        "interface_meta": 1
+      },
+      "counts_by_consequence": {
+        "state_read_beyond_bound": 51,
+        "state_persists_after_merge": 9,
+        "none_detected": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.15,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "pwrb879h4ucu4x59",
+      "engine": "sugarcube",
+      "genre": "suspense",
+      "size_band": "Short",
+      "era": "2021+",
+      "author_group": "author:lionstooth",
+      "completion_tier": "unverified",
+      "n_nodes": 24,
+      "n_edges": 39,
+      "n_choice_points": 10,
+      "counts_by_role": {
+        "diverging": 3,
+        "exploration_return": 6,
+        "converging": 1
+      },
+      "counts_by_consequence": {
+        "state_read_before_merge_only": 2,
+        "state_persists_after_merge": 7,
+        "structural_divergence": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.6,
+      "persistence_rate": 1.0,
+      "analyzable_rate": 0.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 10
+    },
+    {
+      "work_id": "rh69aufl9felo8y3",
+      "engine": "sugarcube",
+      "genre": "romance",
+      "size_band": "Long",
+      "era": "2021+",
+      "author_group": "author:petricakegames-if",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 179,
+      "n_edges": 186,
+      "n_choice_points": 2,
+      "counts_by_role": {
+        "diverging": 2
+      },
+      "counts_by_consequence": {
+        "structural_divergence": 2
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "rq150gkem19z87ux",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Medium",
+      "era": "2016–2020",
+      "author_group": "author:tobias paul",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 62,
+      "n_edges": 85,
+      "n_choice_points": 18,
+      "counts_by_role": {
+        "converging": 14,
+        "diverging": 1,
+        "exploration_return": 3
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 9,
+        "none_detected": 8,
+        "state_read_before_merge_only": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.16666666666666666,
+      "persistence_rate": 0.5294117647058824,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "sz9u6q8sj6yhb6x7",
+      "engine": "harlowe",
+      "genre": "romance",
+      "size_band": "Medium",
+      "era": "2021+",
+      "author_group": "author:tabitha",
+      "completion_tier": "unverified",
+      "n_nodes": 109,
+      "n_edges": 192,
+      "n_choice_points": 71,
+      "counts_by_role": {
+        "converging": 54,
+        "same_target_state": 13,
+        "diverging": 4
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 60,
+        "state_read_beyond_bound": 4,
+        "history_read_after_merge": 2,
+        "none_detected": 2,
+        "state_read_before_merge_only": 3
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.9253731343283582,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 87
+    },
+    {
+      "work_id": "u2yfmhhj04vtsbep",
+      "engine": "harlowe",
+      "genre": "sci-fi",
+      "size_band": "Short",
+      "era": "2016–2020",
+      "author_group": "author:binarydoubts",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 42,
+      "n_edges": 46,
+      "n_choice_points": 5,
+      "counts_by_role": {
+        "converging": 5
+      },
+      "counts_by_consequence": {
+        "none_detected": 5
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "v7pnzwavws874ka7",
+      "engine": "harlowe",
+      "genre": "romance",
+      "size_band": "Long",
+      "era": "2021+",
+      "author_group": "author:sasinguntag",
+      "completion_tier": "unverified",
+      "n_nodes": 134,
+      "n_edges": 169,
+      "n_choice_points": 25,
+      "counts_by_role": {
+        "converging": 10,
+        "diverging": 12,
+        "exploration_return": 3
+      },
+      "counts_by_consequence": {
+        "none_detected": 13,
+        "structural_divergence": 12
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.12,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "vgl3gdu4a62k3yp",
+      "engine": "other",
+      "genre": "suspense",
+      "size_band": "Short",
+      "era": "pre2016",
+      "author_group": "author:sam",
+      "completion_tier": "explicit_partial",
+      "n_nodes": 8,
+      "n_edges": 11,
+      "n_choice_points": 4,
+      "counts_by_role": {
+        "diverging": 1,
+        "converging": 3
+      },
+      "counts_by_consequence": {
+        "state_read_beyond_bound": 1,
+        "state_persists_after_merge": 3
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 1.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "wkxx43787o66iilc",
+      "engine": "sugarcube",
+      "genre": "suspense",
+      "size_band": "Long",
+      "era": "2021+",
+      "author_group": "author:estif, interstitial, cliffraven, mackhep07",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 345,
+      "n_edges": 692,
+      "n_choice_points": 207,
+      "counts_by_role": {
+        "exploration_return": 185,
+        "converging": 17,
+        "diverging": 2,
+        "same_target_state": 3
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 135,
+        "none_detected": 70,
+        "state_read_before_merge_only": 1,
+        "state_read_beyond_bound": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.893719806763285,
+      "persistence_rate": 0.6585365853658537,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 200
+    },
+    {
+      "work_id": "xbam12q1k8h8jfzd",
+      "engine": "harlowe",
+      "genre": "suspense",
+      "size_band": "Medium",
+      "era": "2016–2020",
+      "author_group": "author:brooke burgess",
+      "completion_tier": "ending_evidence_no_partial_marker",
+      "n_nodes": 54,
+      "n_edges": 82,
+      "n_choice_points": 21,
+      "counts_by_role": {
+        "converging": 21
+      },
+      "counts_by_consequence": {
+        "none_detected": 21
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.0,
+      "persistence_rate": 0.0,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 0
+    },
+    {
+      "work_id": "zlw8or2nlhy8h080",
+      "engine": "chapbook",
+      "genre": "sci-fi",
+      "size_band": "Long",
+      "era": "2016–2020",
+      "author_group": "author:gibbo",
+      "completion_tier": "unverified",
+      "n_nodes": 240,
+      "n_edges": 395,
+      "n_choice_points": 91,
+      "counts_by_role": {
+        "exploration_return": 74,
+        "diverging": 17
+      },
+      "counts_by_consequence": {
+        "state_persists_after_merge": 69,
+        "state_read_beyond_bound": 2,
+        "state_read_before_merge_only": 14,
+        "none_detected": 5,
+        "structural_divergence": 1
+      },
+      "dead_state_rate": 0.0,
+      "exploration_rate": 0.8131868131868132,
+      "persistence_rate": 0.9324324324324325,
+      "analyzable_rate": 1.0,
+      "path_walks_sampled": 200,
+      "path_walks_truncated": 29
+    }
+  ]
+}

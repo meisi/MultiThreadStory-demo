@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "synthetic_ground_truth": {
+    "roles": {
+      "n": 11,
+      "accuracy": 1.0,
+      "per_label": {
+        "converging": {
+          "support": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "customization": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "diverging": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "exploration_return": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "same_target_state": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    },
+    "consequences": {
+      "n": 11,
+      "accuracy": 1.0,
+      "per_label": {
+        "display_only": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "none_detected": {
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "state_persists_after_merge": {
+          "support": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "state_set_never_read": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "structural_divergence": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "mutation_testing": [
+    {
+      "id": "namvy6r1sotkyznu",
+      "title": "Just Talk to Them",
+      "persists_before": 10,
+      "persists_after_strip_conds": 0,
+      "detected_drop": true
+    },
+    {
+      "id": "l8tr8m9tlkgix1sk",
+      "title": "Detritus",
+      "persists_before": 60,
+      "persists_after_strip_conds": 0,
+      "detected_drop": true
+    },
+    {
+      "id": "fpd03vud4z28qegt",
+      "title": "Burtonport, 1985",
+      "persists_before": 6,
+      "persists_after_strip_conds": 0,
+      "detected_drop": true
+    }
+  ],
+  "k_sensitivity": {
+    "K=5": {
+      "none_detected": 539,
+      "state_read_beyond_bound": 156,
+      "state_persists_after_merge": 621,
+      "state_read_before_merge_only": 166,
+      "history_read_after_merge": 57,
+      "display_only": 71,
+      "structural_divergence": 47,
+      "state_set_never_read": 17
+    },
+    "K=10": {
+      "none_detected": 537,
+      "state_read_beyond_bound": 145,
+      "state_persists_after_merge": 710,
+      "state_read_before_merge_only": 93,
+      "history_read_after_merge": 56,
+      "display_only": 71,
+      "structural_divergence": 47,
+      "state_set_never_read": 15
+    },
+    "K=25": {
+      "none_detected": 537,
+      "state_persists_after_merge": 741,
+      "state_read_before_merge_only": 88,
+      "history_read_after_merge": 45,
+      "state_read_beyond_bound": 130,
+      "display_only": 71,
+      "structural_divergence": 47,
+      "state_set_never_read": 15
+    },
+    "K=50": {
+      "none_detected": 535,
+      "state_persists_after_merge": 751,
+      "state_read_before_merge_only": 87,
+      "history_read_after_merge": 47,
+      "state_read_beyond_bound": 121,
+      "display_only": 71,
+      "structural_divergence": 47,
+      "state_set_never_read": 15
+    }
+  }
+}

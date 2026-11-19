@@ -17,7 +17,7 @@ function inspect() {
   const title = document.createElement('strong');
   title.textContent = conflicts.length ? `${conflicts.length} ownership conflict${conflicts.length === 1 ? '' : 's'} found` : consequenceRisk ? 'A consequence may be lost' : 'No recognized ownership conflict'; box.append(title);
   for (const conflict of conflicts) {
-    paragraph(box, `Path ${conflict.path === 'maya' ? 'A' : 'B'} · “${conflict.quote}”`, 'evidence'); paragraph(box, conflict.message);
+    paragraph(box, `Path ${conflict.path === 'maya' ? 'A' : 'B'} · “${conflict.quote}”`, 'evidence'); paragraph(box, conflict.message); paragraph(box, `Incoming history evidence: “${conflict.evidence}”`, 'evidence');
   }
   if (consequenceRisk) paragraph(box, 'This passage omits the key. Check that the ownership choice still affects access.');
   if (!conflicts.length && !consequenceRisk) paragraph(box, 'The sample rules found no matching claim. This is not a general consistency guarantee.');
