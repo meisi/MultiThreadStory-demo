@@ -1,0 +1,368 @@
+{
+  "few_shot_dev_ids_excluded_from_37": [
+    "q01",
+    "q03",
+    "q11",
+    "q21",
+    "u01"
+  ],
+  "schema_prompt_sha256": "78f6c04a2057b96f7ff3122862a6cae0c521053f4adee1150ffa29e8b643236c",
+  "conditions": {
+    "no_think_prompt_only": {
+      "config": {
+        "structured_output": false,
+        "reasoning_effort": "none",
+        "max_tokens": 512,
+        "timeout": 30,
+        "repeats": 3
+      },
+      "dev_excl_few_shot_37": {
+        "n_items": 37,
+        "n_answerable": 28,
+        "n_unanswerable": 9,
+        "repeats": 3,
+        "format_validity_all": "111/111 (100.00%)",
+        "format_validity_non_refusal": "81/81 (100.00%)",
+        "consistency": "37/37 (100.00%)",
+        "spec_exact_match_mean": 0.9286,
+        "execution_match_mean": 0.9643,
+        "false_refusal_explicit_mean": 0.0357,
+        "refusal_recall_explicit_mean": 1.0,
+        "refusal_precision_explicit_mean": 0.9,
+        "latency_s": {
+          "min": 0.214,
+          "median": 0.455,
+          "mean": 0.471,
+          "max": 0.809
+        },
+        "mean_reasoning_tokens": 0.0,
+        "truncated_length_calls": 0,
+        "run1_failures": [
+          {
+            "id": "q09",
+            "cat": "false refusal",
+            "err": null,
+            "pred": "dead_state_rate is a work-level field, not available for choice_point units"
+          },
+          {
+            "id": "q16",
+            "cat": "wrong metric",
+            "err": null,
+            "pred": {
+              "unit": "work",
+              "filter": [],
+              "group_by": "completion_tier",
+              "metric": {
+                "name": "count"
+              },
+              "split": "none"
+            }
+          }
+        ]
+      },
+      "dev_all_42": {
+        "n_items": 42,
+        "n_answerable": 32,
+        "n_unanswerable": 10,
+        "repeats": 3,
+        "format_validity_all": "126/126 (100.00%)",
+        "format_validity_non_refusal": "93/93 (100.00%)",
+        "consistency": "42/42 (100.00%)",
+        "spec_exact_match_mean": 0.9375,
+        "execution_match_mean": 0.9688,
+        "false_refusal_explicit_mean": 0.0312,
+        "refusal_recall_explicit_mean": 1.0,
+        "refusal_precision_explicit_mean": 0.9091,
+        "latency_s": {
+          "min": 0.214,
+          "median": 0.492,
+          "mean": 0.485,
+          "max": 0.891
+        },
+        "mean_reasoning_tokens": 0.0,
+        "truncated_length_calls": 0,
+        "run1_failures": [
+          {
+            "id": "q09",
+            "cat": "false refusal",
+            "err": null,
+            "pred": "dead_state_rate is a work-level field, not available for choice_point units"
+          },
+          {
+            "id": "q16",
+            "cat": "wrong metric",
+            "err": null,
+            "pred": {
+              "unit": "work",
+              "filter": [],
+              "group_by": "completion_tier",
+              "metric": {
+                "name": "count"
+              },
+              "split": "none"
+            }
+          }
+        ]
+      }
+    },
+    "no_think_schema": {
+      "config": {
+        "structured_output": true,
+        "reasoning_effort": "none",
+        "max_tokens": 512,
+        "timeout": 30,
+        "repeats": 3
+      },
+      "dev_excl_few_shot_37": {
+        "n_items": 37,
+        "n_answerable": 28,
+        "n_unanswerable": 9,
+        "repeats": 3,
+        "format_validity_all": "111/111 (100.00%)",
+        "format_validity_non_refusal": "81/81 (100.00%)",
+        "consistency": "37/37 (100.00%)",
+        "spec_exact_match_mean": 0.9286,
+        "execution_match_mean": 0.9643,
+        "false_refusal_explicit_mean": 0.0357,
+        "refusal_recall_explicit_mean": 1.0,
+        "refusal_precision_explicit_mean": 0.9,
+        "latency_s": {
+          "min": 0.245,
+          "median": 0.479,
+          "mean": 0.495,
+          "max": 0.849
+        },
+        "mean_reasoning_tokens": 0.0,
+        "truncated_length_calls": 0,
+        "run1_failures": [
+          {
+            "id": "q09",
+            "cat": "false refusal",
+            "err": null,
+            "pred": "dead_state_rate is a work-level field, not available for choice_point units"
+          },
+          {
+            "id": "q16",
+            "cat": "wrong metric",
+            "err": null,
+            "pred": {
+              "unit": "work",
+              "filter": [],
+              "group_by": "completion_tier",
+              "metric": {
+                "name": "count"
+              },
+              "split": "none"
+            }
+          }
+        ]
+      },
+      "dev_all_42": {
+        "n_items": 42,
+        "n_answerable": 32,
+        "n_unanswerable": 10,
+        "repeats": 3,
+        "format_validity_all": "126/126 (100.00%)",
+        "format_validity_non_refusal": "93/93 (100.00%)",
+        "consistency": "42/42 (100.00%)",
+        "spec_exact_match_mean": 0.9375,
+        "execution_match_mean": 0.9688,
+        "false_refusal_explicit_mean": 0.0312,
+        "refusal_recall_explicit_mean": 1.0,
+        "refusal_precision_explicit_mean": 0.9091,
+        "latency_s": {
+          "min": 0.226,
+          "median": 0.51,
+          "mean": 0.507,
+          "max": 0.869
+        },
+        "mean_reasoning_tokens": 0.0,
+        "truncated_length_calls": 0,
+        "run1_failures": [
+          {
+            "id": "q09",
+            "cat": "false refusal",
+            "err": null,
+            "pred": "dead_state_rate is a work-level field, not available for choice_point units"
+          },
+          {
+            "id": "q16",
+            "cat": "wrong metric",
+            "err": null,
+            "pred": {
+              "unit": "work",
+              "filter": [],
+              "group_by": "completion_tier",
+              "metric": {
+                "name": "count"
+              },
+              "split": "none"
+            }
+          }
+        ]
+      }
+    },
+    "think_on_prompt_only": {
+      "config": {
+        "structured_output": false,
+        "reasoning_effort": null,
+        "max_tokens": 2048,
+        "timeout": 90,
+        "repeats": 1
+      },
+      "dev_excl_few_shot_37": {
+        "n_items": 37,
+        "n_answerable": 28,
+        "n_unanswerable": 9,
+        "repeats": 1,
+        "format_validity_all": "35/37 (94.59%)",
+        "format_validity_non_refusal": "26/28 (92.86%)",
+        "consistency": "37/37 (100.00%)",
+        "spec_exact_match_mean": 0.9286,
+        "execution_match_mean": 0.9286,
+        "false_refusal_explicit_mean": 0.0,
+        "refusal_recall_explicit_mean": 1.0,
+        "refusal_precision_explicit_mean": 1.0,
+        "latency_s": {
+          "min": 0.795,
+          "median": 5.845,
+          "mean": 6.134,
+          "max": 17.041
+        },
+        "mean_reasoning_tokens": 639.6,
+        "truncated_length_calls": 2,
+        "run1_failures": [
+          {
+            "id": "q04",
+            "cat": "invalid spec",
+            "err": "parse_or_http_error: Expecting value: line 1 column 1 (char 0)",
+            "pred": ""
+          },
+          {
+            "id": "q09",
+            "cat": "invalid spec",
+            "err": "parse_or_http_error: Expecting value: line 1 column 1 (char 0)",
+            "pred": ""
+          }
+        ]
+      },
+      "dev_all_42": {
+        "n_items": 42,
+        "n_answerable": 32,
+        "n_unanswerable": 10,
+        "repeats": 1,
+        "format_validity_all": "40/42 (95.24%)",
+        "format_validity_non_refusal": "30/32 (93.75%)",
+        "consistency": "42/42 (100.00%)",
+        "spec_exact_match_mean": 0.9375,
+        "execution_match_mean": 0.9375,
+        "false_refusal_explicit_mean": 0.0,
+        "refusal_recall_explicit_mean": 1.0,
+        "refusal_precision_explicit_mean": 1.0,
+        "latency_s": {
+          "min": 0.795,
+          "median": 5.877,
+          "mean": 6.041,
+          "max": 17.041
+        },
+        "mean_reasoning_tokens": 627.6,
+        "truncated_length_calls": 2,
+        "run1_failures": [
+          {
+            "id": "q04",
+            "cat": "invalid spec",
+            "err": "parse_or_http_error: Expecting value: line 1 column 1 (char 0)",
+            "pred": ""
+          },
+          {
+            "id": "q09",
+            "cat": "invalid spec",
+            "err": "parse_or_http_error: Expecting value: line 1 column 1 (char 0)",
+            "pred": ""
+          }
+        ]
+      }
+    },
+    "think_on_schema": {
+      "config": {
+        "structured_output": true,
+        "reasoning_effort": null,
+        "max_tokens": 2048,
+        "timeout": 90,
+        "repeats": 1
+      },
+      "dev_excl_few_shot_37": {
+        "n_items": 37,
+        "n_answerable": 28,
+        "n_unanswerable": 9,
+        "repeats": 1,
+        "format_validity_all": "35/37 (94.59%)",
+        "format_validity_non_refusal": "26/28 (92.86%)",
+        "consistency": "37/37 (100.00%)",
+        "spec_exact_match_mean": 0.9286,
+        "execution_match_mean": 0.9286,
+        "false_refusal_explicit_mean": 0.0,
+        "refusal_recall_explicit_mean": 1.0,
+        "refusal_precision_explicit_mean": 1.0,
+        "latency_s": {
+          "min": 0.815,
+          "median": 5.962,
+          "mean": 6.297,
+          "max": 17.628
+        },
+        "mean_reasoning_tokens": 639.6,
+        "truncated_length_calls": 2,
+        "run1_failures": [
+          {
+            "id": "q04",
+            "cat": "invalid spec",
+            "err": "parse_or_http_error: Expecting value: line 1 column 1 (char 0)",
+            "pred": ""
+          },
+          {
+            "id": "q09",
+            "cat": "invalid spec",
+            "err": "parse_or_http_error: Expecting value: line 1 column 1 (char 0)",
+            "pred": ""
+          }
+        ]
+      },
+      "dev_all_42": {
+        "n_items": 42,
+        "n_answerable": 32,
+        "n_unanswerable": 10,
+        "repeats": 1,
+        "format_validity_all": "40/42 (95.24%)",
+        "format_validity_non_refusal": "30/32 (93.75%)",
+        "consistency": "42/42 (100.00%)",
+        "spec_exact_match_mean": 0.9375,
+        "execution_match_mean": 0.9375,
+        "false_refusal_explicit_mean": 0.0,
+        "refusal_recall_explicit_mean": 1.0,
+        "refusal_precision_explicit_mean": 1.0,
+        "latency_s": {
+          "min": 0.815,
+          "median": 6.011,
+          "mean": 6.203,
+          "max": 17.628
+        },
+        "mean_reasoning_tokens": 627.6,
+        "truncated_length_calls": 2,
+        "run1_failures": [
+          {
+            "id": "q04",
+            "cat": "invalid spec",
+            "err": "parse_or_http_error: Expecting value: line 1 column 1 (char 0)",
+            "pred": ""
+          },
+          {
+            "id": "q09",
+            "cat": "invalid spec",
+            "err": "parse_or_http_error: Expecting value: line 1 column 1 (char 0)",
+            "pred": ""
+          }
+        ]
+      }
+    }
+  }
+}

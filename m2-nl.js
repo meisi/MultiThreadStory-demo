@@ -2,38 +2,204 @@
  * Phase 4b (M2): Pluggable NL-to-spec translator (external provider OFF by default)
  * and template-only result renderer. Never sends story prose; never invents numbers.
  */
-import { CP_FIELDS, GROUP_BY_BY_UNIT, WORK_FIELDS, validateSpec } from './m2-query.js';
+import {
+  ALLOWED_METRICS,
+  ALLOWED_OPS,
+  ALLOWED_SPLITS,
+  CP_FIELDS,
+  CP_FIELD_TYPES,
+  ENUM_FIELDS,
+  GROUP_BY_BY_UNIT,
+  WORK_FIELDS,
+  WORK_FIELD_TYPES,
+  validateSpec,
+} from './m2-query.js';
 
 const UNANSWERABLE_RE = /\b(?:literary\s+quality|best\s+written|good\s+writing|sentiment|emotion|tone|prose|dialogue\s+text|character\s+names?|author\s+age|gender|income|sales|revenue|fix\s+my\s+story|rewrite|generate\s+story|predict\s+winner|causal|why\s+did\s+the\s+author)\b/i;
 const AMBIGUOUS_RE = /^(?:show\s+(?:me\s+)?(?:the\s+)?(?:thing|stuff|data|it|something)|analyze|help|compare)\s*\??$/i;
 
-const SCHEMA_PROMPT = [
-  'Translate the user instruction into a JSON query spec for the M2 interactive-fiction dataset.',
-  'Allowed unit: "choice_point" or "work".',
-  `choice_point fields: ${[...CP_FIELDS].join(', ')}.`,
-  `work fields: ${[...WORK_FIELDS].join(', ')}.`,
-  'Allowed filter ops: eq, neq, in, lt, lte, gt, gte.',
-  'Allowed metrics: count (no field), mean, median, rate (with field).',
-  `choice_point group_by: ${[...GROUP_BY_BY_UNIT.choice_point].join(', ')}, or null.`,
-  `work group_by: ${[...GROUP_BY_BY_UNIT.work].join(', ')}, or null.`,
-  'Allowed split: "author_group_cv" or "none".',
-  'If the question asks about prose, literary quality, sentiment, causal reasons, role motifs/paths, or anything outside this schema, respond ONLY with {"refuse": "<short reason>"}.',
-  'Otherwise respond ONLY with the JSON spec object.',
-].join('\n');
+export const DEFAULT_MODEL = 'qwen/qwen3.6-35b-a3b';
+export const DEFAULT_MAX_TOKENS = 512;
+export const DEFAULT_TIMEOUT = 30;
+export const DEFAULT_REASONING_EFFORT = 'none';
+export const DEFAULT_STRUCTURED_OUTPUT = true;
+export const FEW_SHOT_DEV_IDS = ['q01', 'q03', 'q11', 'q21', 'u01'];
 
-export function createLmStudioProvider({ endpoint = 'http://localhost:1234/v1/chat/completions', model = 'qwen/qwen3.6-35b-a3b', fetchImpl = globalThis.fetch } = {}) {
+// Categorical enum values read from public/m2/choice_points.jsonl and works.json (verified against Python in tests)
+export const ENUM_VALUES = {
+  role: ['converging', 'customization', 'diverging', 'exploration_return', 'interface_meta', 'same_target_state'],
+  consequence_class: ['display_only', 'history_read_after_merge', 'none_detected', 'state_persists_after_merge', 'state_read_before_merge_only', 'state_read_beyond_bound', 'state_set_never_read', 'structural_divergence'],
+  coverage: ['analyzable', 'limited_local'],
+  engine: ['chapbook', 'harlowe', 'other', 'sugarcube'],
+  genre: ['mixed', 'romance', 'sci-fi', 'suspense'],
+  size_band: ['Long', 'Medium', 'Short'],
+  completion_tier: ['ending_evidence_no_partial_marker', 'explicit_partial', 'unverified'],
+  era: ['2016\u20132020', '2021+', 'pre2016'],
+};
+
+// Few-shot examples drawn strictly from test/m2_nl_eval.json (dev set only)
+export const FEW_SHOT_EXAMPLES = [
+  ['q01', 'count analyzable diverging choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }, { field: 'role', op: 'eq', value: 'diverging' }], group_by: 'genre', metric: { name: 'count' }, split: 'author_group_cv' }],
+  ['q03', 'median read delay for analyzable choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }], group_by: 'genre', metric: { name: 'median', field: 'set_to_first_read_dist' }, split: 'author_group_cv' }],
+  ['q11', 'mean exploration_rate of works by genre', { unit: 'work', filter: [], group_by: 'genre', metric: { name: 'mean', field: 'exploration_rate' }, split: 'author_group_cv' }],
+  ['q21', 'rate of read_within_K for analyzable converging choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }, { field: 'role', op: 'eq', value: 'converging' }], group_by: 'genre', metric: { name: 'rate', field: 'read_within_K' }, split: 'author_group_cv' }],
+  ['u01', 'which romance story has the best literary quality?', { refuse: 'literary quality is outside the M2 schema' }],
+];
+
+function pyJson(obj) {
+  // Match Python json.dumps(..., ensure_ascii=False) spacing (", " and ": ")
+  if (obj === null) return 'null';
+  if (typeof obj === 'boolean' || typeof obj === 'number') return String(obj);
+  if (typeof obj === 'string') return JSON.stringify(obj);
+  if (Array.isArray(obj)) return '[' + obj.map(pyJson).join(', ') + ']';
+  return '{' + Object.entries(obj).map(([k, v]) => `${JSON.stringify(k)}: ${pyJson(v)}`).join(', ') + '}';
+}
+
+export function buildSchemaPrompt(enumValues = ENUM_VALUES, fewShotExamples = FEW_SHOT_EXAMPLES) {
+  const cpTyped = Object.keys(CP_FIELD_TYPES).sort().map(k => `${k} (${CP_FIELD_TYPES[k]})`).join(', ');
+  const workTyped = Object.keys(WORK_FIELD_TYPES).sort().map(k => `${k} (${WORK_FIELD_TYPES[k]})`).join(', ');
+  const boolFields = Object.keys(CP_FIELD_TYPES).filter(k => CP_FIELD_TYPES[k] === 'bool').sort().join(', ');
+
+  const lines = [
+    'Translate the user instruction into a JSON query spec for the M2 interactive-fiction dataset.',
+    'Exact output JSON structure:',
+    '{"unit": "choice_point"|"work", "filter": [{"field": "<field>", "op": "<op>", "value": <val>}], "group_by": "<field>"|null, "metric": {"name": "count"|"mean"|"median"|"rate", "field": "<field>"?, "value": <val>?}, "split": "author_group_cv"|"none"}',
+    'Structural rules:',
+    '- "filter" MUST ALWAYS be a JSON list of {"field", "op", "value"} objects (use [] when there are no filters). Never use an object/map for "filter".',
+    '- "metric" MUST ALWAYS be a JSON object (never a string). Use {"name": "count"} with no field; use {"name": "mean"|"median", "field": "<num_field>"}; use {"name": "rate", "field": "<field>"} or {"name": "rate", "field": "<field>", "value": <val>}.',
+    `- For "rate": on boolean fields (${boolFields}), "value" may be omitted (share of true rows). On non-boolean fields (such as string fields), "value" is REQUIRED and computes the share of rows equal to "value" (e.g. {"name": "rate", "field": "role", "value": "diverging"}).`,
+    '- For op "in", "value" MUST be a JSON list of allowed values.',
+    '- Default "split" is "author_group_cv".',
+    'Allowed unit: "choice_point" or "work".',
+    `choice_point fields: ${cpTyped}.`,
+    `work fields: ${workTyped}.`,
+    `Allowed filter ops: ${[...ALLOWED_OPS].sort().join(', ')}.`,
+    `Allowed metrics: ${[...ALLOWED_METRICS].sort().join(', ')}.`,
+    `choice_point group_by: ${[...GROUP_BY_BY_UNIT.choice_point].sort().join(', ')}, or null.`,
+    `work group_by: ${[...GROUP_BY_BY_UNIT.work].sort().join(', ')}, or null.`,
+    `Allowed split: ${[...ALLOWED_SPLITS].sort().join(', ')}.`,
+    'Allowed categorical enum values (case-sensitive):',
+  ];
+  for (const fld of ENUM_FIELDS) {
+    lines.push(`- ${fld}: ${pyJson(enumValues[fld])}`);
+  }
+  lines.push('If the question asks about prose, literary quality, sentiment, causal reasons, role motifs/paths, or anything outside this schema, respond ONLY with {"refuse": "<short reason>"}.');
+  lines.push('Otherwise respond ONLY with the JSON spec object.');
+  lines.push('Examples:');
+  for (const [, instr, out] of fewShotExamples) {
+    lines.push(`Instruction: ${instr}`);
+    lines.push(`Output: ${pyJson(out)}`);
+  }
+  return lines.join('\n');
+}
+
+export function buildResponseJsonSchema(enumValues = ENUM_VALUES) {
+  const unitBranch = (unitName, fieldTypes, groupBySet) => {
+    const allFields = Object.keys(fieldTypes).sort();
+    const numFields = allFields.filter(k => fieldTypes[k] === 'num');
+    const boolFields = allFields.filter(k => fieldTypes[k] === 'bool');
+    const nonboolFields = allFields.filter(k => fieldTypes[k] !== 'bool');
+
+    const filterItemBranches = allFields.map(fld => {
+      const ft = fieldTypes[fld];
+      let valSchema;
+      let ops;
+      if (fld in enumValues) {
+        valSchema = { anyOf: [{ type: 'string', enum: enumValues[fld] }, { type: 'array', items: { type: 'string', enum: enumValues[fld] } }] };
+        ops = ['eq', 'neq', 'in'];
+      } else if (ft === 'bool') {
+        valSchema = { type: 'boolean' };
+        ops = ['eq', 'neq'];
+      } else if (ft === 'num') {
+        valSchema = { anyOf: [{ type: 'number' }, { type: 'array', items: { type: 'number' } }] };
+        ops = [...ALLOWED_OPS].sort();
+      } else {
+        valSchema = { anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] };
+        ops = ['eq', 'neq', 'in'];
+      }
+      return {
+        type: 'object',
+        properties: {
+          field: { type: 'string', enum: [fld] },
+          op: { type: 'string', enum: ops },
+          value: valSchema,
+        },
+        required: ['field', 'op', 'value'],
+        additionalProperties: false,
+      };
+    });
+
+    const metricBranches = [
+      { type: 'object', properties: { name: { type: 'string', enum: ['count'] } }, required: ['name'], additionalProperties: false },
+      { type: 'object', properties: { name: { type: 'string', enum: ['mean', 'median'] }, field: { type: 'string', enum: numFields } }, required: ['name', 'field'], additionalProperties: false },
+    ];
+    if (boolFields.length) {
+      metricBranches.push({ type: 'object', properties: { name: { type: 'string', enum: ['rate'] }, field: { type: 'string', enum: boolFields } }, required: ['name', 'field'], additionalProperties: false });
+    }
+    for (const fld of nonboolFields) {
+      const vSchema = fld in enumValues ? { type: 'string', enum: enumValues[fld] } : (fieldTypes[fld] === 'num' ? { type: 'number' } : { type: 'string' });
+      metricBranches.push({ type: 'object', properties: { name: { type: 'string', enum: ['rate'] }, field: { type: 'string', enum: [fld] }, value: vSchema }, required: ['name', 'field', 'value'], additionalProperties: false });
+    }
+
+    return {
+      type: 'object',
+      properties: {
+        unit: { type: 'string', enum: [unitName] },
+        filter: { type: 'array', items: { oneOf: filterItemBranches } },
+        group_by: { anyOf: [{ type: 'string', enum: [...groupBySet].sort() }, { type: 'null' }] },
+        metric: { oneOf: metricBranches },
+        split: { type: 'string', enum: [...ALLOWED_SPLITS].sort() },
+      },
+      required: ['unit', 'filter', 'group_by', 'metric', 'split'],
+      additionalProperties: false,
+    };
+  };
+
+  return {
+    oneOf: [
+      { type: 'object', properties: { refuse: { type: 'string', minLength: 1 } }, required: ['refuse'], additionalProperties: false },
+      unitBranch('choice_point', CP_FIELD_TYPES, GROUP_BY_BY_UNIT.choice_point),
+      unitBranch('work', WORK_FIELD_TYPES, GROUP_BY_BY_UNIT.work),
+    ],
+  };
+}
+
+export const SCHEMA_PROMPT = buildSchemaPrompt();
+export const RESPONSE_JSON_SCHEMA = buildResponseJsonSchema();
+
+export function createLmStudioProvider({
+  endpoint = 'http://localhost:1234/v1/chat/completions',
+  model = DEFAULT_MODEL,
+  fetchImpl = globalThis.fetch,
+  structuredOutput = DEFAULT_STRUCTURED_OUTPUT,
+  reasoningEffort = DEFAULT_REASONING_EFFORT,
+  maxTokens = DEFAULT_MAX_TOKENS,
+} = {}) {
   return async instructionText => {
+    const body = {
+      model,
+      temperature: 0,
+      messages: [
+        { role: 'system', content: SCHEMA_PROMPT },
+        { role: 'user', content: String(instructionText) },
+      ],
+    };
+    if (maxTokens !== null && maxTokens !== undefined) body.max_tokens = maxTokens;
+    if (reasoningEffort !== null && reasoningEffort !== undefined) body.reasoning_effort = reasoningEffort;
+    if (structuredOutput) {
+      body.response_format = {
+        type: 'json_schema',
+        json_schema: {
+          name: 'm2_query_spec',
+          strict: true,
+          schema: RESPONSE_JSON_SCHEMA,
+        },
+      };
+    }
     const resp = await fetchImpl(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model,
-        temperature: 0,
-        messages: [
-          { role: 'system', content: SCHEMA_PROMPT },
-          { role: 'user', content: String(instructionText) },
-        ],
-      }),
+      body: JSON.stringify(body),
     });
     if (!resp.ok) throw new Error(`LM Studio HTTP ${resp.status}`);
     const data = await resp.json();

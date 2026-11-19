@@ -3,23 +3,32 @@
  * Browser-safe ES module (also runnable in Node).
  */
 
-export const CP_FIELDS = new Set([
-  'work_id', 'engine', 'genre', 'size_band', 'era', 'author_group',
-  'completion_tier', 'role', 'consequence_class', 'coverage',
-  'n_options', 'depth_from_start', 'dist_to_ending', 'pos_norm',
-  'in_cycle', 'merge_distance', 'set_to_first_read_dist', 'read_within_K',
-  'hub_out_degree', 'link_label_tokens',
-]);
+export const CP_FIELD_TYPES = {
+  work_id: 'str', engine: 'str', genre: 'str', size_band: 'str',
+  era: 'str', author_group: 'str', completion_tier: 'str',
+  role: 'str', consequence_class: 'str', coverage: 'str',
+  n_options: 'num', depth_from_start: 'num', dist_to_ending: 'num',
+  pos_norm: 'num', in_cycle: 'bool', merge_distance: 'num',
+  set_to_first_read_dist: 'num', read_within_K: 'bool',
+  hub_out_degree: 'num', link_label_tokens: 'num',
+};
 
-export const WORK_FIELDS = new Set([
-  'work_id', 'engine', 'genre', 'size_band', 'era', 'author_group',
-  'completion_tier', 'n_nodes', 'n_edges', 'n_choice_points',
-  'dead_state_rate', 'exploration_rate', 'persistence_rate', 'analyzable_rate',
-]);
+export const WORK_FIELD_TYPES = {
+  work_id: 'str', engine: 'str', genre: 'str', size_band: 'str',
+  era: 'str', author_group: 'str', completion_tier: 'str',
+  n_nodes: 'num', n_edges: 'num', n_choice_points: 'num',
+  dead_state_rate: 'num', exploration_rate: 'num',
+  persistence_rate: 'num', analyzable_rate: 'num',
+};
+
+export const CP_FIELDS = new Set(Object.keys(CP_FIELD_TYPES));
+export const WORK_FIELDS = new Set(Object.keys(WORK_FIELD_TYPES));
 
 export const ALLOWED_OPS = new Set(['eq', 'neq', 'in', 'lt', 'lte', 'gt', 'gte']);
 export const ALLOWED_METRICS = new Set(['count', 'mean', 'median', 'rate']);
 export const ALLOWED_SPLITS = new Set(['author_group_cv', 'none']);
+export const BOOL_FIELDS = new Set(['in_cycle', 'read_within_K']);
+export const ENUM_FIELDS = ['role', 'consequence_class', 'coverage', 'engine', 'genre', 'size_band', 'completion_tier', 'era'];
 export const GROUP_BY_BY_UNIT = {
   choice_point: new Set(['engine', 'genre', 'size_band', 'era', 'completion_tier', 'role', 'consequence_class', 'coverage']),
   work: new Set(['engine', 'genre', 'size_band', 'era', 'completion_tier']),
@@ -47,6 +56,9 @@ export function validateSpec(spec) {
   if (!metric || typeof metric !== 'object') throw new Error('metric must be an object.');
   if (!ALLOWED_METRICS.has(metric.name)) throw new Error(`Disallowed metric name: ${metric.name}`);
   if (metric.name !== 'count' && !fields.has(metric.field)) throw new Error(`Disallowed metric field for ${unit}: ${metric.field}`);
+  if (metric.name === 'rate' && !BOOL_FIELDS.has(metric.field) && (metric.value === undefined || metric.value === null)) {
+    throw new Error(`Metric 'rate' on non-boolean field '${metric.field}' requires 'metric.value' (share of rows equal to value).`);
+  }
 
   const split = spec.split || 'author_group_cv';
   if (!ALLOWED_SPLITS.has(split)) throw new Error(`Disallowed split: ${split}`);
