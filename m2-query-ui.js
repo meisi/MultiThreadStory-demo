@@ -1,4 +1,4 @@
-import { runQuery, validateSpec } from './m2-query.js';
+import { checkSpecWarnings, runQuery, validateSpec } from './m2-query.js';
 import { createLmStudioProvider, renderExplanation, translateInstruction } from './m2-nl.js';
 
 const $ = id => document.getElementById(id);
@@ -14,6 +14,38 @@ function el(tag, text, parent) {
   return n;
 }
 
+function parseScalar(raw) {
+  const v = String(raw ?? '').trim();
+  if (v === 'true') return true;
+  if (v === 'false') return false;
+  if (/^-?\d+(\.\d+)?$/.test(v)) return Number(v);
+  return v;
+}
+
+function formatPlainSpec(spec) {
+  const unitLabel = spec.unit === 'work' ? 'works (story-level)' : 'choice points';
+  const filters = spec.filter || [];
+  const filterTxt = filters.length
+    ? filters.map(f => `${f.field} ${f.op} ${JSON.stringify(f.value)}`).join(' AND ')
+    : 'none (all rows)';
+  const gbTxt = spec.group_by ? spec.group_by : 'none (overall)';
+  const m = spec.metric || {};
+  let metricTxt = m.name || '';
+  if (m.name === 'count') metricTxt = 'count of matched rows';
+  else if (m.name === 'rate' && m.value !== undefined && m.value !== null) metricTxt = `share where ${m.field} == ${JSON.stringify(m.value)}`;
+  else if (m.name === 'rate') metricTxt = `share where ${m.field} is true`;
+  else if (m.field) metricTxt = `${m.name} of ${m.field}`;
+  return `Interpreted query — Unit: ${unitLabel} | Filters: ${filterTxt} | Group by: ${gbTxt} | Metric: ${metricTxt}`;
+}
+
+function showSpecWarnings(spec) {
+  const warnEl = $('m2-q-warning');
+  if (!warnEl) return;
+  const warnings = checkSpecWarnings(spec);
+  warnEl.hidden = !warnings.length;
+  warnEl.textContent = warnings.join(' ');
+}
+
 function buildSpecFromForm() {
   const unit = $('m2-q-unit').value;
   const f1Field = $('m2-q-f1-field').value;
@@ -21,28 +53,63 @@ function buildSpecFromForm() {
   const f1ValRaw = $('m2-q-f1-val').value.trim();
   const filter = [];
   if (f1Field && f1ValRaw) {
-    let val = f1ValRaw;
-    if (val === 'true') val = true;
-    else if (val === 'false') val = false;
-    else if (/^-?\d+(\.\d+)?$/.test(val)) val = Number(val);
+    const val = f1Op === 'in'
+      ? f1ValRaw.split(',').map(s => parseScalar(s)).filter(x => x !== '')
+      : parseScalar(f1ValRaw);
     filter.push({ field: f1Field, op: f1Op, value: val });
   }
   const gb = $('m2-q-groupby').value || null;
   const mName = $('m2-q-metric').value;
   const mField = $('m2-q-mfield').value || null;
-  const metric = mName === 'count' ? { name: 'count' } : { name: mName, field: mField };
+  const mValRaw = $('m2-q-mval')?.value.trim() || '';
+  let metric;
+  if (mName === 'count') {
+    metric = { name: 'count' };
+  } else if (mName === 'rate' && mValRaw) {
+    metric = { name: 'rate', field: mField, value: parseScalar(mValRaw) };
+  } else {
+    metric = { name: mName, field: mField };
+  }
   return {
     unit,
     filter,
     group_by: gb,
     metric,
-    split: 'author_group_cv',
   };
+}
+
+function setSelectIfPresent(id, val) {
+  const sel = $(id);
+  if (!sel) return;
+  const target = val === null || val === undefined ? '' : String(val);
+  if ([...sel.options].some(o => o.value === target)) sel.value = target;
+}
+
+function populateFormFromSpec(spec) {
+  setSelectIfPresent('m2-q-unit', spec.unit || 'choice_point');
+  const f0 = (spec.filter || [])[0];
+  if (f0) {
+    setSelectIfPresent('m2-q-f1-field', f0.field);
+    setSelectIfPresent('m2-q-f1-op', f0.op);
+    if ($('m2-q-f1-val')) {
+      $('m2-q-f1-val').value = Array.isArray(f0.value) ? f0.value.join(', ') : String(f0.value);
+    }
+  } else {
+    setSelectIfPresent('m2-q-f1-field', '');
+    if ($('m2-q-f1-val')) $('m2-q-f1-val').value = '';
+  }
+  setSelectIfPresent('m2-q-groupby', spec.group_by ?? '');
+  setSelectIfPresent('m2-q-metric', spec.metric?.name || 'count');
+  if (spec.metric?.field) setSelectIfPresent('m2-q-mfield', spec.metric.field);
+  if ($('m2-q-mval')) {
+    $('m2-q-mval').value = spec.metric?.value !== undefined && spec.metric?.value !== null ? String(spec.metric.value) : '';
+  }
 }
 
 function syncFormToSpec() {
   const spec = buildSpecFromForm();
   $('m2-q-spec').value = JSON.stringify(spec, null, 2);
+  showSpecWarnings(spec);
 }
 
 async function ensureData() {
@@ -63,8 +130,9 @@ async function executeSpec() {
   try {
     await ensureData();
     const raw = JSON.parse($('m2-q-spec').value);
-    validateSpec(raw);
-    lastResult = runQuery(raw, cpsCache, worksCache);
+    const clean = validateSpec(raw);
+    showSpecWarnings(clean);
+    lastResult = runQuery(clean, cpsCache, worksCache);
     status.textContent = `Matched ${lastResult.total_matched_rows} row(s) across ${lastResult.groups.length} group(s).`;
     if ($('m2-q-summary')) $('m2-q-summary').textContent = renderExplanation(lastResult);
     tbody.replaceChildren();
@@ -87,27 +155,54 @@ async function executeSpec() {
 }
 
 $('m2-nl-translate')?.addEventListener('click', async () => {
-  const useLlm = $('m2-nl-use-llm')?.checked;
-  const provider = useLlm
-    ? createLmStudioProvider({
-        endpoint: $('m2-nl-url')?.value.trim() || 'http://localhost:1234/v1/chat/completions',
-        model: $('m2-nl-model')?.value.trim() || 'qwen/qwen3.6-35b-a3b',
-      })
-    : null;
   const st = $('m2-nl-status');
-  if (st && useLlm) st.textContent = 'Querying local LM Studio…';
-  const res = await translateInstruction($('m2-nl-input')?.value || '', provider);
-  if (res.status !== 'ok') {
-    if (st) st.textContent = `Refused: ${res.reason}`;
+  const interp = $('m2-nl-interpreted');
+  const useLlm = $('m2-nl-use-llm')?.checked;
+  if (!useLlm) {
+    if (interp) interp.hidden = true;
+    if (st) st.textContent = 'Local Qwen NL translation is off. Use the dropdown builder below, or check "Enable local Qwen NL translation" to connect to a local endpoint.';
     return;
   }
-  $('m2-q-spec').value = JSON.stringify(res.spec, null, 2);
-  if (st) st.textContent = `Spec generated (${useLlm ? 'LM Studio' : 'local rule parser'}) — review/edit below, then click "Run query".`;
+  const endpoint = $('m2-nl-url')?.value.trim() || 'http://localhost:1234/v1/chat/completions';
+  const model = $('m2-nl-model')?.value.trim() || 'qwen/qwen3.6-35b-a3b';
+  const provider = createLmStudioProvider({ endpoint, model });
+  if (st) st.textContent = `Querying local endpoint (${model})…`;
+  if (interp) interp.hidden = true;
+  const res = await translateInstruction($('m2-nl-input')?.value || '', provider);
+  if (res.status !== 'ok') {
+    const isUnreachable = /fetch|ECONNREFUSED|network|Failed to fetch|HTTP 404|HTTP 50/i.test(res.reason || '');
+    if (st) {
+      st.textContent = isUnreachable
+        ? `Local endpoint unavailable at ${endpoint}. Use the dropdown builder below instead.`
+        : `Refused: ${res.reason}`;
+    }
+    return;
+  }
+  const displaySpec = {
+    unit: res.spec.unit,
+    filter: res.spec.filter,
+    group_by: res.spec.group_by,
+    metric: res.spec.metric,
+  };
+  populateFormFromSpec(displaySpec);
+  $('m2-q-spec').value = JSON.stringify(displaySpec, null, 2);
+  showSpecWarnings(displaySpec);
+  if (interp) {
+    interp.hidden = false;
+    interp.textContent = formatPlainSpec(displaySpec);
+  }
+  const extraFilterNote = (displaySpec.filter || []).length > 1
+    ? ` (${displaySpec.filter.length} filters populated in JSON spec below)`
+    : '';
+  if (st) st.textContent = `Spec populated from ${model}${extraFilterNote} — review or edit below, then click "Run query" to execute.`;
 });
 
-for (const id of ['m2-q-unit', 'm2-q-f1-field', 'm2-q-f1-op', 'm2-q-f1-val', 'm2-q-groupby', 'm2-q-metric', 'm2-q-mfield']) {
+for (const id of ['m2-q-unit', 'm2-q-f1-field', 'm2-q-f1-op', 'm2-q-f1-val', 'm2-q-groupby', 'm2-q-metric', 'm2-q-mfield', 'm2-q-mval']) {
   $(id)?.addEventListener('change', syncFormToSpec);
 }
+$('m2-q-spec')?.addEventListener('input', () => {
+  try { showSpecWarnings(JSON.parse($('m2-q-spec').value)); } catch { /* ignore while typing */ }
+});
 $('m2-q-run')?.addEventListener('click', executeSpec);
 $('m2-q-export')?.addEventListener('click', () => {
   if (!lastResult) return;

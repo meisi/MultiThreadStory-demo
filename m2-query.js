@@ -29,16 +29,65 @@ export const ALLOWED_METRICS = new Set(['count', 'mean', 'median', 'rate']);
 export const ALLOWED_SPLITS = new Set(['author_group_cv', 'none']);
 export const BOOL_FIELDS = new Set(['in_cycle', 'read_within_K']);
 export const ENUM_FIELDS = ['role', 'consequence_class', 'coverage', 'engine', 'genre', 'size_band', 'completion_tier', 'era'];
+export const ENUM_VALUES = {
+  role: ['converging', 'customization', 'diverging', 'exploration_return', 'interface_meta', 'same_target_state'],
+  consequence_class: ['display_only', 'history_read_after_merge', 'none_detected', 'state_persists_after_merge', 'state_read_before_merge_only', 'state_read_beyond_bound', 'state_set_never_read', 'structural_divergence'],
+  coverage: ['analyzable', 'limited_local'],
+  engine: ['chapbook', 'harlowe', 'other', 'sugarcube'],
+  genre: ['mixed', 'romance', 'sci-fi', 'suspense'],
+  size_band: ['Long', 'Medium', 'Short'],
+  completion_tier: ['ending_evidence_no_partial_marker', 'explicit_partial', 'unverified'],
+  era: ['2016\u20132020', '2021+', 'pre2016'],
+};
 export const GROUP_BY_BY_UNIT = {
   choice_point: new Set(['engine', 'genre', 'size_band', 'era', 'completion_tier', 'role', 'consequence_class', 'coverage']),
   work: new Set(['engine', 'genre', 'size_band', 'era', 'completion_tier']),
 };
 
-export function validateSpec(spec) {
+function checkFieldValue(fld, ftype, val, enumValues) {
+  if (ftype === 'bool') {
+    if (typeof val !== 'boolean') throw new Error(`Field '${fld}' expects a boolean value (true/false), got ${JSON.stringify(val)}.`);
+  } else if (ftype === 'num') {
+    if (typeof val !== 'number' || Number.isNaN(val)) throw new Error(`Field '${fld}' expects a numeric value, got ${JSON.stringify(val)}.`);
+  } else if (fld in enumValues) {
+    if (typeof val !== 'string' || !enumValues[fld].includes(val)) {
+      throw new Error(`Invalid enum value for '${fld}': ${JSON.stringify(val)}. Allowed: ${JSON.stringify(enumValues[fld])}`);
+    }
+  } else if (ftype === 'str') {
+    if (typeof val !== 'string') throw new Error(`Field '${fld}' expects a string value, got ${JSON.stringify(val)}.`);
+  }
+}
+
+export function checkSpecWarnings(spec) {
+  const warnings = [];
+  const metric = spec?.metric || {};
+  if (metric.name === 'rate') {
+    const mfield = metric.field;
+    const unit = spec.unit || 'choice_point';
+    const fieldTypes = unit === 'choice_point' ? CP_FIELD_TYPES : WORK_FIELD_TYPES;
+    let target = metric.value;
+    if ((target === undefined || target === null) && fieldTypes[mfield] === 'bool') target = true;
+    for (const f of spec.filter || []) {
+      if (f.field !== mfield) continue;
+      const fixesTarget =
+        (f.op === 'eq' && f.value === target) ||
+        (f.op === 'in' && Array.isArray(f.value) && f.value.length === 1 && f.value[0] === target);
+      if (fixesTarget) {
+        warnings.push(
+          `Filter already fixes '${mfield}' to ${JSON.stringify(target)}; the denominator only contains matching rows, making the rate trivially 100% whenever rows match. Remove that filter to measure the share across the broader group.`
+        );
+      }
+    }
+  }
+  return warnings;
+}
+
+export function validateSpec(spec, enumValues = ENUM_VALUES) {
   if (!spec || typeof spec !== 'object' || Array.isArray(spec)) throw new Error('Query spec must be a JSON object.');
   const unit = spec.unit || 'choice_point';
   if (unit !== 'choice_point' && unit !== 'work') throw new Error(`Invalid unit: ${unit}`);
   const fields = unit === 'choice_point' ? CP_FIELDS : WORK_FIELDS;
+  const fieldTypes = unit === 'choice_point' ? CP_FIELD_TYPES : WORK_FIELD_TYPES;
 
   const filters = spec.filter || [];
   if (!Array.isArray(filters)) throw new Error('filter must be an array.');
@@ -47,6 +96,16 @@ export function validateSpec(spec) {
     if (!fields.has(f.field)) throw new Error(`Disallowed filter field for ${unit}: ${f.field}`);
     if (!ALLOWED_OPS.has(f.op)) throw new Error(`Disallowed filter op: ${f.op}`);
     if (!('value' in f)) throw new Error(`Filter on ${f.field} missing value.`);
+    const ftype = fieldTypes[f.field];
+    if (f.op === 'in') {
+      if (!Array.isArray(f.value) || !f.value.length) throw new Error(`Filter op 'in' on '${f.field}' requires a non-empty list.`);
+      for (const elem of f.value) checkFieldValue(f.field, ftype, elem, enumValues);
+    } else {
+      if (['lt', 'lte', 'gt', 'gte'].includes(f.op) && ftype !== 'num') {
+        throw new Error(`Ordering op '${f.op}' is only allowed on numeric fields, not '${f.field}' (${ftype}).`);
+      }
+      checkFieldValue(f.field, ftype, f.value, enumValues);
+    }
   }
 
   const gb = spec.group_by ?? null;
@@ -56,8 +115,16 @@ export function validateSpec(spec) {
   if (!metric || typeof metric !== 'object') throw new Error('metric must be an object.');
   if (!ALLOWED_METRICS.has(metric.name)) throw new Error(`Disallowed metric name: ${metric.name}`);
   if (metric.name !== 'count' && !fields.has(metric.field)) throw new Error(`Disallowed metric field for ${unit}: ${metric.field}`);
-  if (metric.name === 'rate' && !BOOL_FIELDS.has(metric.field) && (metric.value === undefined || metric.value === null)) {
-    throw new Error(`Metric 'rate' on non-boolean field '${metric.field}' requires 'metric.value' (share of rows equal to value).`);
+  if ((metric.name === 'mean' || metric.name === 'median') && fieldTypes[metric.field] !== 'num') {
+    throw new Error(`Metric '${metric.name}' requires a numeric field, not '${metric.field}' (${fieldTypes[metric.field]}).`);
+  }
+  if (metric.name === 'rate') {
+    if (!BOOL_FIELDS.has(metric.field) && (metric.value === undefined || metric.value === null)) {
+      throw new Error(`Metric 'rate' on non-boolean field '${metric.field}' requires 'metric.value' (share of rows equal to value).`);
+    }
+    if (metric.value !== undefined && metric.value !== null) {
+      checkFieldValue(metric.field, fieldTypes[metric.field], metric.value, enumValues);
+    }
   }
 
   const split = spec.split || 'author_group_cv';
@@ -163,5 +230,5 @@ export function runQuery(spec, cps, works) {
       replication_label: nWorks < 8 ? 'insufficient_data' : 'descriptive_only',
     });
   }
-  return { spec: clean, seed: 20261117, total_matched_rows: filtered.length, groups };
+  return { spec: clean, seed: 20261117, total_matched_rows: filtered.length, warnings: checkSpecWarnings(clean), groups };
 }

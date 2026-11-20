@@ -13,16 +13,31 @@ const ROLE_COLORS = {
 
 const WALKTHROUGHS = {
   persistent: `:: Start [start]
-You meet Maya at the locked archive door.
-[[Trust Maya with the key->Hall][$trust to true]]
-[[Keep the key yourself->Hall][$trust to false]]
+You meet Maya outside the locked archive.
+[[Trust Maya with the key->TrustMaya]]
+[[Keep the key yourself->KeepKey]]
+
+:: TrustMaya
+<<set $trust to true>>
+Maya slips the brass key into her coat pocket and leads the way.
+[[Walk to the archive hall->Hall]]
+
+:: KeepKey
+<<set $trust to false>>
+You keep the brass key in your palm; Maya follows a step behind.
+[[Walk to the archive hall->Hall]]
 
 :: Hall
-You walk down the quiet corridor together.
-[[Open the vault->Vault]]
+The corridor opens into the archive hall.
+[[Read the guest log->GuestLog]]
+[[Approach the inner vault->Vault]]
+
+:: GuestLog
+Only the night archivist signed in.
+[[Return to the hall->Hall]]
 
 :: Vault
-<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You open the door alone; Maya watches from the doorway.<</if>>`,
+<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>`,
 
   exploration: `:: Start [start]
 You stand in the station foyer.
@@ -64,11 +79,88 @@ The rain stops by noon.`,
 
 let currentAnalysis = null;
 let currentComparison = [];
+let currentPassages = new Map();
 let patternsDoc = null;
 let worksDoc = null;
 let corpusBaseline = null;
 let selectedPassage = null;
+let lastChoicePassage = null;
 let highlightedPassages = new Set();
+let focusedComparisonId = null;
+
+function extractLocalPassages(raw) {
+  // Browser-local passage text map for evidence links only (never exported or sent to any model)
+  const map = new Map();
+  const txt = String(raw || '');
+  if (/<tw-passagedata\b/i.test(txt)) {
+    const doc = new DOMParser().parseFromString(txt, 'text/html');
+    const story = doc.querySelector('tw-storydata');
+    const startPid = story?.getAttribute('startnode');
+    for (const elNode of doc.querySelectorAll('tw-passagedata')) {
+      const name = elNode.getAttribute('name') || '';
+      const pid = elNode.getAttribute('pid');
+      const body = elNode.textContent || '';
+      if (name) map.set(name, body);
+      if (startPid && pid === startPid) map.set('start', body);
+    }
+    return map;
+  }
+  const chunks = txt.split(/^::\s*/m).slice(1);
+  for (const ch of chunks) {
+    const nl = ch.indexOf('\n');
+    const hdr = (nl === -1 ? ch : ch.slice(0, nl)).trim();
+    const body = nl === -1 ? '' : ch.slice(nl + 1).trim();
+    const name = hdr.replace(/\s*\[[^\]]*\]\s*$/, '').replace(/\s*\{[^}]*\}\s*$/, '').trim();
+    if (!name) continue;
+    map.set(name, body);
+    if (/\[[^\]]*\bstart\b[^\]]*\]/i.test(hdr) || name.toLowerCase() === 'start') {
+      map.set('start', body);
+    }
+  }
+  return map;
+}
+
+function getChoiceHighlightSets(analysis, passageId) {
+  const cp = analysis.choicePoints.find(c => c.passage === passageId);
+  const branchNodes = new Set();
+  const mergeNodes = new Set();
+  const readNodes = new Set();
+  const branchEdges = new Set();
+  const readEdges = new Set();
+  if (!cp) return { cp: null, branchNodes, mergeNodes, readNodes, branchEdges, readEdges };
+
+  for (const ev of cp.evidenceTrail.sets) {
+    for (const s of ev.sets) {
+      if (s.optionTarget) branchNodes.add(s.optionTarget);
+      if (s.atPassage) branchNodes.add(s.atPassage);
+    }
+  }
+  // Also include immediate outgoing neighbors of the choice as branch starts
+  for (const [u, v] of analysis.graph.edges) {
+    if (u === cp.passage) {
+      branchNodes.add(v);
+      branchEdges.add(`${u}->${v}`);
+    }
+  }
+  if (cp.mergePassage) {
+    mergeNodes.add(cp.mergePassage);
+    branchNodes.delete(cp.mergePassage);
+    for (const [u, v] of analysis.graph.edges) {
+      if (branchNodes.has(u) && v === cp.mergePassage) branchEdges.add(`${u}->${v}`);
+    }
+  }
+  for (const r of cp.evidenceTrail.reads) {
+    if (r.passage) {
+      readNodes.add(r.passage);
+      if (cp.mergePassage) {
+        for (const [u, v] of analysis.graph.edges) {
+          if (u === cp.mergePassage && v === r.passage) readEdges.add(`${u}->${v}`);
+        }
+      }
+    }
+  }
+  return { cp, branchNodes, mergeNodes, readNodes, branchEdges, readEdges };
+}
 
 function el(tag, text, parent, cls) {
   const n = document.createElement(tag);
@@ -86,6 +178,8 @@ function renderGraph(analysis) {
   const nodes = analysis.graph.nodes;
   if (!nodes.length) return;
 
+  const { branchNodes, mergeNodes, readNodes, branchEdges, readEdges } = getChoiceHighlightSets(analysis, selectedPassage);
+
   const byDepth = new Map();
   for (const n of nodes) {
     if (!byDepth.has(n.depth)) byDepth.set(n.depth, []);
@@ -93,13 +187,13 @@ function renderGraph(analysis) {
   }
   const maxDepth = Math.max(...byDepth.keys(), 0);
   const maxRow = Math.max(...[...byDepth.values()].map(a => a.length), 1);
-  const w = Math.max(680, (maxDepth + 1) * 160);
-  const h = Math.max(260, maxRow * 74 + 40);
+  const w = Math.max(680, (maxDepth + 1) * 165);
+  const h = Math.max(270, maxRow * 78 + 56);
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
   const pos = new Map();
   for (const [d, list] of byDepth) {
-    const x = 80 + d * ((w - 160) / Math.max(1, maxDepth));
+    const x = 82 + d * ((w - 164) / Math.max(1, maxDepth));
     list.forEach((n, idx) => {
       const y = (h / (list.length + 1)) * (idx + 1);
       pos.set(n.id, { x, y });
@@ -109,10 +203,15 @@ function renderGraph(analysis) {
   for (const [u, v] of analysis.graph.edges) {
     const p1 = pos.get(u), p2 = pos.get(v);
     if (!p1 || !p2) continue;
+    const key = `${u}->${v}`;
+    const isBranch = branchEdges.has(key);
+    const isRead = readEdges.has(key);
     const line = document.createElementNS(ns, 'line');
     line.setAttribute('x1', p1.x); line.setAttribute('y1', p1.y);
     line.setAttribute('x2', p2.x); line.setAttribute('y2', p2.y);
-    line.setAttribute('stroke', '#b9b0a6'); line.setAttribute('stroke-width', '1.6');
+    line.setAttribute('stroke', isRead ? '#d97706' : isBranch ? '#0f766e' : '#b9b0a6');
+    line.setAttribute('stroke-width', isRead || isBranch ? '3.2' : '1.6');
+    if (isRead) line.setAttribute('stroke-dasharray', '6 3');
     svg.append(line);
   }
 
@@ -122,19 +221,36 @@ function renderGraph(analysis) {
     g.style.cursor = 'pointer';
     const circle = document.createElementNS(ns, 'circle');
     circle.setAttribute('cx', p.x); circle.setAttribute('cy', p.y);
-    circle.setAttribute('r', n.role ? '14' : '9');
-    circle.setAttribute('fill', n.role ? (ROLE_COLORS[n.role] || '#4b5563') : '#e7e0d8');
+    circle.setAttribute('r', n.role ? '15' : '11');
+    circle.setAttribute('fill', n.role ? (ROLE_COLORS[n.role] || '#4b5563') : branchNodes.has(n.id) ? '#ccfbf1' : readNodes.has(n.id) ? '#fef3c7' : '#e7e0d8');
+    const isSel = n.id === selectedPassage;
+    const isMerge = mergeNodes.has(n.id);
+    const isRead = readNodes.has(n.id);
+    const isBranch = branchNodes.has(n.id);
     const isHi = highlightedPassages.has(n.id);
-    circle.setAttribute('stroke', n.id === selectedPassage ? '#111827' : isHi ? '#b45309' : '#ffffff');
-    circle.setAttribute('stroke-width', n.id === selectedPassage || isHi ? '3.5' : '1.5');
+    circle.setAttribute('stroke', isSel ? '#111827' : isRead ? '#d97706' : isMerge || isBranch ? '#0f766e' : isHi ? '#b45309' : '#ffffff');
+    circle.setAttribute('stroke-width', isSel || isMerge || isRead || isBranch || isHi ? '3.5' : '1.5');
     const label = document.createElementNS(ns, 'text');
-    label.setAttribute('x', p.x); label.setAttribute('y', p.y + 26);
+    label.setAttribute('x', p.x); label.setAttribute('y', p.y + 28);
     label.setAttribute('text-anchor', 'middle'); label.setAttribute('font-size', '11');
+    label.setAttribute('font-weight', isSel || isMerge || isRead ? '600' : '400');
     label.textContent = n.id.length > 18 ? `${n.id.slice(0, 16)}…` : n.id;
+
+    if (isMerge || isRead || isSel) {
+      const tag = document.createElementNS(ns, 'text');
+      tag.setAttribute('x', p.x); tag.setAttribute('y', p.y - 20);
+      tag.setAttribute('text-anchor', 'middle'); tag.setAttribute('font-size', '9');
+      tag.setAttribute('font-weight', '700');
+      tag.setAttribute('fill', isRead ? '#b45309' : isMerge ? '#0f766e' : '#111827');
+      tag.textContent = isSel ? 'CHOICE' : isMerge ? 'MERGE' : 'READ';
+      g.append(tag);
+    }
+
     const title = document.createElementNS(ns, 'title');
     title.textContent = n.role ? `${n.id} · ${n.role} (${n.consequenceLabel})` : n.id;
     g.append(circle, label, title);
     g.addEventListener('click', () => {
+      if (n.role) lastChoicePassage = n.id;
       selectedPassage = n.id;
       renderGraph(analysis);
       renderInspector(analysis, n.id);
@@ -143,41 +259,113 @@ function renderGraph(analysis) {
   }
 }
 
+function jumpToCorpusMetric(metricId) {
+  focusedComparisonId = metricId;
+  if (currentAnalysis) renderComparison(currentAnalysis);
+  const target = document.querySelector(`tr[data-metric-id="${metricId}"]`) || $('m1-wb-compare');
+  target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function primaryMetricForChoice(cp) {
+  if (!cp) return 'W_persistence_rate';
+  if (cp.consequenceLabel === 'state_persists_after_merge') return 'W_persistence_rate';
+  if (cp.consequenceLabel === 'state_set_never_read') return 'P5_dead_state_rate';
+  if (cp.role === 'converging' && cp.mergeDistance !== null && cp.mergeDistance <= 3 && ['none_detected', 'display_only'].includes(cp.consequenceLabel)) {
+    return 'P4_cosmetic_branching';
+  }
+  if (cp.role === 'exploration_return') return 'W_exploration_rate';
+  return 'W_persistence_rate';
+}
+
+function makePassageLink(passageId, analysis, parent) {
+  const btn = el('button', passageId, parent, 'passage-link');
+  btn.type = 'button';
+  btn.addEventListener('click', () => {
+    selectedPassage = passageId;
+    renderGraph(analysis);
+    renderInspector(analysis, passageId);
+  });
+  return btn;
+}
+
 function renderInspector(analysis, passageId) {
   const box = $('m1-workbench-inspector');
   box.replaceChildren();
   const cp = analysis.choicePoints.find(c => c.passage === passageId);
   if (!cp) {
-    el('h3', passageId || 'Select a node', box);
-    el('p', 'This passage is not a multi-option choice point. Click a colored choice node in the graph or a dead state above.', box);
+    el('h3', `Passage: ${passageId || 'Select a node'}`, box);
+    if (lastChoicePassage && lastChoicePassage !== passageId) {
+      const backBtn = el('button', `← Back to choice "${lastChoicePassage}"`, box, 'quiet');
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', () => {
+        selectedPassage = lastChoicePassage;
+        renderGraph(analysis);
+        renderInspector(analysis, lastChoicePassage);
+      });
+    }
+    const localBody = currentPassages.get(passageId);
+    if (localBody) {
+      el('div', 'LOCAL PASSAGE SOURCE (BROWSER ONLY)', box, 'state-caption');
+      el('pre', localBody, box, 'passage-snippet');
+    } else {
+      el('p', 'This passage is not a multi-option choice point. Click a colored choice node in the graph to inspect its branches and evidence.', box);
+    }
     return;
   }
+  lastChoicePassage = cp.passage;
   el('h3', `${cp.passage} · ${cp.role}`, box);
   const badge = cp.coverage === 'analyzable'
-    ? 'Confidence: full static coverage (analyzable)'
-    : `Confidence: limited locally (${cp.coverageReasons.join(', ')})`;
-  el('p', `${badge} · Consequence: ${cp.consequenceLabel}${cp.mergePassage ? ` · Merge: ${cp.mergePassage}` : ''}${cp.persistenceDistance !== null ? ` · Persistence distance: ${cp.persistenceDistance} step(s)` : ''}`, box);
+    ? 'Full static coverage (analyzable)'
+    : `Limited locally (${cp.coverageReasons.join(', ')})`;
 
-  el('h4', 'Evidence trail — state assignments', box);
+  const metaP = el('p', `${badge} · Consequence: ${cp.consequenceLabel}`, box);
+  if (cp.mergePassage) {
+    metaP.append(' · Rejoins at ');
+    makePassageLink(cp.mergePassage, analysis, metaP);
+  }
+  if (cp.persistenceDistance !== null) {
+    metaP.append(` · First read: ${cp.persistenceDistance} step(s) after merge (bound: K ≤ 25).`);
+  }
+
+  el('h4', 'Evidence trail — variable writes', box);
   if (!cp.evidenceTrail.sets.length) {
-    el('p', 'No differentiating variable assignments detected across options.', box);
+    el('p', 'No differentiating variable writes detected across options.', box);
   } else {
     for (const ev of cp.evidenceTrail.sets) {
-      const desc = ev.sets.map(s => `[${s.optionLabel} → ${s.optionTarget}] sets $${ev.variable} ${s.op} ${s.rhs} (at ${s.atPassage})`).join(' | ');
-      el('p', desc, box);
+      for (const s of ev.sets) {
+        const row = el('p', `[${s.optionLabel}] sets $${ev.variable} ${s.op} ${s.rhs} at `, box);
+        makePassageLink(s.atPassage, analysis, row);
+      }
     }
   }
 
-  el('h4', 'Evidence trail — downstream reads', box);
+  el('h4', 'Evidence trail — later conditional / history reads', box);
   if (!cp.evidenceTrail.reads.length) {
-    el('p', 'No downstream condition or history reads detected within K=25.', box);
+    el('p', 'No later read detected within 25 steps.', box);
   } else {
     for (const r of cp.evidenceTrail.reads) {
-      if (r.kind === 'condition_after_merge') el('p', `Condition reads $${r.variable} at "${r.passage}" (${r.distance} step(s) after merge).`, box);
-      else if (r.kind === 'history_after_merge') el('p', `History check references "${r.target}" at "${r.passage}" (${r.distance} step(s) after merge).`, box);
-      else el('p', `Condition reads variable before merge at "${r.passage}".`, box);
+      if (r.kind === 'condition_after_merge') {
+        const row = el('p', `Conditional read of $${r.variable} at `, box);
+        makePassageLink(r.passage, analysis, row);
+        row.append(` (${r.distance} step(s) after merge).`);
+      } else if (r.kind === 'history_after_merge') {
+        const row = el('p', `History check referencing "${r.target}" at `, box);
+        makePassageLink(r.passage, analysis, row);
+        row.append(` (${r.distance} step(s) after merge).`);
+      } else {
+        const row = el('p', 'Conditional read before merge at ', box);
+        makePassageLink(r.passage, analysis, row);
+        row.append('.');
+      }
     }
   }
+
+  const actions = el('div', '', box, 'import-actions');
+  const targetMetric = primaryMetricForChoice(cp);
+  const cmpBtn = el('button', 'Compare to corpus ↓', actions, 'secondary');
+  cmpBtn.id = 'm1-wb-jump-compare';
+  cmpBtn.type = 'button';
+  cmpBtn.addEventListener('click', () => jumpToCorpusMetric(targetMetric));
 }
 
 function dotPlotSvg(storyVal, corpusVals) {
@@ -232,12 +420,20 @@ function renderComparison(analysis) {
   currentComparison = computeCorpusComparison(analysis, patternsDoc, worksDoc);
   for (const row of currentComparison) {
     const tr = el('tr', '', tbody);
+    tr.dataset.metricId = row.id;
     tr.style.cursor = 'pointer';
+    if (row.id === focusedComparisonId) tr.classList.add('compare-row-focused');
     if (row.replicationLabel === 'not_replicated' || row.replicationLabel === 'insufficient_data') {
-      tr.style.opacity = '0.62';
+      tr.style.opacity = '0.68';
     }
     const labelCell = el('td', '', tr);
-    el('div', row.label, labelCell);
+    el('div', row.label, labelCell, 'compare-metric-title');
+    if (row.denominator || row.bound) {
+      const metaBits = [];
+      if (row.denominator) metaBits.push(`Eligible: ${row.denominator}`);
+      if (row.bound) metaBits.push(`Bound: ${row.bound}`);
+      el('div', metaBits.join(' · '), labelCell, 'compare-meta');
+    }
     if (row.caveat) {
       const det = el('details', '', labelCell, 'scope-caveat');
       det.addEventListener('click', ev => ev.stopPropagation());
@@ -247,21 +443,24 @@ function renderComparison(analysis) {
     const valTxt = row.storyValue === null || row.storyValue === undefined ? 'not enough data' : row.storyValue.toFixed(3);
     el('td', valTxt, tr);
     const distCell = el('td', '', tr);
+    const eligTxt = `eligible n=${row.corpusN}/${row.corpusTotal} (${row.corpusExcluded} excluded)`;
     if (row.percentile === null) {
-      el('span', `not enough data (corpus n=${row.corpusN})`, distCell);
+      el('span', `not enough data (${eligTxt})`, distCell);
     } else {
       const ord = Math.round(row.percentile);
-      el('div', `Your story's value is at the ${ord}th percentile of the corpus (n=${row.corpusN}).`, distCell);
+      el('div', `${ord}th percentile of corpus · ${eligTxt}`, distCell);
       distCell.append(dotPlotSvg(row.storyValue, row.corpusValues));
     }
     const badgeCell = el('td', '', tr);
     const badgeLabel = row.replicationLabel === 'descriptive_only' ? 'descriptive' : row.replicationLabel;
     el('span', badgeLabel, badgeCell, 'tag');
     tr.addEventListener('click', () => {
+      focusedComparisonId = row.id;
       highlightedPassages = new Set(row.matchingPassages);
       if (row.matchingPassages.length) selectedPassage = row.matchingPassages[0];
       renderGraph(analysis);
       renderInspector(analysis, selectedPassage);
+      renderComparison(analysis);
     });
   }
 }
@@ -292,10 +491,25 @@ function downloadText(content, filename, mime) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function chooseDefaultPassage(analysis) {
+  const persistingConv = analysis.choicePoints.find(
+    c => c.role === 'converging' && c.consequenceLabel === 'state_persists_after_merge'
+  );
+  if (persistingConv) return persistingConv.passage;
+  const persistingAny = analysis.choicePoints.find(c => c.consequenceLabel === 'state_persists_after_merge');
+  if (persistingAny) return persistingAny.passage;
+  const startCp = analysis.choicePoints.find(c => c.passage === analysis.start);
+  if (startCp) return startCp.passage;
+  return analysis.choicePoints[0]?.passage || analysis.start;
+}
+
 function runAnalysis(raw) {
   try {
+    currentPassages = extractLocalPassages(raw);
     currentAnalysis = analyzeTwineM1(raw);
-    selectedPassage = currentAnalysis.choicePoints[0]?.passage || currentAnalysis.start;
+    selectedPassage = chooseDefaultPassage(currentAnalysis);
+    lastChoicePassage = selectedPassage;
+    focusedComparisonId = null;
     $('m1-wb-status').textContent = `${currentAnalysis.title} (${currentAnalysis.format}) · ${currentAnalysis.reachablePassages} reachable passages · ${currentAnalysis.choicePointCount} choice point(s) (${currentAnalysis.analyzableCount} analyzable) · ${currentAnalysis.deadStates.length} dead state(s).`;
 
     const baselineBox = $('m1-wb-baseline');
@@ -376,6 +590,9 @@ $('m1-wb-export-json')?.addEventListener('click', () => currentAnalysis && downl
 $('m1-wb-export-md')?.addEventListener('click', () => currentAnalysis && downloadText(toMarkdownReport(currentAnalysis), 'twine-m1-report.md', 'text/markdown'));
 
 if ($('m1-wb-source')) {
-  $('m1-wb-source').value = WALKTHROUGHS.persistent;
-  runAnalysis(WALKTHROUGHS.persistent);
+  const params = new URLSearchParams(window.location.search);
+  const key = params.get('walkthrough');
+  const initialKey = key && WALKTHROUGHS[key] ? key : 'persistent';
+  $('m1-wb-source').value = WALKTHROUGHS[initialKey];
+  runAnalysis(WALKTHROUGHS[initialKey]);
 }

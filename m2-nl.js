@@ -22,7 +22,7 @@ export const DEFAULT_MODEL = 'qwen/qwen3.6-35b-a3b';
 export const DEFAULT_MAX_TOKENS = 512;
 export const DEFAULT_TIMEOUT = 30;
 export const DEFAULT_REASONING_EFFORT = 'none';
-export const DEFAULT_STRUCTURED_OUTPUT = true;
+export const DEFAULT_STRUCTURED_OUTPUT = false;
 export const FEW_SHOT_DEV_IDS = ['q01', 'q03', 'q11', 'q21', 'u01'];
 
 // Categorical enum values read from public/m2/choice_points.jsonl and works.json (verified against Python in tests)
@@ -37,12 +37,12 @@ export const ENUM_VALUES = {
   era: ['2016\u20132020', '2021+', 'pre2016'],
 };
 
-// Few-shot examples drawn strictly from test/m2_nl_eval.json (dev set only)
+// Few-shot examples drawn strictly from test/m2_nl_eval.json (dev set only, without unused split field)
 export const FEW_SHOT_EXAMPLES = [
-  ['q01', 'count analyzable diverging choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }, { field: 'role', op: 'eq', value: 'diverging' }], group_by: 'genre', metric: { name: 'count' }, split: 'author_group_cv' }],
-  ['q03', 'median read delay for analyzable choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }], group_by: 'genre', metric: { name: 'median', field: 'set_to_first_read_dist' }, split: 'author_group_cv' }],
-  ['q11', 'mean exploration_rate of works by genre', { unit: 'work', filter: [], group_by: 'genre', metric: { name: 'mean', field: 'exploration_rate' }, split: 'author_group_cv' }],
-  ['q21', 'rate of read_within_K for analyzable converging choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }, { field: 'role', op: 'eq', value: 'converging' }], group_by: 'genre', metric: { name: 'rate', field: 'read_within_K' }, split: 'author_group_cv' }],
+  ['q01', 'count analyzable diverging choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }, { field: 'role', op: 'eq', value: 'diverging' }], group_by: 'genre', metric: { name: 'count' } }],
+  ['q03', 'median read delay for analyzable choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }], group_by: 'genre', metric: { name: 'median', field: 'set_to_first_read_dist' } }],
+  ['q11', 'mean exploration_rate of works by genre', { unit: 'work', filter: [], group_by: 'genre', metric: { name: 'mean', field: 'exploration_rate' } }],
+  ['q21', 'rate of read_within_K for analyzable converging choice points by genre', { unit: 'choice_point', filter: [{ field: 'coverage', op: 'eq', value: 'analyzable' }, { field: 'role', op: 'eq', value: 'converging' }], group_by: 'genre', metric: { name: 'rate', field: 'read_within_K' } }],
   ['u01', 'which romance story has the best literary quality?', { refuse: 'literary quality is outside the M2 schema' }],
 ];
 
@@ -62,14 +62,14 @@ export function buildSchemaPrompt(enumValues = ENUM_VALUES, fewShotExamples = FE
 
   const lines = [
     'Translate the user instruction into a JSON query spec for the M2 interactive-fiction dataset.',
-    'Exact output JSON structure:',
-    '{"unit": "choice_point"|"work", "filter": [{"field": "<field>", "op": "<op>", "value": <val>}], "group_by": "<field>"|null, "metric": {"name": "count"|"mean"|"median"|"rate", "field": "<field>"?, "value": <val>?}, "split": "author_group_cv"|"none"}',
-    'Structural rules:',
-    '- "filter" MUST ALWAYS be a JSON list of {"field", "op", "value"} objects (use [] when there are no filters). Never use an object/map for "filter".',
+    'Exact output JSON structure (omit "split"):',
+    '{"unit": "choice_point"|"work", "filter": [{"field": "<field>", "op": "<op>", "value": <val>}], "group_by": "<field>"|null, "metric": {"name": "count"|"mean"|"median"|"rate", "field": "<field>"?, "value": <val>?}}',
+    'Structural & semantic rules:',
+    '- "filter" MUST ALWAYS be a JSON list of {"field", "op", "value"} objects (use [] when there are no filters). Include every requested filter condition; never drop a second filter.',
     '- "metric" MUST ALWAYS be a JSON object (never a string). Use {"name": "count"} with no field; use {"name": "mean"|"median", "field": "<num_field>"}; use {"name": "rate", "field": "<field>"} or {"name": "rate", "field": "<field>", "value": <val>}.',
-    `- For "rate": on boolean fields (${boolFields}), "value" may be omitted (share of true rows). On non-boolean fields (such as string fields), "value" is REQUIRED and computes the share of rows equal to "value" (e.g. {"name": "rate", "field": "role", "value": "diverging"}).`,
+    `- For "rate": on boolean fields (${boolFields}), "value" may be omitted (share of true rows). On non-boolean fields (such as string fields), "value" is REQUIRED and computes the share of rows equal to "value" (e.g. {"name": "rate", "field": "role", "value": "diverging"}). Do NOT also filter the denominator on that same field equal to "value" (that makes the rate trivially 100%).`,
+    '- Distance fields: "merge_distance" is the distance from branch split to rejoin; "set_to_first_read_dist" is the delay after merge until the first state read.',
     '- For op "in", "value" MUST be a JSON list of allowed values.',
-    '- Default "split" is "author_group_cv".',
     'Allowed unit: "choice_point" or "work".',
     `choice_point fields: ${cpTyped}.`,
     `work fields: ${workTyped}.`,
@@ -77,13 +77,13 @@ export function buildSchemaPrompt(enumValues = ENUM_VALUES, fewShotExamples = FE
     `Allowed metrics: ${[...ALLOWED_METRICS].sort().join(', ')}.`,
     `choice_point group_by: ${[...GROUP_BY_BY_UNIT.choice_point].sort().join(', ')}, or null.`,
     `work group_by: ${[...GROUP_BY_BY_UNIT.work].sort().join(', ')}, or null.`,
-    `Allowed split: ${[...ALLOWED_SPLITS].sort().join(', ')}.`,
+    '- "author_group" is NOT an allowed group_by field. If the question asks to group, compare, or rank by author or author group, respond ONLY with {"refuse": "cannot group by author_group"} — do NOT substitute another group_by field.',
     'Allowed categorical enum values (case-sensitive):',
   ];
   for (const fld of ENUM_FIELDS) {
     lines.push(`- ${fld}: ${pyJson(enumValues[fld])}`);
   }
-  lines.push('If the question asks about prose, literary quality, sentiment, causal reasons, role motifs/paths, or anything outside this schema, respond ONLY with {"refuse": "<short reason>"}.');
+  lines.push('If the question asks about prose, literary quality, sentiment, causal reasons, role motifs/paths, grouping by author/author_group, or anything outside this schema, respond ONLY with {"refuse": "<short reason>"}.');
   lines.push('Otherwise respond ONLY with the JSON spec object.');
   lines.push('Examples:');
   for (const [, instr, out] of fewShotExamples) {
@@ -148,9 +148,8 @@ export function buildResponseJsonSchema(enumValues = ENUM_VALUES) {
         filter: { type: 'array', items: { oneOf: filterItemBranches } },
         group_by: { anyOf: [{ type: 'string', enum: [...groupBySet].sort() }, { type: 'null' }] },
         metric: { oneOf: metricBranches },
-        split: { type: 'string', enum: [...ALLOWED_SPLITS].sort() },
       },
-      required: ['unit', 'filter', 'group_by', 'metric', 'split'],
+      required: ['unit', 'filter', 'group_by', 'metric'],
       additionalProperties: false,
     };
   };

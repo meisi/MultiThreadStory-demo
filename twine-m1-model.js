@@ -621,16 +621,22 @@ export function computeCorpusComparison(analysis, patternsDoc, worksDoc, exclude
   const rows = [];
   const patterns = patternsDoc?.patterns || [];
   const byId = new Map(patterns.map(p => [p.id, p]));
+  const totalWorks = (worksDoc?.works || []).filter(w => w.work_id !== excludeWorkId).length || 35;
 
-  const addRow = (id, label, storyVal, distMap, pat, matchingFn) => {
+  const addRow = (id, label, storyVal, distMap, pat, matchingFn, meta = {}) => {
     const entries = Object.entries(distMap || {}).filter(([wid]) => wid !== excludeWorkId).map(([, v]) => v).filter(v => v !== null && v !== undefined);
     const pct = storyVal === null || storyVal === undefined || !entries.length ? null : percentileInDistribution(storyVal, entries);
+    const excluded = pat?.n_works_excluded ?? Math.max(0, totalWorks - entries.length);
     rows.push({
       id,
       label,
       storyValue: storyVal,
       percentile: pct,
       corpusN: entries.length,
+      corpusTotal: totalWorks,
+      corpusExcluded: excluded,
+      denominator: meta.denominator || '',
+      bound: meta.bound || '',
       corpusValues: entries,
       replicationLabel: pat?.replication_label || 'descriptive_only',
       caveat: pat?.scope_caveat || pat?.caveat || '',
@@ -643,23 +649,71 @@ export function computeCorpusComparison(analysis, patternsDoc, worksDoc, exclude
   const p1ByWork = Object.fromEntries(
     Object.entries(p1?.extra?.descriptive_primary?.by_work || {}).map(([wid, d]) => [wid, d.median])
   );
-  addRow('P1_read_delay', 'Median post-merge read delay (steps)', ws.medianReadDelay, p1ByWork, p1, c => c.consequenceLabel === 'state_persists_after_merge');
+  addRow(
+    'P1_read_delay',
+    'Median post-merge read delay (steps)',
+    ws.medianReadDelay,
+    p1ByWork,
+    p1,
+    c => c.consequenceLabel === 'state_persists_after_merge',
+    { denominator: 'Choices with a post-merge state read (analyzable)', bound: 'K ≤ 25 steps after merge' },
+  );
 
   const p2 = byId.get('P2_position_profile');
-  addRow('P2_position_profile', 'Early vs. late exploration asymmetry (Q1 - Q5)', ws.positionAsymmetry, p2?.work_values, p2, c => c.role === 'exploration_return');
+  addRow(
+    'P2_position_profile',
+    'Early vs. late exploration asymmetry (Q1 - Q5)',
+    ws.positionAsymmetry,
+    p2?.work_values,
+    p2,
+    c => c.role === 'exploration_return',
+    { denominator: 'Works with choice points in both Q1 and Q5', bound: 'Return within D ≤ 10 steps' },
+  );
 
   const p4 = byId.get('P4_cosmetic_branching');
-  addRow('P4_cosmetic_branching', 'Cosmetic short-rejoin rate (merge <= 3)', ws.cosmeticBranchingRate, p4?.work_values, p4, c => c.role === 'converging' && c.mergeDistance !== null && c.mergeDistance <= 3 && ['none_detected', 'display_only'].includes(c.consequenceLabel));
+  addRow(
+    'P4_cosmetic_branching',
+    'Cosmetic short-rejoin rate (merge <= 3)',
+    ws.cosmeticBranchingRate,
+    p4?.work_values,
+    p4,
+    c => c.role === 'converging' && c.mergeDistance !== null && c.mergeDistance <= 3 && ['none_detected', 'display_only'].includes(c.consequenceLabel),
+    { denominator: 'Converging choices that rejoin within 3 steps', bound: 'Merge ≤ 3; no read within K ≤ 25' },
+  );
 
   const p5 = byId.get('P5_dead_state_rate');
-  addRow('P5_dead_state_rate', 'Dead-state rate (state_set_never_read)', ws.deadStateRate, p5?.work_values, p5, c => c.consequenceLabel === 'state_set_never_read');
+  addRow(
+    'P5_dead_state_rate',
+    'Dead-state rate (state_set_never_read)',
+    ws.deadStateRate,
+    p5?.work_values,
+    p5,
+    c => c.consequenceLabel === 'state_set_never_read',
+    { denominator: 'Choices setting differentiating state variables', bound: 'No read detected in reachable graph' },
+  );
 
   // Work-level exploration & persistence rates from works.json
   const worksList = (worksDoc?.works || []).filter(w => w.work_id !== excludeWorkId);
   const expMap = Object.fromEntries(worksList.map(w => [w.work_id, w.exploration_rate]));
   const persMap = Object.fromEntries(worksList.map(w => [w.work_id, w.persistence_rate]));
-  addRow('W_exploration_rate', 'Exploration-return choice share', ws.explorationRate, expMap, { replication_label: 'descriptive_only', caveat: 'Share of all choice points that return to the choice passage within D=10.' }, c => c.role === 'exploration_return');
-  addRow('W_persistence_rate', 'Post-merge persistence share', ws.persistenceRate, persMap, { replication_label: 'descriptive_only', caveat: 'Share of converging/return/same-target choices with downstream state or history read within K=25.' }, c => ['state_persists_after_merge', 'history_read_after_merge'].includes(c.consequenceLabel));
+  addRow(
+    'W_exploration_rate',
+    'Exploration-return choice share',
+    ws.explorationRate,
+    expMap,
+    { replication_label: 'descriptive_only', n_works_excluded: 0, caveat: 'Share of all choice points that return to the choice passage within D=10.' },
+    c => c.role === 'exploration_return',
+    { denominator: 'All choice points in work', bound: 'Return within D ≤ 10 steps' },
+  );
+  addRow(
+    'W_persistence_rate',
+    'Post-merge persistence share',
+    ws.persistenceRate,
+    persMap,
+    { replication_label: 'descriptive_only', n_works_excluded: 0, caveat: 'Share of converging/return/same-target choices with downstream state or history read within K=25.' },
+    c => ['state_persists_after_merge', 'history_read_after_merge'].includes(c.consequenceLabel),
+    { denominator: 'Converging, return, and same-target choices', bound: 'Read within K ≤ 25 steps after merge' },
+  );
 
   return rows;
 }

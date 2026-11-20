@@ -9,6 +9,7 @@
 .import-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
 .import-actions label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .import-actions button { padding: 10px 14px; border: 1px solid #bfb8af; border-radius: 7px; }
+.import-actions button.primary, .import-actions button.secondary { width: auto; gap: 8px; }
 .import-actions select { max-width: 100%; }
 .import-route { border: 1px solid #ddd7cf; border-radius: 10px; padding: 16px; margin: 12px 0; overflow-wrap: anywhere; }
 .import-route h4 { margin: 0 0 12px; }
@@ -43,6 +44,20 @@
 .scope-caveat { margin-top: 4px; font-size: 12px; color: #5b534d; white-space: normal; max-width: 44ch; }
 .scope-caveat summary { cursor: pointer; font-weight: 500; color: #6a625c; }
 .scope-caveat p { margin: 4px 0 0; line-height: 1.45; }
+.primary-nav, .secondary-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.secondary-nav { margin-left: auto; }
+.passage-link { background: #edf5ef; border: 1px solid #c5ddd0; color: #194836; border-radius: 4px; padding: 2px 7px; font-size: 12px; font-weight: 600; }
+.passage-link:hover { background: #dcebe3; }
+.passage-snippet { background: #f8faf4; border: 1px solid #dde4d5; border-radius: 6px; padding: 10px 12px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.compare-metric-title { font-weight: 600; }
+.compare-meta { font-size: 11px; color: #6a625c; white-space: normal; max-width: 44ch; margin-top: 2px; }
+.compare-row-focused { background: #e6f4ef; }
+.source-drawer { margin: 12px 0; border: 1px solid #e1e6df; border-radius: 8px; padding: 10px 14px; background: #fbfcf8; }
+.source-drawer summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.secondary-tools { margin: 28px 0; padding: 16px 20px; border: 1px solid #ddd7cf; border-radius: 12px; background: #fffdf9; }
+.secondary-tools > summary { cursor: pointer; font-weight: 600; font-size: 14px; color: #5b534d; }
+.nl-interpreted { margin: 10px 0; padding: 10px 14px; border-left: 3px solid #0f766e; background: #edf5ef; border-radius: 4px; font-size: 13px; line-height: 1.55; }
+.tag { display: inline-block; font-size: 11px; background: #eee9f3; color: #4c3b63; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
 .corpus-attribution { font-size: 12px; color: #71675f; }
 #corpus-reader { max-height: 650px; overflow: auto; padding: 14px; border: 1px solid #ddd7cf; border-radius: 8px; margin-top: 12px; }
 #corpus-region-select { display: block; margin: 10px 0; width: 100%; }
