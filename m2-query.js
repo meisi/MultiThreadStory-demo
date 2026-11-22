@@ -58,6 +58,38 @@ function checkFieldValue(fld, ftype, val, enumValues) {
   }
 }
 
+function pyJsonVal(v) {
+  if (v === null) return 'null';
+  if (typeof v === 'boolean' || typeof v === 'number') return String(v);
+  if (typeof v === 'string') return JSON.stringify(v);
+  if (Array.isArray(v)) return '[' + v.map(pyJsonVal).join(', ') + ']';
+  return JSON.stringify(v);
+}
+
+export function renderSpecReadback(spec) {
+  const clean = validateSpec(spec);
+  const unitLbl = clean.unit === 'work' ? 'works' : 'choice points';
+  const m = clean.metric;
+  let metricPhrase;
+  if (m.name === 'count') {
+    metricPhrase = `Count ${unitLbl}`;
+  } else if (m.name === 'rate') {
+    if (m.value !== undefined && m.value !== null) {
+      metricPhrase = `Compute the rate of ${m.field} == ${pyJsonVal(m.value)} among ${unitLbl}`;
+    } else {
+      metricPhrase = `Compute the rate of ${m.field} == true among ${unitLbl}`;
+    }
+  } else {
+    metricPhrase = `Compute the ${m.name} of ${m.field} across ${unitLbl}`;
+  }
+
+  const filterPhrase = clean.filter.length
+    ? ' where ' + clean.filter.map(f => `${f.field} ${f.op} ${pyJsonVal(f.value)}`).join(' and ')
+    : ' (no filters)';
+  const gbPhrase = clean.group_by !== null ? `, grouped by ${clean.group_by}` : ' (overall, not grouped)';
+  return `${metricPhrase}${filterPhrase}${gbPhrase}.`;
+}
+
 export function checkSpecWarnings(spec) {
   const warnings = [];
   const metric = spec?.metric || {};
@@ -73,13 +105,50 @@ export function checkSpecWarnings(spec) {
         (f.op === 'eq' && f.value === target) ||
         (f.op === 'in' && Array.isArray(f.value) && f.value.length === 1 && f.value[0] === target);
       if (fixesTarget) {
-        warnings.push(
-          `Filter already fixes '${mfield}' to ${JSON.stringify(target)}; the denominator only contains matching rows, making the rate trivially 100% whenever rows match. Remove that filter to measure the share across the broader group.`
-        );
+        warnings.push({
+          code: 'trivial_rate',
+          message: `Filter already fixes '${mfield}' to ${pyJsonVal(target)}; the denominator only contains matching rows, making the rate trivially 100% whenever rows match.`,
+        });
       }
     }
   }
   return warnings;
+}
+
+export function lintQueryResult(clean, filtered, groups) {
+  const flags = [];
+  const nRows = filtered.length;
+  const nWorks = new Set(filtered.map(r => r.work_id)).size;
+  if (nRows === 0) {
+    flags.push({ code: 'zero_rows_matched', message: 'Zero rows matched the query filters.' });
+  }
+  flags.push(...checkSpecWarnings(clean));
+  if (clean.group_by !== null && nRows > 0 && groups.length === 1) {
+    flags.push({
+      code: 'constant_group_by',
+      message: `Grouping field '${clean.group_by}' is constant after filtering (only '${groups[0].group}').`,
+    });
+  }
+  if (nRows > 0 && nWorks < 8) {
+    flags.push({
+      code: 'few_works',
+      message: `Fewer than 8 works contribute to this result (${nWorks} work(s)).`,
+    });
+  }
+  if (nRows > 0) {
+    if (clean.unit === 'choice_point' && filtered.every(r => r.coverage === 'limited_local')) {
+      flags.push({
+        code: 'limited_local_only',
+        message: 'All matched choice points have limited_local static coverage (0 analyzable rows).',
+      });
+    } else if (clean.unit === 'work' && filtered.every(r => r.analyzable_rate === 0)) {
+      flags.push({
+        code: 'limited_local_only',
+        message: 'All matched works have analyzable_rate == 0 (limited_local only).',
+      });
+    }
+  }
+  return flags;
 }
 
 export function validateSpec(spec, enumValues = ENUM_VALUES) {
@@ -230,5 +299,16 @@ export function runQuery(spec, cps, works) {
       replication_label: nWorks < 8 ? 'insufficient_data' : 'descriptive_only',
     });
   }
-  return { spec: clean, seed: 20261117, total_matched_rows: filtered.length, warnings: checkSpecWarnings(clean), groups };
+  const lintWarnings = lintQueryResult(clean, filtered, groups);
+  const totalMatchedWorks = new Set(filtered.map(r => r.work_id)).size;
+  return {
+    spec: clean,
+    spec_readback: renderSpecReadback(clean),
+    seed: 20261117,
+    total_matched_rows: filtered.length,
+    total_matched_works: totalMatchedWorks,
+    lint_warnings: lintWarnings,
+    warnings: lintWarnings.map(w => w.message),
+    groups,
+  };
 }

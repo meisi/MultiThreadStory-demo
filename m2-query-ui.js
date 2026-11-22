@@ -1,4 +1,4 @@
-import { checkSpecWarnings, runQuery, validateSpec } from './m2-query.js';
+import { checkSpecWarnings, renderSpecReadback, runQuery, validateSpec } from './m2-query.js';
 import { createLmStudioProvider, renderExplanation, translateInstruction } from './m2-nl.js';
 
 const $ = id => document.getElementById(id);
@@ -22,28 +22,21 @@ function parseScalar(raw) {
   return v;
 }
 
-function formatPlainSpec(spec) {
-  const unitLabel = spec.unit === 'work' ? 'works (story-level)' : 'choice points';
-  const filters = spec.filter || [];
-  const filterTxt = filters.length
-    ? filters.map(f => `${f.field} ${f.op} ${JSON.stringify(f.value)}`).join(' AND ')
-    : 'none (all rows)';
-  const gbTxt = spec.group_by ? spec.group_by : 'none (overall)';
-  const m = spec.metric || {};
-  let metricTxt = m.name || '';
-  if (m.name === 'count') metricTxt = 'count of matched rows';
-  else if (m.name === 'rate' && m.value !== undefined && m.value !== null) metricTxt = `share where ${m.field} == ${JSON.stringify(m.value)}`;
-  else if (m.name === 'rate') metricTxt = `share where ${m.field} is true`;
-  else if (m.field) metricTxt = `${m.name} of ${m.field}`;
-  return `Interpreted query — Unit: ${unitLabel} | Filters: ${filterTxt} | Group by: ${gbTxt} | Metric: ${metricTxt}`;
-}
-
-function showSpecWarnings(spec) {
+function updateReadbackAndPreWarnings(spec) {
+  const rb = $('m2-q-readback');
   const warnEl = $('m2-q-warning');
-  if (!warnEl) return;
-  const warnings = checkSpecWarnings(spec);
-  warnEl.hidden = !warnings.length;
-  warnEl.textContent = warnings.join(' ');
+  try {
+    const clean = validateSpec(spec);
+    if (rb) rb.textContent = `Spec readback: ${renderSpecReadback(clean)}`;
+    const pre = checkSpecWarnings(clean);
+    if (warnEl) {
+      warnEl.hidden = !pre.length;
+      warnEl.textContent = pre.map(w => `[${w.code}] ${w.message}`).join(' ');
+    }
+  } catch (err) {
+    if (rb) rb.textContent = `Invalid spec: ${err.message}`;
+    if (warnEl) { warnEl.hidden = true; warnEl.textContent = ''; }
+  }
 }
 
 function buildSpecFromForm() {
@@ -70,12 +63,7 @@ function buildSpecFromForm() {
   } else {
     metric = { name: mName, field: mField };
   }
-  return {
-    unit,
-    filter,
-    group_by: gb,
-    metric,
-  };
+  return { unit, filter, group_by: gb, metric };
 }
 
 function setSelectIfPresent(id, val) {
@@ -109,7 +97,7 @@ function populateFormFromSpec(spec) {
 function syncFormToSpec() {
   const spec = buildSpecFromForm();
   $('m2-q-spec').value = JSON.stringify(spec, null, 2);
-  showSpecWarnings(spec);
+  updateReadbackAndPreWarnings(spec);
 }
 
 async function ensureData() {
@@ -126,15 +114,21 @@ async function ensureData() {
 
 async function executeSpec() {
   const status = $('m2-q-status');
+  const lintEl = $('m2-q-lint');
   const tbody = $('m2-q-tbody');
   try {
     await ensureData();
     const raw = JSON.parse($('m2-q-spec').value);
     const clean = validateSpec(raw);
-    showSpecWarnings(clean);
+    updateReadbackAndPreWarnings(clean);
     lastResult = runQuery(clean, cpsCache, worksCache);
-    status.textContent = `Matched ${lastResult.total_matched_rows} row(s) across ${lastResult.groups.length} group(s).`;
-    if ($('m2-q-summary')) $('m2-q-summary').textContent = renderExplanation(lastResult);
+    status.textContent = `Matched ${lastResult.total_matched_rows} row(s) across ${lastResult.total_matched_works} work(s) in ${lastResult.groups.length} group(s).`;
+    if (lintEl) {
+      const lw = lastResult.lint_warnings || [];
+      lintEl.hidden = !lw.length;
+      lintEl.textContent = lw.length ? `Safety lint warnings: ${lw.map(w => `[${w.code}] ${w.message}`).join(' · ')}` : '';
+    }
+    if ($('m2-q-summary')) $('m2-q-summary').textContent = `${lastResult.spec_readback}\n${renderExplanation(lastResult)}`;
     tbody.replaceChildren();
     for (const g of lastResult.groups) {
       const tr = el('tr', '', tbody);
@@ -148,6 +142,7 @@ async function executeSpec() {
     $('m2-q-export').disabled = false;
   } catch (err) {
     status.textContent = `Query error: ${err.message}`;
+    if (lintEl) { lintEl.hidden = true; lintEl.textContent = ''; }
     if ($('m2-q-summary')) $('m2-q-summary').textContent = '';
     tbody.replaceChildren();
     $('m2-q-export').disabled = true;
@@ -160,20 +155,20 @@ $('m2-nl-translate')?.addEventListener('click', async () => {
   const useLlm = $('m2-nl-use-llm')?.checked;
   if (!useLlm) {
     if (interp) interp.hidden = true;
-    if (st) st.textContent = 'Local Qwen NL translation is off. Use the dropdown builder below, or check "Enable local Qwen NL translation" to connect to a local endpoint.';
+    if (st) st.textContent = 'Local LM Studio translation is off. Use the dropdown builder below, or check "Enable local Qwen NL translation" to connect to a local endpoint.';
     return;
   }
   const endpoint = $('m2-nl-url')?.value.trim() || 'http://localhost:1234/v1/chat/completions';
   const model = $('m2-nl-model')?.value.trim() || 'qwen/qwen3.6-35b-a3b';
   const provider = createLmStudioProvider({ endpoint, model });
-  if (st) st.textContent = `Querying local endpoint (${model})…`;
+  if (st) st.textContent = `Querying local LM Studio (${model})…`;
   if (interp) interp.hidden = true;
   const res = await translateInstruction($('m2-nl-input')?.value || '', provider);
   if (res.status !== 'ok') {
     const isUnreachable = /fetch|ECONNREFUSED|network|Failed to fetch|HTTP 404|HTTP 50/i.test(res.reason || '');
     if (st) {
       st.textContent = isUnreachable
-        ? `Local endpoint unavailable at ${endpoint}. Use the dropdown builder below instead.`
+        ? `LM Studio unavailable at ${endpoint}. Use the dropdown builder below instead.`
         : `Refused: ${res.reason}`;
     }
     return;
@@ -186,22 +181,22 @@ $('m2-nl-translate')?.addEventListener('click', async () => {
   };
   populateFormFromSpec(displaySpec);
   $('m2-q-spec').value = JSON.stringify(displaySpec, null, 2);
-  showSpecWarnings(displaySpec);
+  updateReadbackAndPreWarnings(displaySpec);
   if (interp) {
     interp.hidden = false;
-    interp.textContent = formatPlainSpec(displaySpec);
+    interp.textContent = `NL translation readback: ${renderSpecReadback(displaySpec)}`;
   }
   const extraFilterNote = (displaySpec.filter || []).length > 1
-    ? ` (${displaySpec.filter.length} filters populated in JSON spec below)`
+    ? ` (${displaySpec.filter.length} filters in JSON spec below)`
     : '';
-  if (st) st.textContent = `Spec populated from ${model}${extraFilterNote} — review or edit below, then click "Run query" to execute.`;
+  if (st) st.textContent = `Spec populated from ${model}${extraFilterNote} — review the readback below, then click "Run query" to execute.`;
 });
 
 for (const id of ['m2-q-unit', 'm2-q-f1-field', 'm2-q-f1-op', 'm2-q-f1-val', 'm2-q-groupby', 'm2-q-metric', 'm2-q-mfield', 'm2-q-mval']) {
   $(id)?.addEventListener('change', syncFormToSpec);
 }
 $('m2-q-spec')?.addEventListener('input', () => {
-  try { showSpecWarnings(JSON.parse($('m2-q-spec').value)); } catch { /* ignore while typing */ }
+  try { updateReadbackAndPreWarnings(JSON.parse($('m2-q-spec').value)); } catch { /* ignore while typing */ }
 });
 $('m2-q-run')?.addEventListener('click', executeSpec);
 $('m2-q-export')?.addEventListener('click', () => {
