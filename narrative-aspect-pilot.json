@@ -1,0 +1,709 @@
+{
+  "script_version": "narrative-aspect-pilot-1.0",
+  "generated_at_utc": "2026-11-25T22:23:22.081Z",
+  "models": {
+    "llm_model": "qwen/qwen3.6-35b-a3b",
+    "llm_settings": {
+      "temperature": 0,
+      "max_tokens": 512,
+      "reasoning_effort": "none",
+      "structured_output": true
+    },
+    "embedding_model": "text-embedding-nomic-embed-text-v1.5"
+  },
+  "reproduction_commands": [
+    "lms server start --port 1234 --cors",
+    "node scripts/run-narrative-aspect-pilot.mjs"
+  ],
+  "summary": {
+    "events": {
+      "llm_agreement": {
+        "correct": 9,
+        "total": 10,
+        "by_reference_label": {
+          "same": {
+            "total": 6,
+            "correct": 5,
+            "preds": {
+              "same": 5,
+              "different": 1
+            }
+          },
+          "different": {
+            "total": 4,
+            "correct": 4,
+            "preds": {
+              "different": 4
+            }
+          },
+          "insufficient_evidence": {
+            "total": 0,
+            "correct": 0,
+            "preds": {}
+          }
+        }
+      },
+      "raw_embedding_mean_cosine": {
+        "same": 0.9242,
+        "different": 0.8084,
+        "insufficient_evidence": null
+      },
+      "summary_embedding_mean_cosine": {
+        "same": 0.9247,
+        "different": 0.7478,
+        "insufficient_evidence": null,
+        "missing_count": 0
+      }
+    },
+    "relationships": {
+      "llm_agreement": {
+        "correct": 9,
+        "total": 10,
+        "by_reference_label": {
+          "same": {
+            "total": 5,
+            "correct": 4,
+            "preds": {
+              "same": 4,
+              "insufficient_evidence": 1
+            }
+          },
+          "different": {
+            "total": 3,
+            "correct": 3,
+            "preds": {
+              "different": 3
+            }
+          },
+          "insufficient_evidence": {
+            "total": 2,
+            "correct": 2,
+            "preds": {
+              "insufficient_evidence": 2
+            }
+          }
+        }
+      },
+      "raw_embedding_mean_cosine": {
+        "same": 0.9001,
+        "different": 0.8821,
+        "insufficient_evidence": 0.816
+      },
+      "summary_embedding_mean_cosine": {
+        "same": 0.9609,
+        "different": 0.7117,
+        "insufficient_evidence": null,
+        "missing_count": 4
+      }
+    },
+    "llm_exact_span_existence": {
+      "events_both_exact": 10,
+      "relationships_both_exact": 10,
+      "total": 10
+    }
+  },
+  "cases": [
+    {
+      "id": "A01_vault_original",
+      "category": "vault_event_diff_rel_unclear",
+      "target_passage": "Vault",
+      "rendered_a": "Maya unlocks the inner drawer and shares the ledger.",
+      "rendered_b": "You unlock the door alone; Maya watches from the doorway.",
+      "same_navigation": true,
+      "reference": {
+        "events": "different",
+        "relationships": "insufficient_evidence",
+        "spans_a": [
+          "Maya unlocks the inner drawer and shares the ledger."
+        ],
+        "spans_b": [
+          "You unlock the door alone; Maya watches from the doorway."
+        ],
+        "rationale": "Event differs (Maya unlocks/shares vs. player unlocks alone). Rendered text does not explicitly state trust/distrust or emotional regard; variable $trust is hidden."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.7361
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "different",
+          "span_a": "Maya unlocks the inner drawer and shares the ledger.",
+          "span_b": "You unlock the door alone; Maya watches from the doorway.",
+          "rationale": "The physical actions described are distinct. In Path A, Maya performs the action of unlocking a drawer and sharing an object. In Path B, 'You' perform the action of unlocking a door, while Maya merely observes. The actors, objects, and specific actions differ."
+        },
+        "relationships": {
+          "verdict": "insufficient_evidence",
+          "span_a": "Maya unlocks the inner drawer and shares the ledger.",
+          "span_b": "You unlock the door alone; Maya watches from the doorway.",
+          "rationale": "The passages describe physical actions and positions but do not contain explicit evidence of how the characters emotionally regard or treat one another (e.g., no mention of warmth, hostility, trust, or distrust). Therefore, there is insufficient evidence to determine the nature of their relationship."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "Maya unlocks the inner drawer and shares the ledger.",
+          "relationship_summary": null
+        },
+        "path_b_summaries": {
+          "event_summary": "You unlock the door alone while Maya watches from the doorway.",
+          "relationship_summary": null
+        },
+        "event_summary_cosine": 0.7382,
+        "relationship_summary_cosine": null,
+        "event_summary_missing": false,
+        "relationship_summary_missing": true
+      },
+      "fixture_source": ":: Start [start]\n[[Trust Maya->TrustMaya]]\n[[Keep key->KeepKey]]\n\n:: TrustMaya\n<<set $trust to true>>\n[[Hall->Hall]]\n\n:: KeepKey\n<<set $trust to false>>\n[[Hall->Hall]]\n\n:: Hall\n[[Vault->Vault]]\n\n:: Vault\n<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>\n[[Continue->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A02_vault_merge_reset",
+      "category": "merge_reset_erased",
+      "target_passage": "Vault",
+      "rendered_a": "You unlock the door alone; Maya watches from the doorway.",
+      "rendered_b": "You unlock the door alone; Maya watches from the doorway.",
+      "same_navigation": true,
+      "reference": {
+        "events": "same",
+        "relationships": "same",
+        "spans_a": [
+          "You unlock the door alone; Maya watches from the doorway."
+        ],
+        "spans_b": [
+          "You unlock the door alone; Maya watches from the doorway."
+        ],
+        "rationale": "Hall resets $trust to false, so both paths render identical text at Vault."
+      },
+      "method1_raw_embedding": {
+        "cosine": 1
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "same",
+          "span_a": "You unlock the door alone; Maya watches from the doorway.",
+          "span_b": "You unlock the door alone; Maya watches from the doorway.",
+          "rationale": "The passages are word-for-word identical, depicting the exact same physical actions."
+        },
+        "relationships": {
+          "verdict": "same",
+          "span_a": "You unlock the door alone; Maya watches from the doorway.",
+          "span_b": "You unlock the door alone; Maya watches from the doorway.",
+          "rationale": "The passages are word-for-word identical. While the action is neutral, the identical text means there is no difference in how characters regard one another between the two paths."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "You unlock the door alone while Maya watches from the doorway.",
+          "relationship_summary": null
+        },
+        "path_b_summaries": {
+          "event_summary": "You unlock the door alone while Maya watches from the doorway.",
+          "relationship_summary": null
+        },
+        "event_summary_cosine": 1,
+        "relationship_summary_cosine": null,
+        "event_summary_missing": false,
+        "relationship_summary_missing": true
+      },
+      "fixture_source": ":: Start [start]\n[[Trust Maya->TrustMaya]]\n[[Keep key->KeepKey]]\n\n:: TrustMaya\n<<set $trust to true>>\n[[Hall->Hall]]\n\n:: KeepKey\n<<set $trust to false>>\n[[Hall->Hall]]\n\n:: Hall\n<<set $trust to false>>\n[[Vault->Vault]]\n\n:: Vault\n<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>\n[[Continue->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A03_paraphrase_warm",
+      "category": "paraphrase_both_same",
+      "target_passage": "Dock",
+      "rendered_a": "Elena hands you the brass lantern and smiles warmly as you step onto the wet dock together.",
+      "rendered_b": "Smiling warmly, Elena passes the brass lantern to you as the two of you walk out onto the damp pier.",
+      "same_navigation": true,
+      "reference": {
+        "events": "same",
+        "relationships": "same",
+        "spans_a": [
+          "Elena hands you the brass lantern and smiles warmly as you step onto the wet dock together."
+        ],
+        "spans_b": [
+          "Smiling warmly, Elena passes the brass lantern to you as the two of you walk out onto the damp pier."
+        ],
+        "rationale": "Lexical paraphrase describing the same lantern handoff and walk onto the dock with the same warm smile."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.9003
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "same",
+          "span_a": "Elena hands you the brass lantern and smiles warmly as you step onto the wet dock together.",
+          "span_b": "Smiling warmly, Elena passes the brass lantern to you as the two of you walk out onto the damp pier.",
+          "rationale": "Both passages describe the same sequence of physical events: Elena giving a brass lantern to the narrator while they both walk onto a wet/damp dock/pier. The actions are semantically identical."
+        },
+        "relationships": {
+          "verdict": "same",
+          "span_a": "smiles warmly",
+          "span_b": "Smiling warmly",
+          "rationale": "Both passages explicitly state that Elena is smiling warmly at the narrator. This indicates the same level of warmth and positive regard in both instances."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "Elena hands a brass lantern to the narrator as they step onto a wet dock together.",
+          "relationship_summary": "Elena regards the narrator with warmth and friendliness, as evidenced by her warm smile during their shared activity."
+        },
+        "path_b_summaries": {
+          "event_summary": "Elena hands a brass lantern to the narrator while they walk onto a damp pier.",
+          "relationship_summary": "Elena treats the narrator with warmth and friendliness."
+        },
+        "event_summary_cosine": 0.9303,
+        "relationship_summary_cosine": 0.9554,
+        "event_summary_missing": false,
+        "relationship_summary_missing": false
+      },
+      "fixture_source": ":: Start [start]\n[[North->PathA]]\n[[South->PathB]]\n\n:: PathA\n<<set $route to \"a\">>\n[[Dock->Dock]]\n\n:: PathB\n<<set $route to \"b\">>\n[[Dock->Dock]]\n\n:: Dock\n<<if $route is \"a\">>Elena hands you the brass lantern and smiles warmly as you step onto the wet dock together.<<else>>Smiling warmly, Elena passes the brass lantern to you as the two of you walk out onto the damp pier.<</if>>\n[[Next->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A04_paraphrase_tense",
+      "category": "paraphrase_both_same",
+      "target_passage": "Office",
+      "rendered_a": "Marcus slides the folder across the desk without meeting your eyes and tells you to leave his office.",
+      "rendered_b": "Avoiding your gaze, Marcus pushes the folder across the table and asks you to step out of his office.",
+      "same_navigation": true,
+      "reference": {
+        "events": "same",
+        "relationships": "same",
+        "spans_a": [
+          "Marcus slides the folder across the desk without meeting your eyes and tells you to leave his office."
+        ],
+        "spans_b": [
+          "Avoiding your gaze, Marcus pushes the folder across the table and asks you to step out of his office."
+        ],
+        "rationale": "Paraphrase of the same folder handoff, dismissal, and cold avoidance of eye contact."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.9454
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "same",
+          "span_a": "slides the folder across the desk without meeting your eyes and tells you to leave his office",
+          "span_b": "pushes the folder across the table and asks you to step out of his office",
+          "rationale": "Both passages describe the same sequence of physical actions: Marcus moves a folder across a surface (desk/table) while avoiding eye contact, and instructs the listener to exit the room. The verbs 'slides' vs 'pushes' and 'tells' vs 'asks' are functional paraphrases in this context, and 'desk' vs 'table' refers to the same object."
+        },
+        "relationships": {
+          "verdict": "insufficient_evidence",
+          "span_a": "without meeting your eyes",
+          "span_b": "Avoiding your gaze",
+          "rationale": "While both passages describe the physical act of avoiding eye contact, this action alone does not provide explicit evidence of the underlying emotional regard or treatment (such as warmth, hostility, trust, or distrust). Avoiding gaze can stem from many causes (shyness, shame, distraction, etc.) and does not definitively indicate a specific interpersonal dynamic without further context."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": false
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "Marcus slides a folder across the desk and orders the listener to leave his office.",
+          "relationship_summary": null
+        },
+        "path_b_summaries": {
+          "event_summary": "Marcus pushes a folder across the table and asks the listener to leave his office.",
+          "relationship_summary": null
+        },
+        "event_summary_cosine": 0.9631,
+        "relationship_summary_cosine": null,
+        "event_summary_missing": false,
+        "relationship_summary_missing": true
+      },
+      "fixture_source": ":: Start [start]\n[[Knock->PathA]]\n[[Wait->PathB]]\n\n:: PathA\n<<set $route to \"a\">>\n[[Office->Office]]\n\n:: PathB\n<<set $route to \"b\">>\n[[Office->Office]]\n\n:: Office\n<<if $route is \"a\">>Marcus slides the folder across the desk without meeting your eyes and tells you to leave his office.<<else>>Avoiding your gaze, Marcus pushes the folder across the table and asks you to step out of his office.<</if>>\n[[Leave->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A05_diff_event_same_rel_warm",
+      "category": "diff_event_same_rel",
+      "target_passage": "Study",
+      "rendered_a": "Clara laughs softly and pours two cups of hot tea while thanking you for staying late.",
+      "rendered_b": "Clara laughs softly and folds the heavy canvas map while thanking you for staying late.",
+      "same_navigation": true,
+      "reference": {
+        "events": "different",
+        "relationships": "same",
+        "spans_a": [
+          "pours two cups of hot tea",
+          "Clara laughs softly",
+          "thanking you for staying late"
+        ],
+        "spans_b": [
+          "folds the heavy canvas map",
+          "Clara laughs softly",
+          "thanking you for staying late"
+        ],
+        "rationale": "Action differs (pouring tea vs. folding a map), while Clara shows the exact same warm gratitude toward the player."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.8328
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "different",
+          "span_a": "pours two cups of hot tea",
+          "span_b": "folds the heavy canvas map",
+          "rationale": "The concrete physical actions described are distinct. Pouring tea involves handling cups and liquid, whereas folding a map involves manipulating paper or fabric. These are not paraphrases of the same action."
+        },
+        "relationships": {
+          "verdict": "same",
+          "span_a": "Clara laughs softly and pours two cups of hot tea while thanking you for staying late.",
+          "span_b": "Clara laughs softly and folds the heavy canvas map while thanking you for staying late.",
+          "rationale": "In both passages, Clara performs the same social gestures: laughing softly and thanking the listener for staying late. These actions indicate a similar tone of warmth and gratitude in both instances. There is no evidence of a difference in how she regards the listener; the emotional valence is consistent."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "Clara pours two cups of hot tea while thanking you for staying late.",
+          "relationship_summary": "Clara regards you with warmth and gratitude for your willingness to stay late."
+        },
+        "path_b_summaries": {
+          "event_summary": "Clara laughs softly and folds a heavy canvas map while thanking you for staying late.",
+          "relationship_summary": "Clara regards you with gratitude for your willingness to stay late."
+        },
+        "event_summary_cosine": 0.7674,
+        "relationship_summary_cosine": 0.9885,
+        "event_summary_missing": false,
+        "relationship_summary_missing": false
+      },
+      "fixture_source": ":: Start [start]\n[[Kettle->PathA]]\n[[Table->PathB]]\n\n:: PathA\n<<set $flag to true>>\n[[Study->Study]]\n\n:: PathB\n<<set $flag to false>>\n[[Study->Study]]\n\n:: Study\n<<if $flag>>Clara laughs softly and pours two cups of hot tea while thanking you for staying late.<<else>>Clara laughs softly and folds the heavy canvas map while thanking you for staying late.<</if>>\n[[Next->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A06_diff_event_same_rel_hostile",
+      "category": "diff_event_same_rel",
+      "target_passage": "Courtyard",
+      "rendered_a": "Victor slams the iron gate shut and snaps that he will never forgive your betrayal.",
+      "rendered_b": "Victor tears the signed contract in half and snaps that he will never forgive your betrayal.",
+      "same_navigation": true,
+      "reference": {
+        "events": "different",
+        "relationships": "same",
+        "spans_a": [
+          "slams the iron gate shut",
+          "snaps that he will never forgive your betrayal"
+        ],
+        "spans_b": [
+          "tears the signed contract in half",
+          "snaps that he will never forgive your betrayal"
+        ],
+        "rationale": "Physical event differs (slamming gate vs. tearing contract), while Victor expresses the same hostile refusal to forgive."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.822
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "different",
+          "span_a": "Victor slams the iron gate shut",
+          "span_b": "Victor tears the signed contract in half",
+          "rationale": "The physical actions described are distinct. Path A depicts Victor slamming a gate, while Path B depicts him tearing a contract. These are mutually exclusive physical events."
+        },
+        "relationships": {
+          "verdict": "same",
+          "span_a": "snaps that he will never forgive your betrayal",
+          "span_b": "snaps that he will never forgive your betrayal",
+          "rationale": "Both passages contain the exact same statement regarding Victor's emotional stance toward the listener ('never forgive your betrayal'). There is no difference in how the characters regard one another; the sentiment is identical."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "Victor slams the iron gate shut and declares he will never forgive the betrayal.",
+          "relationship_summary": "Victor regards the other character with hostility and resentment due to their betrayal."
+        },
+        "path_b_summaries": {
+          "event_summary": "Victor tears a signed contract in half.",
+          "relationship_summary": "Victor regards the other person with hostility and refuses to forgive their betrayal."
+        },
+        "event_summary_cosine": 0.6486,
+        "relationship_summary_cosine": 0.9387,
+        "event_summary_missing": false,
+        "relationship_summary_missing": false
+      },
+      "fixture_source": ":: Start [start]\n[[Gate->PathA]]\n[[Desk->PathB]]\n\n:: PathA\n<<set $flag to true>>\n[[Courtyard->Courtyard]]\n\n:: PathB\n<<set $flag to false>>\n[[Courtyard->Courtyard]]\n\n:: Courtyard\n<<if $flag>>Victor slams the iron gate shut and snaps that he will never forgive your betrayal.<<else>>Victor tears the signed contract in half and snaps that he will never forgive your betrayal.<</if>>\n[[Next->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A07_same_event_diff_rel_maya",
+      "category": "same_event_diff_rel",
+      "target_passage": "Vault",
+      "rendered_a": "You and Maya unlock the archive vault and inspect the ledger together. Maya squeezes your shoulder and says she is glad she could count on you.",
+      "rendered_b": "You and Maya unlock the archive vault and inspect the ledger together. Maya keeps her arms crossed and says she still does not trust you near the records.",
+      "same_navigation": true,
+      "reference": {
+        "events": "same",
+        "relationships": "different",
+        "spans_a": [
+          "You and Maya unlock the archive vault and inspect the ledger together.",
+          "Maya squeezes your shoulder and says she is glad she could count on you."
+        ],
+        "spans_b": [
+          "You and Maya unlock the archive vault and inspect the ledger together.",
+          "Maya keeps her arms crossed and says she still does not trust you near the records."
+        ],
+        "rationale": "Both paths perform the exact same vault-unlocking and ledger-inspection event with the same navigation, but Maya explicitly expresses warm reliance vs. distrust."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.9387
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "same",
+          "span_a": "You and Maya unlock the archive vault and inspect the ledger together.",
+          "span_b": "You and Maya unlock the archive vault and inspect the ledger together.",
+          "rationale": "The primary physical actions described in both passages are identical: unlocking the vault and inspecting the ledger together."
+        },
+        "relationships": {
+          "verdict": "different",
+          "span_a": "Maya squeezes your shoulder and says she is glad she could count on you.",
+          "span_b": "Maya keeps her arms crossed and says she still does not trust you near the records.",
+          "rationale": "In Path A, Maya displays warmth and trust through physical contact (squeezing the shoulder) and verbal affirmation ('glad she could count on you'). In Path B, Maya displays hostility and distrust through defensive body language (arms crossed) and explicit verbal rejection of trust ('does not trust you'). These represent opposing emotional stances toward the other character."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "You and Maya unlock the archive vault and inspect the ledger together.",
+          "relationship_summary": "Maya expresses gratitude and trust toward you by squeezing your shoulder and stating she is glad she could count on you."
+        },
+        "path_b_summaries": {
+          "event_summary": "You and Maya unlock the archive vault and inspect the ledger together.",
+          "relationship_summary": "Maya explicitly states that she does not trust you near the records."
+        },
+        "event_summary_cosine": 1,
+        "relationship_summary_cosine": 0.671,
+        "event_summary_missing": false,
+        "relationship_summary_missing": false
+      },
+      "fixture_source": ":: Start [start]\n[[Share the passkey->PathA]]\n[[Hide the passkey->PathB]]\n\n:: PathA\n<<set $flag to true>>\n[[Hall->Hall]]\n\n:: PathB\n<<set $flag to false>>\n[[Hall->Hall]]\n\n:: Hall\n[[Approach vault->Vault]]\n\n:: Vault\nYou and Maya unlock the archive vault and inspect the ledger together. <<if $flag>>Maya squeezes your shoulder and says she is glad she could count on you.<<else>>Maya keeps her arms crossed and says she still does not trust you near the records.<</if>>\n[[Return to street->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A08_same_event_diff_rel_jonas",
+      "category": "same_event_diff_rel",
+      "target_passage": "Workshop",
+      "rendered_a": "Jonas fixes the broken radio on the workbench. He grins at you and offers to split the reward evenly.",
+      "rendered_b": "Jonas fixes the broken radio on the workbench. He glares at you and mutters that you are only slowing him down.",
+      "same_navigation": true,
+      "reference": {
+        "events": "same",
+        "relationships": "different",
+        "spans_a": [
+          "Jonas fixes the broken radio on the workbench.",
+          "He grins at you and offers to split the reward evenly."
+        ],
+        "spans_b": [
+          "Jonas fixes the broken radio on the workbench.",
+          "He glares at you and mutters that you are only slowing him down."
+        ],
+        "rationale": "Same radio-repair event, clearly contrasting friendly generosity vs. hostile resentment."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.8649
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "same",
+          "span_a": "Jonas fixes the broken radio on the workbench.",
+          "span_b": "Jonas fixes the broken radio on the workbench.",
+          "rationale": "Both passages describe the exact same physical action: Jonas fixing the broken radio on the workbench. The subsequent actions (offering to split reward vs. muttering complaints) are different, but the primary event of fixing the radio is identical."
+        },
+        "relationships": {
+          "verdict": "different",
+          "span_a": "He grins at you and offers to split the reward evenly.",
+          "span_b": "He glares at you and mutters that you are only slowing him down.",
+          "rationale": "In Path A, Jonas displays warmth and cooperation (grinning, offering to split rewards evenly). In Path B, he displays hostility and frustration (glaring, muttering that the other person is slowing him down). These are clear, evidenced differences in how Jonas regards and treats the other character."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "Jonas repairs a broken radio and proposes splitting the reward evenly.",
+          "relationship_summary": "Jonas regards the listener with warmth and generosity by offering to share the reward equally."
+        },
+        "path_b_summaries": {
+          "event_summary": "Jonas fixes a broken radio on a workbench while glaring at and insulting the listener.",
+          "relationship_summary": "Jonas regards the listener with hostility and contempt, viewing them as an impediment to his work."
+        },
+        "event_summary_cosine": 0.7685,
+        "relationship_summary_cosine": 0.7596,
+        "event_summary_missing": false,
+        "relationship_summary_missing": false
+      },
+      "fixture_source": ":: Start [start]\n[[Help->PathA]]\n[[Interrupt->PathB]]\n\n:: PathA\n<<set $flag to true>>\n[[Workshop->Workshop]]\n\n:: PathB\n<<set $flag to false>>\n[[Workshop->Workshop]]\n\n:: Workshop\nJonas fixes the broken radio on the workbench. <<if $flag>>He grins at you and offers to split the reward evenly.<<else>>He glares at you and mutters that you are only slowing him down.<</if>>\n[[Continue->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A09_both_diff_sora",
+      "category": "both_different",
+      "target_passage": "Alley",
+      "rendered_a": "Sora hides the stolen key in her coat and warns you coldly not to follow her again.",
+      "rendered_b": "Sora hands you the stolen key and whispers gratefully that you saved her life.",
+      "same_navigation": true,
+      "reference": {
+        "events": "different",
+        "relationships": "different",
+        "spans_a": [
+          "Sora hides the stolen key in her coat",
+          "warns you coldly not to follow her again"
+        ],
+        "spans_b": [
+          "Sora hands you the stolen key",
+          "whispers gratefully that you saved her life"
+        ],
+        "rationale": "Both the physical transfer of the key and Sora’s attitude toward the player change."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.8428
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "different",
+          "span_a": "Sora hides the stolen key in her coat",
+          "span_b": "Sora hands you the stolen key",
+          "rationale": "In Path A, Sora conceals the key on her person. In Path B, she transfers possession of the key to the other character. These are mutually exclusive physical actions regarding the location and possession of the key."
+        },
+        "relationships": {
+          "verdict": "different",
+          "span_a": "warns you coldly not to follow her again",
+          "span_b": "whispers gratefully that you saved her life",
+          "rationale": "Path A depicts hostility and distance (cold warning, desire for separation). Path B depicts warmth and gratitude (grateful whisper, acknowledgment of being saved). The emotional regard and treatment of the other character are fundamentally different."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": true,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "Sora conceals a stolen key in her coat and issues a cold warning to the listener against following her.",
+          "relationship_summary": "Sora treats the listener with hostility and distrust, as evidenced by her cold warning and the act of hiding a stolen item from them."
+        },
+        "path_b_summaries": {
+          "event_summary": "Sora hands you the stolen key and whispers gratefully that you saved her life.",
+          "relationship_summary": "Sora regards you with gratitude because you saved her life."
+        },
+        "event_summary_cosine": 0.8371,
+        "relationship_summary_cosine": 0.7046,
+        "event_summary_missing": false,
+        "relationship_summary_missing": false
+      },
+      "fixture_source": ":: Start [start]\n[[Corner her->PathA]]\n[[Cover her escape->PathB]]\n\n:: PathA\n<<set $flag to true>>\n[[Alley->Alley]]\n\n:: PathB\n<<set $flag to false>>\n[[Alley->Alley]]\n\n:: Alley\n<<if $flag>>Sora hides the stolen key in her coat and warns you coldly not to follow her again.<<else>>Sora hands you the stolen key and whispers gratefully that you saved her life.<</if>>\n[[Continue->End]]\n\n:: End\nDone."
+    },
+    {
+      "id": "A10_rel_unclear_neutral",
+      "category": "rel_unclear",
+      "target_passage": "Counter",
+      "rendered_a": "Daniel sets the sealed envelope on the counter and checks his pocket watch.",
+      "rendered_b": "Daniel places the sealed envelope on the counter and glances toward the window.",
+      "same_navigation": true,
+      "reference": {
+        "events": "same",
+        "relationships": "insufficient_evidence",
+        "spans_a": [
+          "Daniel sets the sealed envelope on the counter and checks his pocket watch."
+        ],
+        "spans_b": [
+          "Daniel places the sealed envelope on the counter and glances toward the window."
+        ],
+        "rationale": "Same core event (putting envelope on counter); neither passage provides evidence of how Daniel regards or treats the player."
+      },
+      "method1_raw_embedding": {
+        "cosine": 0.896
+      },
+      "method2_llm_compare": {
+        "events": {
+          "verdict": "different",
+          "span_a": "checks his pocket watch",
+          "span_b": "glances toward the window",
+          "rationale": "While the initial action of placing the envelope is the same, the subsequent physical actions are distinct. Checking a pocket watch involves interacting with a specific object to determine time, whereas glancing toward a window involves shifting visual attention to a different location. These are not paraphrases of the same action."
+        },
+        "relationships": {
+          "verdict": "insufficient_evidence",
+          "span_a": "Daniel sets the sealed envelope on the counter and checks his pocket watch.",
+          "span_b": "Daniel places the sealed envelope on the counter and glances toward the window.",
+          "rationale": "The passages describe Daniel's solitary physical actions. There is no mention of other characters, nor any description of how Daniel regards or treats anyone else, nor how anyone regards or treats Daniel. Therefore, there is insufficient evidence to evaluate relationships."
+        },
+        "span_checks": {
+          "events_span_a_exact": true,
+          "events_span_b_exact": true,
+          "rel_span_a_exact": true,
+          "rel_span_b_exact": true
+        },
+        "events_match_ref": false,
+        "relationships_match_ref": true
+      },
+      "method3_summary_embedding": {
+        "path_a_summaries": {
+          "event_summary": "Daniel places a sealed envelope on the counter and checks his pocket watch.",
+          "relationship_summary": null
+        },
+        "path_b_summaries": {
+          "event_summary": "Daniel places a sealed envelope on the counter and looks toward the window.",
+          "relationship_summary": null
+        },
+        "event_summary_cosine": 0.8865,
+        "relationship_summary_cosine": null,
+        "event_summary_missing": false,
+        "relationship_summary_missing": true
+      },
+      "fixture_source": ":: Start [start]\n[[Early->PathA]]\n[[Late->PathB]]\n\n:: PathA\n<<set $flag to true>>\n[[Counter->Counter]]\n\n:: PathB\n<<set $flag to false>>\n[[Counter->Counter]]\n\n:: Counter\n<<if $flag>>Daniel sets the sealed envelope on the counter and checks his pocket watch.<<else>>Daniel places the sealed envelope on the counter and glances toward the window.<</if>>\n[[Leave->End]]\n\n:: End\nDone."
+    }
+  ]
+}

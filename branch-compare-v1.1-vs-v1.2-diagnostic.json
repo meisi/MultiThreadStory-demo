@@ -1,0 +1,419 @@
+{
+  "v1_2_version": "branch-compare-model-1.2",
+  "v1_2_sha256": "ed3beaa34afd0b625f7d180ea5d17b273e20a712a3895268d22b8c68aa631adc",
+  "v1_1_frozen_copy_sha256": "6127ee447db3fb13f1b15ba4a02f975a397674f62a1699a0a7495b28b02858d7",
+  "generated_at_utc": "2026-11-25T21:41:04.568Z",
+  "note": "Diagnostic rerun on previously audited 8 real cases + 10 SugarCube cases (NOT a fresh held-out score).",
+  "h06_link_binding_check": {
+    "work_id": "htxgxs184utyqvvn",
+    "choice_passage_hash": "b8336f92d2eabc65",
+    "bound_link_line": 8,
+    "legacy_target_only_verdict": "insufficient_evidence",
+    "bound_link_verdict": "insufficient_evidence",
+    "bound_writes_count": 1
+  },
+  "original_8_cases": [
+    {
+      "audit_id": "R1",
+      "work_id": "htxgxs184utyqvvn",
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    },
+    {
+      "audit_id": "R2",
+      "work_id": "l8tr8m9tlkgix1sk",
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    },
+    {
+      "audit_id": "R3",
+      "work_id": "htxgxs184utyqvvn",
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "changed_dims": []
+    },
+    {
+      "audit_id": "R4",
+      "work_id": "pwrb879h4ucu4x59",
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    },
+    {
+      "audit_id": "R5",
+      "work_id": "wkxx43787o66iilc",
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "changed_dims": []
+    },
+    {
+      "audit_id": "R6",
+      "work_id": "o3cdvqqrq89a1ph5",
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    },
+    {
+      "audit_id": "R7",
+      "work_id": "2p9vttogr2hm4v3h",
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    },
+    {
+      "audit_id": "R8",
+      "work_id": "pmgkqufr0w5dxika",
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    }
+  ],
+  "prior_10_sugarcube_cases": [
+    {
+      "id": "H01",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0017",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "uncertain",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Neither local option writes $Frederick; $Frederick is only set/read in distant routes."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": [
+        "differs_at_merge",
+        "read_after_merge"
+      ]
+    },
+    {
+      "id": "H02",
+      "work_id": "wkxx43787o66iilc",
+      "choice_id": "wkxx43787o66iilc::cp_0055",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Neither local branch sets $Quentinartpieceexplain; read within K=25 in investigation hub, but both paths enter merge with identical value."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "changed_dims": [
+        "changes_visible_text",
+        "changes_navigation_options"
+      ]
+    },
+    {
+      "id": "H03",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0018",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "uncertain",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Neither local option writes $Frederick; distant reads only."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": [
+        "differs_at_merge",
+        "read_after_merge"
+      ]
+    },
+    {
+      "id": "H04",
+      "work_id": "wkxx43787o66iilc",
+      "choice_id": "wkxx43787o66iilc::cp_0056",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Parallel to H02: no local write to $Quentinartpieceexplain; read within K=25 in investigation hub."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "changed_dims": [
+        "changes_visible_text",
+        "changes_navigation_options"
+      ]
+    },
+    {
+      "id": "H05",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0010",
+      "reference": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "GuiltyAboutJames sets \"guilty\", RelievedAboutJames sets \"relieved\"; merge has no overwrite. Read is in sidebar/beyond K=25 (horizon truncation makes abstention reasonable)."
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    },
+    {
+      "id": "H06",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0131",
+      "reference": {
+        "differs_at_merge": "uncertain",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Self-loop customization hub; one-sided setter on self-loop option; post-merge read only in sidebar Profile passage."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": [
+        "differs_at_merge"
+      ]
+    },
+    {
+      "id": "H07",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0038",
+      "reference": {
+        "differs_at_merge": "uncertain",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Option B uses arithmetic +=2 without locally known baseline (abstention reasonable); never conditionally read in story."
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    },
+    {
+      "id": "H08",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0024",
+      "reference": {
+        "differs_at_merge": "uncertain",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Option A has one-sided link-setter [$caughtbyc to true], Option B sets $caughtbym only (abstention at merge reasonable); never read anywhere in story."
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "changed_dims": []
+    },
+    {
+      "id": "H09",
+      "work_id": "l8tr8m9tlkgix1sk",
+      "choice_id": "l8tr8m9tlkgix1sk::cp_0009",
+      "reference": {
+        "differs_at_merge": "uncertain",
+        "read_after_merge": "uncertain",
+        "changes_visible_text": "uncertain",
+        "changes_navigation_options": "uncertain",
+        "note": "limited_local work with js_macro / custom widgets; abstention expected across all 4 dimensions."
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_dims": []
+    },
+    {
+      "id": "H10",
+      "work_id": "1augrnmhob9xrmzd",
+      "choice_id": "1augrnmhob9xrmzd::cp_0002",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "No state variable written or read; cosmetic branch."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "changed_dims": []
+    }
+  ]
+}

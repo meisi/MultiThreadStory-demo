@@ -1,0 +1,1632 @@
+{
+  "script_version": "branch-compare-fresh10-v1.1-vs-v1.2-1.0",
+  "v1_1_sha256": "6127ee447db3fb13f1b15ba4a02f975a397674f62a1699a0a7495b28b02858d7",
+  "v1_2_version": "branch-compare-model-1.2",
+  "v1_2_sha256": "ed3beaa34afd0b625f7d180ea5d17b273e20a712a3895268d22b8c68aa631adc",
+  "generated_at_utc": "2026-11-25T21:42:55.988Z",
+  "selection_rule": "Excluding all 15 previously audited SugarCube choice points (5 from Round 2 + 10 from Round 3), selected 10 fresh unseen SugarCube converging choice points spanning all 4 distinct SugarCube works with remaining converging choices (htxgxs184utyqvvn=3, wkxx43787o66iilc=5, l8tr8m9tlkgix1sk=1, 1augrnmhob9xrmzd=1), prioritizing analyzable cases with potential text/navigation condition reads plus limited_local and none_detected controls; K=25.",
+  "privacy_guarantee": "Prose-free structural evaluation export: work TUID, 16-char SHA-256 passage hashes, line numbers, and evidence kinds only.",
+  "summary_v1_1": {
+    "differs_at_merge": {
+      "ref_composition": {
+        "confirmed": 0,
+        "refuted": 6,
+        "uncertain": 4,
+        "total": 10
+      },
+      "answer_coverage_all": 0.7,
+      "answer_coverage_on_determinable_ref": 1,
+      "definitive_errors_on_determinable_ref": 0,
+      "definitive_claims_on_uncertain_ref": 1,
+      "five_tuple_detOK_detErr_detAbs_uncAbs_uncDef": [
+        6,
+        0,
+        0,
+        3,
+        1
+      ],
+      "crosstab": {
+        "confirmed": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 0
+        },
+        "refuted": {
+          "confirmed": 0,
+          "refuted": 6,
+          "insufficient_evidence": 0
+        },
+        "uncertain": {
+          "confirmed": 0,
+          "refuted": 1,
+          "insufficient_evidence": 3
+        }
+      },
+      "abstain_reasons": {
+        "证据不足（仅单侧写入，另一侧初始值未知）": 2,
+        "证据不足（动态语法/脚本）": 1
+      }
+    },
+    "read_after_merge": {
+      "ref_composition": {
+        "confirmed": 6,
+        "refuted": 3,
+        "uncertain": 1,
+        "total": 10
+      },
+      "answer_coverage_all": 0.9,
+      "answer_coverage_on_determinable_ref": 1,
+      "definitive_errors_on_determinable_ref": 1,
+      "definitive_claims_on_uncertain_ref": 0,
+      "five_tuple_detOK_detErr_detAbs_uncAbs_uncDef": [
+        8,
+        1,
+        0,
+        1,
+        0
+      ],
+      "crosstab": {
+        "confirmed": {
+          "confirmed": 6,
+          "refuted": 0,
+          "insufficient_evidence": 0
+        },
+        "refuted": {
+          "confirmed": 1,
+          "refuted": 2,
+          "insufficient_evidence": 0
+        },
+        "uncertain": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 1
+        }
+      },
+      "abstain_reasons": {
+        "证据不足（动态语法/脚本）": 1
+      }
+    },
+    "changes_visible_text": {
+      "ref_composition": {
+        "confirmed": 0,
+        "refuted": 7,
+        "uncertain": 3,
+        "total": 10
+      },
+      "answer_coverage_all": 0.2,
+      "answer_coverage_on_determinable_ref": 0.2857,
+      "definitive_errors_on_determinable_ref": 0,
+      "definitive_claims_on_uncertain_ref": 0,
+      "five_tuple_detOK_detErr_detAbs_uncAbs_uncDef": [
+        2,
+        0,
+        5,
+        3,
+        0
+      ],
+      "crosstab": {
+        "confirmed": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 0
+        },
+        "refuted": {
+          "confirmed": 0,
+          "refuted": 2,
+          "insufficient_evidence": 5
+        },
+        "uncertain": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 3
+        }
+      },
+      "abstain_reasons": {
+        "证据不足（条件无法静态求值）": 7,
+        "证据不足（动态语法/脚本）": 1
+      }
+    },
+    "changes_navigation_options": {
+      "ref_composition": {
+        "confirmed": 0,
+        "refuted": 7,
+        "uncertain": 3,
+        "total": 10
+      },
+      "answer_coverage_all": 0.2,
+      "answer_coverage_on_determinable_ref": 0.2857,
+      "definitive_errors_on_determinable_ref": 0,
+      "definitive_claims_on_uncertain_ref": 0,
+      "five_tuple_detOK_detErr_detAbs_uncAbs_uncDef": [
+        2,
+        0,
+        5,
+        3,
+        0
+      ],
+      "crosstab": {
+        "confirmed": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 0
+        },
+        "refuted": {
+          "confirmed": 0,
+          "refuted": 2,
+          "insufficient_evidence": 5
+        },
+        "uncertain": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 3
+        }
+      },
+      "abstain_reasons": {
+        "证据不足（条件无法静态求值）": 7,
+        "证据不足（动态语法/脚本）": 1
+      }
+    }
+  },
+  "summary_v1_2": {
+    "differs_at_merge": {
+      "ref_composition": {
+        "confirmed": 0,
+        "refuted": 6,
+        "uncertain": 4,
+        "total": 10
+      },
+      "answer_coverage_all": 0.7,
+      "answer_coverage_on_determinable_ref": 1,
+      "definitive_errors_on_determinable_ref": 0,
+      "definitive_claims_on_uncertain_ref": 1,
+      "five_tuple_detOK_detErr_detAbs_uncAbs_uncDef": [
+        6,
+        0,
+        0,
+        3,
+        1
+      ],
+      "crosstab": {
+        "confirmed": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 0
+        },
+        "refuted": {
+          "confirmed": 0,
+          "refuted": 6,
+          "insufficient_evidence": 0
+        },
+        "uncertain": {
+          "confirmed": 0,
+          "refuted": 1,
+          "insufficient_evidence": 3
+        }
+      },
+      "abstain_reasons": {
+        "证据不足（仅单侧写入，另一侧初始值未知）": 2,
+        "证据不足（动态语法/脚本）": 1
+      }
+    },
+    "read_after_merge": {
+      "ref_composition": {
+        "confirmed": 6,
+        "refuted": 3,
+        "uncertain": 1,
+        "total": 10
+      },
+      "answer_coverage_all": 0.8,
+      "answer_coverage_on_determinable_ref": 0.8889,
+      "definitive_errors_on_determinable_ref": 0,
+      "definitive_claims_on_uncertain_ref": 0,
+      "five_tuple_detOK_detErr_detAbs_uncAbs_uncDef": [
+        8,
+        0,
+        1,
+        1,
+        0
+      ],
+      "crosstab": {
+        "confirmed": {
+          "confirmed": 6,
+          "refuted": 0,
+          "insufficient_evidence": 0
+        },
+        "refuted": {
+          "confirmed": 0,
+          "refuted": 2,
+          "insufficient_evidence": 1
+        },
+        "uncertain": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 1
+        }
+      },
+      "abstain_reasons": {
+        "证据不足（超出分析范围 K=25）": 1,
+        "证据不足（动态语法/脚本）": 1
+      }
+    },
+    "changes_visible_text": {
+      "ref_composition": {
+        "confirmed": 0,
+        "refuted": 7,
+        "uncertain": 3,
+        "total": 10
+      },
+      "answer_coverage_all": 0.5,
+      "answer_coverage_on_determinable_ref": 0.7143,
+      "definitive_errors_on_determinable_ref": 0,
+      "definitive_claims_on_uncertain_ref": 0,
+      "five_tuple_detOK_detErr_detAbs_uncAbs_uncDef": [
+        5,
+        0,
+        2,
+        3,
+        0
+      ],
+      "crosstab": {
+        "confirmed": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 0
+        },
+        "refuted": {
+          "confirmed": 0,
+          "refuted": 5,
+          "insufficient_evidence": 2
+        },
+        "uncertain": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 3
+        }
+      },
+      "abstain_reasons": {
+        "证据不足（条件无法静态求值）": 3,
+        "证据不足（超出分析范围 K=25）": 1,
+        "证据不足（动态语法/脚本）": 1
+      }
+    },
+    "changes_navigation_options": {
+      "ref_composition": {
+        "confirmed": 0,
+        "refuted": 7,
+        "uncertain": 3,
+        "total": 10
+      },
+      "answer_coverage_all": 0.5,
+      "answer_coverage_on_determinable_ref": 0.7143,
+      "definitive_errors_on_determinable_ref": 0,
+      "definitive_claims_on_uncertain_ref": 0,
+      "five_tuple_detOK_detErr_detAbs_uncAbs_uncDef": [
+        5,
+        0,
+        2,
+        3,
+        0
+      ],
+      "crosstab": {
+        "confirmed": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 0
+        },
+        "refuted": {
+          "confirmed": 0,
+          "refuted": 5,
+          "insufficient_evidence": 2
+        },
+        "uncertain": {
+          "confirmed": 0,
+          "refuted": 0,
+          "insufficient_evidence": 3
+        }
+      },
+      "abstain_reasons": {
+        "证据不足（条件无法静态求值）": 3,
+        "证据不足（超出分析范围 K=25）": 1,
+        "证据不足（动态语法/脚本）": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0013",
+      "stratum": "persist_nav_cond",
+      "variable_checked": "patience",
+      "max_steps_K": 25,
+      "choice_passage_hash": "d46e024281c4ef16",
+      "merge_passage_hash": "907e6b3a617af935",
+      "reference": {
+        "differs_at_merge": "uncertain",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "uncertain",
+        "changes_navigation_options": "uncertain",
+        "note": "One-sided link-setter [$patience to true] on Option A; read within 3 steps in chonortomeet (has conditional link), outcome depends on unknown initial $patience on Option B."
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "证据不足（仅单侧写入，另一侧初始值未知）",
+        "read_after_merge": "在 K≤25 步内被读取（chonortomeet 第 32 行，距汇合 3 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "证据不足（仅单侧写入，另一侧初始值未知）",
+        "read_after_merge": "在 K≤25 步内被读取（chonortomeet 第 32 行，距汇合 3 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "changed_dims": [],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "d46e024281c4ef16",
+            "line": 16,
+            "kind": "write"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "998c71da0d0a2598",
+            "line": 32,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "998c71da0d0a2598",
+            "line": 32,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "a8ff30d1f89d80f2",
+            "line": 30,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "a8ff30d1f89d80f2",
+            "line": 30,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "e4bb1314cb3e16b8",
+            "line": 36,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "e4bb1314cb3e16b8",
+            "line": 36,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "c0b5ca258fd5de1b",
+            "line": 36,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "c0b5ca258fd5de1b",
+            "line": 36,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "cde92e75a269852c",
+            "line": 34,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "cde92e75a269852c",
+            "line": 34,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "9099e2871d1705ab",
+            "line": 34,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "9099e2871d1705ab",
+            "line": 34,
+            "kind": "condition_read"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "998c71da0d0a2598",
+            "line": 32,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "998c71da0d0a2598",
+            "line": 32,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "a8ff30d1f89d80f2",
+            "line": 30,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "a8ff30d1f89d80f2",
+            "line": 30,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "e4bb1314cb3e16b8",
+            "line": 36,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "e4bb1314cb3e16b8",
+            "line": 36,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "c0b5ca258fd5de1b",
+            "line": 36,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "c0b5ca258fd5de1b",
+            "line": 36,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "cde92e75a269852c",
+            "line": 34,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "cde92e75a269852c",
+            "line": 34,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "9099e2871d1705ab",
+            "line": 34,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "9099e2871d1705ab",
+            "line": 34,
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "998c71da0d0a2598",
+            "line": 32,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "998c71da0d0a2598",
+            "line": 32,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "a8ff30d1f89d80f2",
+            "line": 30,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "a8ff30d1f89d80f2",
+            "line": 30,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "e4bb1314cb3e16b8",
+            "line": 36,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "e4bb1314cb3e16b8",
+            "line": 36,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "c0b5ca258fd5de1b",
+            "line": 36,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "c0b5ca258fd5de1b",
+            "line": 36,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "cde92e75a269852c",
+            "line": 34,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "cde92e75a269852c",
+            "line": 34,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "9099e2871d1705ab",
+            "line": 34,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "9099e2871d1705ab",
+            "line": 34,
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N02",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0004",
+      "stratum": "persist_text_cond",
+      "variable_checked": "touchaverse",
+      "max_steps_K": 25,
+      "choice_passage_hash": "503dbb76c9d252e4",
+      "merge_passage_hash": "998c71da0d0a2598",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Selected options greethugjames vs greetjamessmile neither write $touchaverse; read in negativeresponsetojames within K=25 (shared unknown value)."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（negativeresponsetojames 第 19 行，距汇合 16 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（negativeresponsetojames 第 19 行，距汇合 16 步）",
+        "changes_visible_text": "条件文字相同",
+        "changes_navigation_options": "导航选项相同"
+      },
+      "changed_dims": [
+        "changes_visible_text",
+        "changes_navigation_options"
+      ],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "503dbb76c9d252e4",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "e534622a738e94a3",
+            "line": 19,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "e534622a738e94a3",
+            "line": 19,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 5,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 5,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 9,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 9,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "d3fe0847d57f26a0",
+            "line": 1,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "d3fe0847d57f26a0",
+            "line": 29,
+            "kind": "condition_read"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "e534622a738e94a3",
+            "line": 19,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "e534622a738e94a3",
+            "line": 19,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 5,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 5,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 9,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 9,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "d3fe0847d57f26a0",
+            "line": 1,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "d3fe0847d57f26a0",
+            "line": 29,
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "e534622a738e94a3",
+            "line": 19,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "e534622a738e94a3",
+            "line": 19,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 5,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 5,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 9,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "2f98691a29c0914f",
+            "line": 9,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "d3fe0847d57f26a0",
+            "line": 1,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "d3fe0847d57f26a0",
+            "line": 29,
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N03",
+      "work_id": "wkxx43787o66iilc",
+      "choice_id": "wkxx43787o66iilc::cp_0159",
+      "stratum": "persist_merge_reset",
+      "variable_checked": "searchedtrash",
+      "max_steps_K": 25,
+      "choice_passage_hash": "0850a95f77340d3d",
+      "merge_passage_hash": "02c3d684e8c49127",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Merge passage Trash L1 unconditionally sets <<set $searchedtrash to true>>; downstream reads $searchedtrash within K=25 with identical value."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（Label 第 4 行，距汇合 5 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（Label 第 4 行，距汇合 5 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "changed_dims": [],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "0850a95f77340d3d",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "825f02cd587bdbaf",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "825f02cd587bdbaf",
+            "line": 6,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "d5ee50ec94089b8c",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "d5ee50ec94089b8c",
+            "line": 6,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "c0b1db3cad2f35fa",
+            "line": 5,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "c0b1db3cad2f35fa",
+            "line": 6,
+            "kind": "condition_read"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "825f02cd587bdbaf",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "825f02cd587bdbaf",
+            "line": 6,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "d5ee50ec94089b8c",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "d5ee50ec94089b8c",
+            "line": 6,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "c0b1db3cad2f35fa",
+            "line": 5,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "c0b1db3cad2f35fa",
+            "line": 6,
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "825f02cd587bdbaf",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "825f02cd587bdbaf",
+            "line": 6,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "d5ee50ec94089b8c",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "d5ee50ec94089b8c",
+            "line": 6,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "c0b1db3cad2f35fa",
+            "line": 5,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "c0b1db3cad2f35fa",
+            "line": 6,
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N04",
+      "work_id": "wkxx43787o66iilc",
+      "choice_id": "wkxx43787o66iilc::cp_0161",
+      "stratum": "persist_one_sided",
+      "variable_checked": "cluelabelremoved",
+      "max_steps_K": 25,
+      "choice_passage_hash": "825f02cd587bdbaf",
+      "merge_passage_hash": "162a2f523c7cae64",
+      "reference": {
+        "differs_at_merge": "uncertain",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "uncertain",
+        "changes_navigation_options": "uncertain",
+        "note": "Option A leads to Check packaging for label fridge setting $cluelabelremoved=true; Option B does not; read in Eira statements within K=25."
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "证据不足（仅单侧写入，另一侧初始值未知）",
+        "read_after_merge": "在 K≤25 步内被读取（Investigator 第 4 行，距汇合 4 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "证据不足（仅单侧写入，另一侧初始值未知）",
+        "read_after_merge": "在 K≤25 步内被读取（Investigator 第 4 行，距汇合 4 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "changed_dims": [],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "d5ee50ec94089b8c",
+            "line": 2,
+            "kind": "write"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "daf9591d71ce2d07",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "198bbb22f9810b7c",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "17467e64e6b8c96a",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "197998697ce08609",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "aa78299f0dfe61e3",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "a99c79a3eb2c931d",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "4e2a1d77b4cc0856",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "74cf6172070e2b8f",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "b69479b9b33c5baa",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "4dcfbd14fb13c62a",
+            "line": 4,
+            "kind": "condition_read"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "daf9591d71ce2d07",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "198bbb22f9810b7c",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "17467e64e6b8c96a",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "197998697ce08609",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "aa78299f0dfe61e3",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "a99c79a3eb2c931d",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "4e2a1d77b4cc0856",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "74cf6172070e2b8f",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "b69479b9b33c5baa",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "4dcfbd14fb13c62a",
+            "line": 4,
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "daf9591d71ce2d07",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "198bbb22f9810b7c",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "17467e64e6b8c96a",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "197998697ce08609",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "aa78299f0dfe61e3",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "a99c79a3eb2c931d",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "4e2a1d77b4cc0856",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "74cf6172070e2b8f",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "b69479b9b33c5baa",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "4dcfbd14fb13c62a",
+            "line": 4,
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N05",
+      "work_id": "wkxx43787o66iilc",
+      "choice_id": "wkxx43787o66iilc::cp_0167",
+      "stratum": "persist_dup_target_shared_unknown",
+      "variable_checked": "Quentinartpieceexplain",
+      "max_steps_K": 25,
+      "choice_passage_hash": "24e6a3a56ba4faa8",
+      "merge_passage_hash": "b167bce965c9cd16",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Duplicate-target links to Eira response (bound by optionAIndex=0 vs optionBIndex=1); neither writes $Quentinartpieceexplain; read within K=25."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（\"What did you have for dinner?\" 第 4 行，距汇合 5 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（\"What did you have for dinner?\" 第 4 行，距汇合 5 步）",
+        "changes_visible_text": "条件文字相同",
+        "changes_navigation_options": "导航选项相同"
+      },
+      "changed_dims": [
+        "changes_visible_text",
+        "changes_navigation_options"
+      ],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "24e6a3a56ba4faa8",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "56f166539eb9bebb",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "1e5deac079e5f56b",
+            "line": 5,
+            "kind": "condition_read"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "56f166539eb9bebb",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "1e5deac079e5f56b",
+            "line": 5,
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "56f166539eb9bebb",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "1e5deac079e5f56b",
+            "line": 5,
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N06",
+      "work_id": "wkxx43787o66iilc",
+      "choice_id": "wkxx43787o66iilc::cp_0172",
+      "stratum": "persist_shared_unknown",
+      "variable_checked": "askeddidarturoeatsausage",
+      "max_steps_K": 25,
+      "choice_passage_hash": "fe4d82aeb9610608",
+      "merge_passage_hash": "ba9b6c69042bc6a7",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Neither branch writes $askeddidarturoeatsausage; read within K=25 in Sati interrogation passages."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（\"Did you enjoy it?\" 第 5 行，距汇合 9 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（\"Did you enjoy it?\" 第 5 行，距汇合 9 步）",
+        "changes_visible_text": "条件文字相同",
+        "changes_navigation_options": "导航选项相同"
+      },
+      "changed_dims": [
+        "changes_visible_text",
+        "changes_navigation_options"
+      ],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "fe4d82aeb9610608",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "7c511374310141c1",
+            "line": 5,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "e9d0c551ba87d08a",
+            "line": 4,
+            "kind": "condition_read"
+          },
+          {
+            "passage_hash": "0454a4c2c8f691ce",
+            "line": 6,
+            "kind": "condition_read"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "7c511374310141c1",
+            "line": 5,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "e9d0c551ba87d08a",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "0454a4c2c8f691ce",
+            "line": 6,
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "7c511374310141c1",
+            "line": 5,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "e9d0c551ba87d08a",
+            "line": 4,
+            "kind": "condition_outcome"
+          },
+          {
+            "passage_hash": "0454a4c2c8f691ce",
+            "line": 6,
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N07",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0134",
+      "stratum": "body_only_var_not_cond",
+      "variable_checked": "HeShe",
+      "max_steps_K": 25,
+      "choice_passage_hash": "def51b3bb90f6d82",
+      "merge_passage_hash": "4bad7dccf2399bb5",
+      "reference": {
+        "differs_at_merge": "uncertain",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "$HeShe is only interpolated in text bodies, never appears in any <<if>>/<<elseif>> condition header in the story."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "在 K≤25 步内被读取（pronouns 第 70 行，距汇合 2 步）",
+        "changes_visible_text": "证据不足（条件无法静态求值）",
+        "changes_navigation_options": "证据不足（条件无法静态求值）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "证据不足（超出分析范围 K=25）",
+        "changes_visible_text": "证据不足（超出分析范围 K=25）",
+        "changes_navigation_options": "证据不足（超出分析范围 K=25）"
+      },
+      "changed_dims": [
+        "read_after_merge"
+      ],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "def51b3bb90f6d82",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "4bad7dccf2399bb5",
+            "line": 1,
+            "kind": "bound_limit"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "4bad7dccf2399bb5",
+            "line": 1,
+            "kind": "bound_limit"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "4bad7dccf2399bb5",
+            "line": 1,
+            "kind": "bound_limit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N08",
+      "work_id": "l8tr8m9tlkgix1sk",
+      "choice_id": "l8tr8m9tlkgix1sk::cp_0064",
+      "stratum": "limited_local",
+      "variable_checked": "biomass",
+      "max_steps_K": 25,
+      "choice_passage_hash": "e238935d2e115bd1",
+      "merge_passage_hash": "39a66012fbcdb2a1",
+      "reference": {
+        "differs_at_merge": "uncertain",
+        "read_after_merge": "uncertain",
+        "changes_visible_text": "uncertain",
+        "changes_navigation_options": "uncertain",
+        "note": "limited_local work with js_macro / unmodeled custom widgets."
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "证据不足（动态语法/脚本）",
+        "read_after_merge": "证据不足（动态语法/脚本）",
+        "changes_visible_text": "证据不足（动态语法/脚本）",
+        "changes_navigation_options": "证据不足（动态语法/脚本）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "证据不足（动态语法/脚本）",
+        "read_after_merge": "证据不足（动态语法/脚本）",
+        "changes_visible_text": "证据不足（动态语法/脚本）",
+        "changes_navigation_options": "证据不足（动态语法/脚本）"
+      },
+      "changed_dims": [],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "a89c91b7f7738e75",
+            "line": 35,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "a8236454c7a43a4c",
+            "line": 39,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "39a66012fbcdb2a1",
+            "line": 10,
+            "kind": "dynamic_limit"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "a89c91b7f7738e75",
+            "line": 35,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "a8236454c7a43a4c",
+            "line": 39,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "39a66012fbcdb2a1",
+            "line": 10,
+            "kind": "dynamic_limit"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "a89c91b7f7738e75",
+            "line": 35,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "a8236454c7a43a4c",
+            "line": 39,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "39a66012fbcdb2a1",
+            "line": 10,
+            "kind": "dynamic_limit"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "a89c91b7f7738e75",
+            "line": 35,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "a8236454c7a43a4c",
+            "line": 39,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "39a66012fbcdb2a1",
+            "line": 10,
+            "kind": "dynamic_limit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N09",
+      "work_id": "1augrnmhob9xrmzd",
+      "choice_id": "1augrnmhob9xrmzd::cp_0003",
+      "stratum": "none_detected_a",
+      "variable_checked": null,
+      "max_steps_K": 25,
+      "choice_passage_hash": "2baabf8aa7957af6",
+      "merge_passage_hash": "7d676ae824219052",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Cosmetic branch; no state variable written or read."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "未被读取（无目标状态变量）",
+        "changes_visible_text": "条件文字相同（无条件读取）",
+        "changes_navigation_options": "导航选项相同（无条件读取）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "未被读取（无目标状态变量）",
+        "changes_visible_text": "条件文字相同（无条件读取）",
+        "changes_navigation_options": "导航选项相同（无条件读取）"
+      },
+      "changed_dims": [],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "2baabf8aa7957af6",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "7d676ae824219052",
+            "line": 1,
+            "kind": "merge"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "7d676ae824219052",
+            "line": 1,
+            "kind": "merge"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "7d676ae824219052",
+            "line": 1,
+            "kind": "merge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N10",
+      "work_id": "wkxx43787o66iilc",
+      "choice_id": "wkxx43787o66iilc::cp_0040",
+      "stratum": "none_detected_b",
+      "variable_checked": null,
+      "max_steps_K": 25,
+      "choice_passage_hash": "57d433bcc2df00d3",
+      "merge_passage_hash": "2a8804f6e1e05f5d",
+      "reference": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "note": "Cosmetic branch; no state variable written or read."
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "v1_1_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "未被读取（无目标状态变量）",
+        "changes_visible_text": "条件文字相同（无条件读取）",
+        "changes_navigation_options": "导航选项相同（无条件读取）"
+      },
+      "v1_2_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "未被读取（无目标状态变量）",
+        "changes_visible_text": "条件文字相同（无条件读取）",
+        "changes_navigation_options": "导航选项相同（无条件读取）"
+      },
+      "changed_dims": [],
+      "v1_2_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "57d433bcc2df00d3",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "2a8804f6e1e05f5d",
+            "line": 1,
+            "kind": "merge"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "2a8804f6e1e05f5d",
+            "line": 1,
+            "kind": "merge"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "2a8804f6e1e05f5d",
+            "line": 1,
+            "kind": "merge"
+          }
+        ]
+      }
+    }
+  ]
+}

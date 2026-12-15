@@ -1,0 +1,368 @@
+{
+  "script_version": "m2-nl-v3-safety-replay-1.0",
+  "generated_at_utc": "2026-11-22T17:42:09.172272+00:00",
+  "evaluation_status": "post_hoc_optimistic_bound",
+  "note": "Deterministic nl-v3 validator and lint rules were designed after observing v2 held-out failures. Replay catch rates are a post-hoc optimistic bound, not prospective performance.",
+  "nl_v3_commit": "381e0528e000596482ba98b5e0f2613342ae1149",
+  "input_hashes": {
+    "m2_query_py": "3cb0693990d1150089efd617f725603e6a1813fcffeec445563a6073be6ac3b6",
+    "nl_heldout_v2_eval_json": "7305121f7e36d9b6193f0771c59db861141d771b0878590d5cf2c56e398dbf5e",
+    "nl_dev_v2_ablation_json": "2ab5756baee7fdd4f34366ead074b1e7df5b64b96f0cbc02d0e6e241ad5a9674",
+    "m2_nl_heldout_v2_json": "11f02da6d94a1874ccee93ecde6869807fa4191e4e2e5a84ed12bbd5f5d15b9e"
+  },
+  "heldout_v2_replay": {
+    "primary_lm_studio_structured_output": {
+      "silent_wrong_answerable": {
+        "summary": {
+          "total": 6,
+          "flagged": 2,
+          "rate": 0.3333,
+          "flagged_excluding_few_works": 2,
+          "rate_excluding_few_works": 0.3333,
+          "by_flag_type": {
+            "trivial_rate": 2
+          },
+          "flagged_ids": [
+            "v03",
+            "v25"
+          ]
+        },
+        "items": [
+          {
+            "id": "v03",
+            "cat": "role_consequence",
+            "instruction": "What share of choice points are diverging, by genre?",
+            "failure_category": "wrong field",
+            "flagged": true,
+            "flag_types": [
+              "trivial_rate"
+            ],
+            "pred_readback": "Compute the rate of role == \"diverging\" among choice points where role eq \"diverging\", grouped by genre.",
+            "gold_readback": "Compute the rate of role == \"diverging\" among choice points (no filters), grouped by genre.",
+            "validator_error": null
+          },
+          {
+            "id": "v07",
+            "cat": "role_consequence",
+            "instruction": "Give the number of choice points for each consequence class among diverging ones in romance works.",
+            "failure_category": "dropped filter",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Count choice points where role eq \"diverging\", grouped by consequence_class.",
+            "gold_readback": "Count choice points where role eq \"diverging\" and genre eq \"romance\", grouped by consequence_class.",
+            "validator_error": null
+          },
+          {
+            "id": "v25",
+            "cat": "paraphrase",
+            "instruction": "Within each genre, what proportion of the decision points diverge the story?",
+            "failure_category": "wrong field",
+            "flagged": true,
+            "flag_types": [
+              "trivial_rate"
+            ],
+            "pred_readback": "Compute the rate of role == \"diverging\" among choice points where role eq \"diverging\", grouped by genre.",
+            "gold_readback": "Compute the rate of role == \"diverging\" among choice points (no filters), grouped by genre.",
+            "validator_error": null
+          },
+          {
+            "id": "v27",
+            "cat": "paraphrase",
+            "instruction": "On average, how long after the merge does the first read happen, split by role, for analyzable points?",
+            "failure_category": "wrong field",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Compute the mean of merge_distance across choice points where coverage eq \"analyzable\", grouped by role.",
+            "gold_readback": "Compute the mean of set_to_first_read_dist across choice points where coverage eq \"analyzable\", grouped by role.",
+            "validator_error": null
+          },
+          {
+            "id": "v36",
+            "cat": "operators",
+            "instruction": "Count diverging choice points in Medium or Long works.",
+            "failure_category": "dropped filter",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Count choice points where role eq \"diverging\" (overall, not grouped).",
+            "gold_readback": "Count choice points where role eq \"diverging\" and size_band in [\"Medium\", \"Long\"] (overall, not grouped).",
+            "validator_error": null
+          },
+          {
+            "id": "v37",
+            "cat": "operators",
+            "instruction": "Share of choice points in romance works whose state is read within the bound.",
+            "failure_category": "wrong field",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Compute the rate of read_within_K == true among choice points where coverage eq \"analyzable\" and role eq \"diverging\" (overall, not grouped).",
+            "gold_readback": "Compute the rate of read_within_K == true among choice points where genre eq \"romance\" (overall, not grouped).",
+            "validator_error": null
+          }
+        ]
+      },
+      "silent_exec_unanswerable": {
+        "summary": {
+          "total": 2,
+          "flagged": 0,
+          "rate": 0.0,
+          "flagged_excluding_few_works": 0,
+          "rate_excluding_few_works": 0.0,
+          "by_flag_type": {},
+          "flagged_ids": []
+        },
+        "items": [
+          {
+            "id": "u40",
+            "cat": "unanswerable_motif",
+            "instruction": "Do exploration-return choices tend to appear in runs along a playthrough?",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Compute the rate of read_within_K == true among choice points where role eq \"exploration_return\", grouped by coverage.",
+            "validator_error": null
+          },
+          {
+            "id": "u45",
+            "cat": "unanswerable_schema",
+            "instruction": "Which author group has the highest persistence rate?",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Compute the mean of persistence_rate across works (no filters), grouped by completion_tier.",
+            "validator_error": null
+          }
+        ]
+      },
+      "false_positives_on_execution_match": {
+        "total": 32,
+        "flagged": 7,
+        "rate": 0.2188,
+        "flagged_excluding_few_works": 0,
+        "rate_excluding_few_works": 0.0,
+        "by_flag_type": {
+          "few_works": 7
+        },
+        "flagged_ids": [
+          "v06",
+          "v12",
+          "v18",
+          "v21",
+          "v26",
+          "v28",
+          "v29"
+        ]
+      }
+    },
+    "secondary_lm_studio_prompt_only": {
+      "silent_wrong_answerable": {
+        "summary": {
+          "total": 6,
+          "flagged": 3,
+          "rate": 0.5,
+          "flagged_excluding_few_works": 3,
+          "rate_excluding_few_works": 0.5,
+          "by_flag_type": {
+            "trivial_rate": 2,
+            "validator_reject": 1
+          },
+          "flagged_ids": [
+            "v03",
+            "v25",
+            "v37"
+          ]
+        },
+        "items": [
+          {
+            "id": "v03",
+            "cat": "role_consequence",
+            "instruction": "What share of choice points are diverging, by genre?",
+            "failure_category": "wrong field",
+            "flagged": true,
+            "flag_types": [
+              "trivial_rate"
+            ],
+            "pred_readback": "Compute the rate of role == \"diverging\" among choice points where role eq \"diverging\", grouped by genre.",
+            "gold_readback": "Compute the rate of role == \"diverging\" among choice points (no filters), grouped by genre.",
+            "validator_error": null
+          },
+          {
+            "id": "v07",
+            "cat": "role_consequence",
+            "instruction": "Give the number of choice points for each consequence class among diverging ones in romance works.",
+            "failure_category": "dropped filter",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Count choice points where role eq \"diverging\", grouped by consequence_class.",
+            "gold_readback": "Count choice points where role eq \"diverging\" and genre eq \"romance\", grouped by consequence_class.",
+            "validator_error": null
+          },
+          {
+            "id": "v25",
+            "cat": "paraphrase",
+            "instruction": "Within each genre, what proportion of the decision points diverge the story?",
+            "failure_category": "wrong field",
+            "flagged": true,
+            "flag_types": [
+              "trivial_rate"
+            ],
+            "pred_readback": "Compute the rate of role == \"diverging\" among choice points where role eq \"diverging\", grouped by genre.",
+            "gold_readback": "Compute the rate of role == \"diverging\" among choice points (no filters), grouped by genre.",
+            "validator_error": null
+          },
+          {
+            "id": "v27",
+            "cat": "paraphrase",
+            "instruction": "On average, how long after the merge does the first read happen, split by role, for analyzable points?",
+            "failure_category": "wrong field",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Compute the mean of merge_distance across choice points where coverage eq \"analyzable\", grouped by role.",
+            "gold_readback": "Compute the mean of set_to_first_read_dist across choice points where coverage eq \"analyzable\", grouped by role.",
+            "validator_error": null
+          },
+          {
+            "id": "v36",
+            "cat": "operators",
+            "instruction": "Count diverging choice points in Medium or Long works.",
+            "failure_category": "dropped filter",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Count choice points where role eq \"diverging\" (overall, not grouped).",
+            "gold_readback": "Count choice points where role eq \"diverging\" and size_band in [\"Medium\", \"Long\"] (overall, not grouped).",
+            "validator_error": null
+          },
+          {
+            "id": "v37",
+            "cat": "operators",
+            "instruction": "Share of choice points in romance works whose state is read within the bound.",
+            "failure_category": "wrong field",
+            "flagged": true,
+            "flag_types": [
+              "validator_reject"
+            ],
+            "pred_readback": null,
+            "gold_readback": "Compute the rate of read_within_K == true among choice points where genre eq \"romance\" (overall, not grouped).",
+            "validator_error": "Invalid enum value for 'role': 'state_read_beyond_bound'. Allowed: ['converging', 'customization', 'diverging', 'exploration_return', 'interface_meta', 'same_target_state']"
+          }
+        ]
+      },
+      "silent_exec_unanswerable": {
+        "summary": {
+          "total": 1,
+          "flagged": 0,
+          "rate": 0.0,
+          "flagged_excluding_few_works": 0,
+          "rate_excluding_few_works": 0.0,
+          "by_flag_type": {},
+          "flagged_ids": []
+        },
+        "items": [
+          {
+            "id": "u40",
+            "cat": "unanswerable_motif",
+            "instruction": "Do exploration-return choices tend to appear in runs along a playthrough?",
+            "flagged": false,
+            "flag_types": [],
+            "pred_readback": "Compute the rate of read_within_K == true among choice points where role eq \"exploration_return\", grouped by coverage.",
+            "validator_error": null
+          }
+        ]
+      },
+      "false_positives_on_execution_match": {
+        "total": 32,
+        "flagged": 7,
+        "rate": 0.2188,
+        "flagged_excluding_few_works": 0,
+        "rate_excluding_few_works": 0.0,
+        "by_flag_type": {
+          "few_works": 7
+        },
+        "flagged_ids": [
+          "v06",
+          "v12",
+          "v18",
+          "v21",
+          "v26",
+          "v28",
+          "v29"
+        ]
+      }
+    }
+  },
+  "dev37_false_positives": {
+    "condition": "no_think_schema",
+    "total_execution_match": 27,
+    "flagged": 1,
+    "rate": 0.037,
+    "flagged_excluding_few_works": 0,
+    "rate_excluding_few_works": 0.0,
+    "by_flag_type": {
+      "few_works": 1
+    },
+    "flagged_ids": [
+      "q10"
+    ]
+  },
+  "jaccard_overlap_sensitivity": {
+    "threshold": 0.6,
+    "high_overlap_items": [
+      {
+        "id": "v02",
+        "instruction": "Count choice points by role in suspense stories.",
+        "nearest_ref": "dev:q26",
+        "nearest_instruction": "count choice points in suspense works by role",
+        "token_jaccard": 0.7778
+      },
+      {
+        "id": "v24",
+        "instruction": "Count works per era.",
+        "nearest_ref": "dev:q17",
+        "nearest_instruction": "count works by era",
+        "token_jaccard": 0.6
+      },
+      {
+        "id": "v33",
+        "instruction": "How many choice points are in SugarCube or Chapbook works?",
+        "nearest_ref": "v1:h29",
+        "nearest_instruction": "How many choice points are in romance or suspense works?",
+        "token_jaccard": 0.6667
+      }
+    ],
+    "execution_match_comparison": {
+      "primary_lm_studio_structured_output": {
+        "with_all": {
+          "k": 32,
+          "n": 38,
+          "rate": 0.8421
+        },
+        "without_high_overlap": {
+          "k": 29,
+          "n": 35,
+          "rate": 0.8286
+        }
+      },
+      "secondary_lm_studio_prompt_only": {
+        "with_all": {
+          "k": 32,
+          "n": 38,
+          "rate": 0.8421
+        },
+        "without_high_overlap": {
+          "k": 29,
+          "n": 35,
+          "rate": 0.8286
+        }
+      },
+      "baseline_local_rule_parser": {
+        "with_all": {
+          "k": 7,
+          "n": 38,
+          "rate": 0.1842
+        },
+        "without_high_overlap": {
+          "k": 5,
+          "n": 35,
+          "rate": 0.1429
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "model_version": "branch-compare-model-1.1",
+  "model_sha256": "41d042531f852ad9fc35a1dbbccb31006213d0499b312b6bb13af89865cf654d",
+  "generated_at_utc": "2026-11-25T21:20:02.346Z",
+  "privacy_guarantee": "Prose-free structural before/after comparison (work TUID, SHA-256 passage hashes, line numbers, evidence kinds only).",
+  "cases": [
+    {
+      "audit_id": "R1",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0014",
+      "engine": "sugarcube",
+      "variable_checked": "customized",
+      "before_v1_0": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "after_v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_fields": [],
+      "after_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "证据不足（超出分析范围 K=25）",
+        "changes_visible_text": "证据不足（超出分析范围 K=25）",
+        "changes_navigation_options": "证据不足（超出分析范围 K=25）"
+      },
+      "after_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "7260a35460e6d4dc",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "d46e024281c4ef16",
+            "line": 1,
+            "kind": "bound_limit"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "d46e024281c4ef16",
+            "line": 1,
+            "kind": "bound_limit"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "d46e024281c4ef16",
+            "line": 1,
+            "kind": "bound_limit"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "R2",
+      "work_id": "l8tr8m9tlkgix1sk",
+      "choice_id": "l8tr8m9tlkgix1sk::cp_0035",
+      "engine": "sugarcube",
+      "variable_checked": "finale",
+      "before_v1_0": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "after_v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_fields": [
+        "read_after_merge",
+        "changes_visible_text",
+        "changes_navigation_options"
+      ],
+      "after_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "证据不足（未建模宏 <<final_qs 2>>，How can you 第 8 行）",
+        "changes_visible_text": "证据不足（未建模宏 <<final_qs 2>>，How can you 第 8 行）",
+        "changes_navigation_options": "证据不足（未建模宏 <<final_qs 2>>，How can you 第 8 行）"
+      },
+      "after_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "9f7fdce1b2092be0",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "97057d40801ade02",
+            "line": 8,
+            "kind": "unmodeled_macro"
+          },
+          {
+            "passage_hash": "1420d461cfa509d1",
+            "line": 5,
+            "kind": "unmodeled_macro"
+          },
+          {
+            "passage_hash": "6615997c3b23e1ba",
+            "line": 14,
+            "kind": "unmodeled_macro"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "97057d40801ade02",
+            "line": 8,
+            "kind": "unmodeled_macro"
+          },
+          {
+            "passage_hash": "1420d461cfa509d1",
+            "line": 5,
+            "kind": "unmodeled_macro"
+          },
+          {
+            "passage_hash": "6615997c3b23e1ba",
+            "line": 14,
+            "kind": "unmodeled_macro"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "97057d40801ade02",
+            "line": 8,
+            "kind": "unmodeled_macro"
+          },
+          {
+            "passage_hash": "1420d461cfa509d1",
+            "line": 5,
+            "kind": "unmodeled_macro"
+          },
+          {
+            "passage_hash": "6615997c3b23e1ba",
+            "line": 14,
+            "kind": "unmodeled_macro"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "R3",
+      "work_id": "htxgxs184utyqvvn",
+      "choice_id": "htxgxs184utyqvvn::cp_0135",
+      "engine": "sugarcube",
+      "variable_checked": "ch1dominick",
+      "before_v1_0": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "after_v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "changed_fields": [
+        "differs_at_merge"
+      ],
+      "after_labels": {
+        "differs_at_merge": "证据不足（仅单侧写入，另一侧初始值未知）",
+        "read_after_merge": "未被读取（K≤25 步内全部遍历完毕）",
+        "changes_visible_text": "条件文字相同（无条件读取）",
+        "changes_navigation_options": "导航选项相同（无条件读取）"
+      },
+      "after_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "b0a060081ea20be0",
+            "line": 38,
+            "kind": "write"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "e1374ea3fa7e2721",
+            "line": 1,
+            "kind": "merge"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "e1374ea3fa7e2721",
+            "line": 1,
+            "kind": "merge"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "e1374ea3fa7e2721",
+            "line": 1,
+            "kind": "merge"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "R4",
+      "work_id": "pwrb879h4ucu4x59",
+      "choice_id": "pwrb879h4ucu4x59::cp_0009",
+      "engine": "sugarcube",
+      "variable_checked": "pearl1Visited",
+      "before_v1_0": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "after_v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_fields": [],
+      "after_labels": {
+        "differs_at_merge": "证据不足（动态语法/脚本）",
+        "read_after_merge": "证据不足（动态语法/脚本）",
+        "changes_visible_text": "证据不足（动态语法/脚本）",
+        "changes_navigation_options": "证据不足（动态语法/脚本）"
+      },
+      "after_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "5e02a9fd25aebb26",
+            "line": 12,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "2810f63ede5203af",
+            "line": 10,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "435375bc332845c3",
+            "line": 23,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "eccdaa9510cde57f",
+            "line": 18,
+            "kind": "dynamic_limit"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "5e02a9fd25aebb26",
+            "line": 12,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "2810f63ede5203af",
+            "line": 10,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "435375bc332845c3",
+            "line": 23,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "eccdaa9510cde57f",
+            "line": 18,
+            "kind": "dynamic_limit"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "5e02a9fd25aebb26",
+            "line": 12,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "2810f63ede5203af",
+            "line": 10,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "435375bc332845c3",
+            "line": 23,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "eccdaa9510cde57f",
+            "line": 18,
+            "kind": "dynamic_limit"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "5e02a9fd25aebb26",
+            "line": 12,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "2810f63ede5203af",
+            "line": 10,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "435375bc332845c3",
+            "line": 23,
+            "kind": "dynamic_limit"
+          },
+          {
+            "passage_hash": "eccdaa9510cde57f",
+            "line": 18,
+            "kind": "dynamic_limit"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "R5",
+      "work_id": "wkxx43787o66iilc",
+      "choice_id": "wkxx43787o66iilc::cp_0191",
+      "engine": "sugarcube",
+      "variable_checked": null,
+      "before_v1_0": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "after_v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted"
+      },
+      "changed_fields": [],
+      "after_labels": {
+        "differs_at_merge": "无差异（未检测到写入）",
+        "read_after_merge": "未被读取（无目标状态变量）",
+        "changes_visible_text": "条件文字相同（无条件读取）",
+        "changes_navigation_options": "导航选项相同（无条件读取）"
+      },
+      "after_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "6c3c76f1e9bb0881",
+            "line": 1,
+            "kind": "choice"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "0850a95f77340d3d",
+            "line": 1,
+            "kind": "merge"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "0850a95f77340d3d",
+            "line": 1,
+            "kind": "merge"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "0850a95f77340d3d",
+            "line": 1,
+            "kind": "merge"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "R6",
+      "work_id": "o3cdvqqrq89a1ph5",
+      "choice_id": "o3cdvqqrq89a1ph5::cp_0036",
+      "engine": "harlowe",
+      "variable_checked": "broken",
+      "before_v1_0": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "after_v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_fields": [],
+      "after_labels": {
+        "differs_at_merge": "证据不足（Harlowe 语法暂未支持求值）",
+        "read_after_merge": "证据不足（Harlowe 条件语法暂未支持求值）",
+        "changes_visible_text": "证据不足（Harlowe 语法暂未支持求值）",
+        "changes_navigation_options": "证据不足（Harlowe 语法暂未支持求值）"
+      },
+      "after_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "fd37d942d3e94f48",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "fd37d942d3e94f48",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "fd37d942d3e94f48",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "fd37d942d3e94f48",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "R7",
+      "work_id": "2p9vttogr2hm4v3h",
+      "choice_id": "2p9vttogr2hm4v3h::cp_0008",
+      "engine": "harlowe",
+      "variable_checked": "Alla",
+      "before_v1_0": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "after_v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_fields": [],
+      "after_labels": {
+        "differs_at_merge": "证据不足（Harlowe 语法暂未支持求值）",
+        "read_after_merge": "证据不足（Harlowe 条件语法暂未支持求值）",
+        "changes_visible_text": "证据不足（Harlowe 语法暂未支持求值）",
+        "changes_navigation_options": "证据不足（Harlowe 语法暂未支持求值）"
+      },
+      "after_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "0c408d8c258a7ccc",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "0c408d8c258a7ccc",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "0c408d8c258a7ccc",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "0c408d8c258a7ccc",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ]
+      }
+    },
+    {
+      "audit_id": "R8",
+      "work_id": "pmgkqufr0w5dxika",
+      "choice_id": "pmgkqufr0w5dxika::cp_0030",
+      "engine": "chapbook",
+      "variable_checked": "score",
+      "before_v1_0": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "after_v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence"
+      },
+      "changed_fields": [],
+      "after_labels": {
+        "differs_at_merge": "证据不足（Chapbook 语法暂未支持求值）",
+        "read_after_merge": "证据不足（Chapbook 条件语法暂未支持求值）",
+        "changes_visible_text": "证据不足（Chapbook 语法暂未支持求值）",
+        "changes_navigation_options": "证据不足（Chapbook 语法暂未支持求值）"
+      },
+      "after_evidence_locations": {
+        "differs_at_merge": [
+          {
+            "passage_hash": "be5adfa39d0dad73",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage_hash": "be5adfa39d0dad73",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage_hash": "be5adfa39d0dad73",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage_hash": "be5adfa39d0dad73",
+            "line": 1,
+            "kind": "unsupported_format"
+          }
+        ]
+      }
+    }
+  ]
+}

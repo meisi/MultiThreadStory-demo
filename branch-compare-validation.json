@@ -1,0 +1,494 @@
+{
+  "script_version": "branch-compare-pilot-1.0",
+  "generated_at_utc": "2026-11-25T21:43:22.608Z",
+  "summary": {
+    "total_cases": 6,
+    "passed_cases": 6,
+    "pass_rate": 1
+  },
+  "semantic_control_original_vs_reset": {
+    "available": true,
+    "model": "text-embedding-nomic-embed-text-v1.5",
+    "endpoint": "http://localhost:1234/v1/embeddings",
+    "extractionMethod": "static_macro_stripped_union_without_conditional_rendering",
+    "conditionallyRendered": false,
+    "exclusiveTextSimilarity": 0.9435,
+    "sharedPassageExtractedTextSimilarity": 1,
+    "observation": "共享段落提取文本相似度（去宏静态提取，未经条件渲染）为 1.0000；而条件判定从「条件文字不同，导航选项相同」变为「条件文字相同，导航选项相同（Hall 第 1 行覆盖重置）」。路径 A/B 专属提取文本相似度为 0.9435。"
+  },
+  "cases": [
+    {
+      "id": "persistent_original",
+      "title": "① 原版：KeepKey / TrustMaya → Hall → Vault",
+      "pair_id": "persistent_reset_control",
+      "hypothesis": "假设：选项「Trust Maya with the key」(TrustMaya) 和「Keep the key yourself」(KeepKey) 在汇合（Hall）后 25 步内，是否仍影响 变量 $trust、条件文字及导航选项？",
+      "preview": "即将比较：选择点 start 的两条路径 [TrustMaya] vs [KeepKey] → 汇合点 Hall → 汇合后 25 步内对 $trust 的状态差异、读取、条件文字与导航选项。",
+      "expected": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "confirmed",
+        "changes_navigation_options": "refuted",
+        "changes_reachable_outcome": "text_only",
+        "rationale": "到达 Hall 时 $trust 分别为 true/false；Vault 读取 $trust（距汇合 1 步）；条件文字不同，导航选项相同。"
+      },
+      "actual": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "confirmed",
+        "changes_navigation_options": "refuted",
+        "changes_reachable_outcome": "text_only"
+      },
+      "actual_labels": {
+        "differs_at_merge": "存在差异（汇合后仍不同）",
+        "read_after_merge": "在 K≤25 步内被读取（Vault 第 1 行，距汇合 1 步）",
+        "changes_visible_text": "条件文字不同",
+        "changes_navigation_options": "导航选项相同",
+        "changes_reachable_outcome": "条件文字不同，导航选项相同"
+      },
+      "m1_legacy_consequence": "state_persists_after_merge",
+      "match": true,
+      "evidence": {
+        "differs_at_merge": [
+          {
+            "passage": "TrustMaya",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to true>>",
+            "kind": "write_a"
+          },
+          {
+            "passage": "KeepKey",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to false>>",
+            "kind": "write_b"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>",
+            "kind": "condition_read",
+            "distance": 1
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>",
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>",
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "persistent_reset_control",
+      "title": "② 汇合重置版：Hall 第 1 行加入 $trust 重置",
+      "pair_id": "persistent_original",
+      "hypothesis": "假设：选项「Trust Maya with the key」(TrustMaya) 和「Keep the key yourself」(KeepKey) 在汇合（Hall）后 25 步内，是否仍影响 变量 $trust、条件文字及导航选项？",
+      "preview": "即将比较：选择点 start 的两条路径 [TrustMaya] vs [KeepKey] → 汇合点 Hall → 汇合后 25 步内对 $trust 的状态差异、读取、条件文字与导航选项。",
+      "expected": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "changes_reachable_outcome": "refuted",
+        "rationale": "Hall 第 1 行 <<set $trust to false>> 对两条路径无条件重置，差异在汇合处被消除；Vault 仍读取 $trust，但两条路径命中同一 <<else>> 分支。"
+      },
+      "actual": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "changes_reachable_outcome": "refuted"
+      },
+      "actual_labels": {
+        "differs_at_merge": "已被覆盖重置（Hall 第 1 行）",
+        "read_after_merge": "在 K≤25 步内被读取（Vault 第 1 行，距汇合 1 步）",
+        "changes_visible_text": "条件文字相同",
+        "changes_navigation_options": "导航选项相同",
+        "changes_reachable_outcome": "条件文字相同，导航选项相同（Hall 第 1 行覆盖重置）"
+      },
+      "m1_legacy_consequence": "state_persists_after_merge",
+      "match": true,
+      "evidence": {
+        "differs_at_merge": [
+          {
+            "passage": "TrustMaya",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to true>>",
+            "kind": "write_a"
+          },
+          {
+            "passage": "KeepKey",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to false>>",
+            "kind": "write_b"
+          },
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to false>>",
+            "kind": "overwrite"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>",
+            "kind": "condition_read",
+            "distance": 1
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to false>>",
+            "kind": "overwrite"
+          },
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>",
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to false>>",
+            "kind": "overwrite"
+          },
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer and shares the ledger.<<else>>You unlock the door alone; Maya watches from the doorway.<</if>>",
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "branching_outcome_changed",
+      "title": "③ 导航改变版：Vault 条件改变可达导航选项",
+      "pair_id": "persistent_reset_control",
+      "hypothesis": "假设：选项「Trust Maya with the key」(TrustMaya) 和「Keep the key yourself」(KeepKey) 在汇合（Hall）后 25 步内，是否仍影响 变量 $trust、条件文字及导航选项？",
+      "preview": "即将比较：选择点 start 的两条路径 [TrustMaya] vs [KeepKey] → 汇合点 Hall → 汇合后 25 步内对 $trust 的状态差异、读取、条件文字与导航选项。",
+      "expected": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "confirmed",
+        "changes_navigation_options": "confirmed",
+        "changes_reachable_outcome": "confirmed",
+        "rationale": "TrustMaya 路径在 Vault 触发 [[Inspect the ledger with Maya->SharedLedger]]，KeepKey 路径触发 [[Leave the archive alone->SoloExit]]，条件文字与导航选项均不同。"
+      },
+      "actual": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "changes_visible_text": "confirmed",
+        "changes_navigation_options": "confirmed",
+        "changes_reachable_outcome": "confirmed"
+      },
+      "actual_labels": {
+        "differs_at_merge": "存在差异（汇合后仍不同）",
+        "read_after_merge": "在 K≤25 步内被读取（Vault 第 1 行，距汇合 1 步）",
+        "changes_visible_text": "条件文字不同",
+        "changes_navigation_options": "导航选项不同",
+        "changes_reachable_outcome": "条件文字不同，导航选项不同"
+      },
+      "m1_legacy_consequence": "state_persists_after_merge",
+      "match": true,
+      "evidence": {
+        "differs_at_merge": [
+          {
+            "passage": "TrustMaya",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to true>>",
+            "kind": "write_a"
+          },
+          {
+            "passage": "KeepKey",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to false>>",
+            "kind": "write_b"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer. [[Inspect the ledger with Maya->SharedLedger]]<<else>>You unlock the door alone. [[Leave the archive alone->SoloExit]]<</if>>",
+            "kind": "condition_read",
+            "distance": 1
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer. [[Inspect the ledger with Maya->SharedLedger]]<<else>>You unlock the door alone. [[Leave the archive alone->SoloExit]]<</if>>",
+            "kind": "condition_outcome"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage": "Vault",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<if $trust>>Maya unlocks the inner drawer. [[Inspect the ledger with Maya->SharedLedger]]<<else>>You unlock the door alone. [[Leave the archive alone->SoloExit]]<</if>>",
+            "kind": "condition_outcome"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dead_state_unread",
+      "title": "验证例 4：差异从未被读（Dead State）",
+      "pair_id": null,
+      "hypothesis": "假设：选项「Order black coffee」(CounterA) 和「Order chamomile tea」(CounterB) 在汇合（Counter）后 25 步内，是否仍影响 变量 $mood、条件文字及导航选项？",
+      "preview": "即将比较：选择点 start 的两条路径 [CounterA] vs [CounterB] → 汇合点 Counter → 汇合后 25 步内对 $mood 的状态差异、读取、条件文字与导航选项。",
+      "expected": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "changes_reachable_outcome": "refuted",
+        "rationale": "到达汇合点 Counter 时 $mood 不同，但汇合后在 K=25 步内没有任何条件读取该变量。"
+      },
+      "actual": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "refuted",
+        "changes_visible_text": "refuted",
+        "changes_navigation_options": "refuted",
+        "changes_reachable_outcome": "refuted"
+      },
+      "actual_labels": {
+        "differs_at_merge": "存在差异（汇合后仍不同）",
+        "read_after_merge": "未被读取（K≤25 步内全部遍历完毕）",
+        "changes_visible_text": "条件文字相同（无条件读取）",
+        "changes_navigation_options": "导航选项相同（无条件读取）",
+        "changes_reachable_outcome": "条件文字相同，导航选项相同（无后续读取）"
+      },
+      "m1_legacy_consequence": "state_set_never_read",
+      "match": true,
+      "evidence": {
+        "differs_at_merge": [
+          {
+            "passage": "CounterA",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $mood to \"alert\">>",
+            "kind": "write_a"
+          },
+          {
+            "passage": "CounterB",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $mood to \"calm\">>",
+            "kind": "write_b"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage": "Counter",
+            "offset": 0,
+            "line": 1,
+            "snippet": "You open the morning paper and listen to the rain.\n[[Finish chapter->End]]\n",
+            "kind": "merge"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage": "Counter",
+            "offset": 0,
+            "line": 1,
+            "snippet": "You open the morning paper and listen to the rain.\n[[Finish chapter->End]]\n",
+            "kind": "merge"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage": "Counter",
+            "offset": 0,
+            "line": 1,
+            "snippet": "You open the morning paper and listen to the rain.\n[[Finish chapter->End]]\n",
+            "kind": "merge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dynamic_insufficient",
+      "title": "验证例 5：动态脚本导致证据不足",
+      "pair_id": null,
+      "hypothesis": "假设：选项「Trust Maya with the key」(TrustMaya) 和「Keep the key yourself」(KeepKey) 在汇合（Hall）后 25 步内，是否仍影响 变量 $trust、条件文字及导航选项？",
+      "preview": "即将比较：选择点 start 的两条路径 [TrustMaya] vs [KeepKey] → 汇合点 Hall → 汇合后 25 步内对 $trust 的状态差异、读取、条件文字与导航选项。",
+      "expected": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence",
+        "changes_reachable_outcome": "insufficient_evidence",
+        "rationale": "Hall 第 1 行存在 <<run>> 与 State.variables 动态脚本，静态分析无法可靠追踪变量值或条件求值。"
+      },
+      "actual": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence",
+        "changes_reachable_outcome": "insufficient_evidence"
+      },
+      "actual_labels": {
+        "differs_at_merge": "证据不足（动态语法/脚本）",
+        "read_after_merge": "证据不足（动态语法/脚本）",
+        "changes_visible_text": "证据不足（动态语法/脚本）",
+        "changes_navigation_options": "证据不足（动态语法/脚本）",
+        "changes_reachable_outcome": "证据不足（动态语法/脚本）"
+      },
+      "m1_legacy_consequence": "state_persists_after_merge",
+      "match": true,
+      "evidence": {
+        "differs_at_merge": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<run State.variables.trust = Math.random() > 0.5>>",
+            "kind": "dynamic_limit"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<run State.variables.trust = Math.random() > 0.5>>",
+            "kind": "dynamic_limit"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<run State.variables.trust = Math.random() > 0.5>>",
+            "kind": "dynamic_limit"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<run State.variables.trust = Math.random() > 0.5>>",
+            "kind": "dynamic_limit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "beyond_bound_insufficient",
+      "title": "验证例 6：条件读取超出查看范围 K",
+      "pair_id": null,
+      "hypothesis": "假设：选项「Trust Maya with the key」(TrustMaya) 和「Keep the key yourself」(KeepKey) 在汇合（Hall）后 1 步内，是否仍影响 变量 $trust、条件文字及导航选项？",
+      "preview": "即将比较：选择点 start 的两条路径 [TrustMaya] vs [KeepKey] → 汇合点 Hall → 汇合后 1 步内对 $trust 的状态差异、读取、条件文字与导航选项。",
+      "expected": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence",
+        "changes_reachable_outcome": "insufficient_evidence",
+        "rationale": "在当前查看范围 K=1 步内未触及 Vault，但存在未展开的更深路径（Corridor -> Vault），必须报告“证据不足（超出分析范围）”。"
+      },
+      "actual": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "insufficient_evidence",
+        "changes_visible_text": "insufficient_evidence",
+        "changes_navigation_options": "insufficient_evidence",
+        "changes_reachable_outcome": "insufficient_evidence"
+      },
+      "actual_labels": {
+        "differs_at_merge": "存在差异（汇合后仍不同）",
+        "read_after_merge": "证据不足（超出分析范围 K=1）",
+        "changes_visible_text": "证据不足（超出分析范围 K=1）",
+        "changes_navigation_options": "证据不足（超出分析范围 K=1）",
+        "changes_reachable_outcome": "证据不足（超出分析范围 K=1）"
+      },
+      "m1_legacy_consequence": "state_persists_after_merge",
+      "match": true,
+      "evidence": {
+        "differs_at_merge": [
+          {
+            "passage": "TrustMaya",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to true>>",
+            "kind": "write_a"
+          },
+          {
+            "passage": "KeepKey",
+            "offset": 0,
+            "line": 1,
+            "snippet": "<<set $trust to false>>",
+            "kind": "write_b"
+          }
+        ],
+        "read_after_merge": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "The corridor opens into the archive hall.\n[[Walk down the long corridor->Corridor]]\n",
+            "kind": "bound_limit"
+          }
+        ],
+        "changes_visible_text": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "The corridor opens into the archive hall.\n[[Walk down the long corridor->Corridor]]\n",
+            "kind": "bound_limit"
+          }
+        ],
+        "changes_navigation_options": [
+          {
+            "passage": "Hall",
+            "offset": 0,
+            "line": 1,
+            "snippet": "The corridor opens into the archive hall.\n[[Walk down the long corridor->Corridor]]\n",
+            "kind": "bound_limit"
+          }
+        ]
+      }
+    }
+  ]
+}

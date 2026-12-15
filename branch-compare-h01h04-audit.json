@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-11-25T21:41:00.750Z",
+  "note": "Audit of H01-H04 condition blocks; original frozen reference judgments in public/branch-compare-sugarcube-heldout.json are preserved untouched.",
+  "H01_H03_Frederick": {
+    "work_id": "htxgxs184utyqvvn",
+    "variable": "Frederick",
+    "condition_headers_mentioning_Frederick_in_entire_work": 0,
+    "v1_1_false_positive_cause": "v1.1 extractIfBlocksForVar checked vRe.test(fullSnippet), matching $Frederick inside <<if>> bodies (sets/interpolations) rather than condition headers.",
+    "v1_2_behavior": "Only matches <<if>>/<<elseif>> condition headers; H01/H03 now correctly find 0 condition reads of $Frederick (and abstain on horizon truncation K=25)."
+  },
+  "H02_H04_Quentinartpieceexplain": {
+    "work_id": "wkxx43787o66iilc",
+    "variable": "Quentinartpieceexplain",
+    "true_condition_reads_within_K25": 2,
+    "shared_unknown_proof": "Both paths share pre-choice state, neither path writes $Quentinartpieceexplain or any other variable in the 2 <<if>> blocks, and no dynamic/unmodeled macros exist -> v1.2 proves identical text and navigation (refuted/refuted)."
+  }
+}

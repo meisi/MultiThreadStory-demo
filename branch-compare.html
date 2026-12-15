@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MultiThreadStory · No-Code 分支比较 Pilot</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .bc-wrap { max-width: 1240px; margin: 0 auto; padding: 18px 24px 48px; }
+  .bc-nav { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; font-size: 0.92rem; }
+  .bc-card { background: #fff; border: 1px solid #d6d3cd; border-radius: 10px; padding: 15px 18px; margin-bottom: 14px; }
+  .bc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+  .bc-row label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+  .bc-stepper { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; margin-bottom: 10px; }
+  .bc-step-btn { padding: 6px 12px; border-radius: 6px; border: 1px solid #0f766e; background: #fff; color: #0f766e; cursor: pointer; font-size: 0.88rem; font-weight: 600; }
+  .bc-step-btn.active { background: #0f766e; color: #fff; }
+  .bc-hypothesis { background: #f4f7f5; border-left: 4px solid #0f766e; padding: 10px 14px; border-radius: 6px; margin: 8px 0; font-size: 0.95rem; line-height: 1.5; }
+  .bc-preview { background: #faf8f5; border: 1px dashed #b7b1a6; padding: 9px 14px; border-radius: 6px; margin: 8px 0; font-size: 0.88rem; color: #3f3d38; }
+  .bc-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 960px) { .bc-grid { grid-template-columns: 1fr; } }
+  .bc-summary-banner { padding: 9px 12px; border-radius: 7px; font-weight: 600; font-size: 0.94rem; margin-bottom: 10px; border: 1px solid #d6d3cd; }
+  .bc-summary-banner.confirmed { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .bc-summary-banner.text_only { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .bc-summary-banner.refuted { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .bc-summary-banner.insufficient_evidence { background: #e5e7eb; color: #374151; border-color: #d1d5db; }
+  .bc-verdicts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0; }
+  @media (max-width: 780px) { .bc-verdicts { grid-template-columns: 1fr; } }
+  .bc-verdict { border: 1px solid #d6d3cd; border-radius: 8px; padding: 9px 11px; background: #fff; }
+  .bc-align { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 10px 0; }
+  @media (max-width: 900px) { .bc-align { grid-template-columns: 1fr 1fr; } }
+  .bc-stage { background: #faf9f7; border: 1px solid #dcd8cf; border-radius: 8px; padding: 9px 10px; font-size: 0.86rem; }
+  .bc-stage h4 { margin: 0 0 6px; font-size: 0.88rem; color: #0f766e; }
+  .bc-path-box { background: #fff; border: 1px solid #e5e1d8; border-radius: 6px; padding: 7px 8px; margin: 5px 0; }
+  .bc-path-a { border-left: 3px solid #0f766e; }
+  .bc-path-b { border-left: 3px solid #7c3aed; }
+  .bc-merge-box { border-left: 3px solid #d97706; }
+  .bc-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 5px; }
+  .bc-badge.confirmed { background: #dcfce7; color: #166534; }
+  .bc-badge.refuted { background: #fee2e2; color: #991b1b; }
+  .bc-badge.text_only { background: #fef3c7; color: #92400e; }
+  .bc-badge.insufficient_evidence { background: #e5e7eb; color: #374151; }
+  .bc-ev-btn { display: inline-block; margin: 3px 4px 0 0; padding: 2px 7px; font-size: 0.78rem; border: 1px solid #0f766e; background: #f0fdfa; color: #0f766e; border-radius: 5px; cursor: pointer; }
+  .bc-ev-btn:hover { background: #ccfbf1; }
+  .bc-inspector pre { background: #1e293b; color: #e2e8f0; padding: 10px 12px; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; line-height: 1.55; white-space: pre-wrap; margin: 4px 0 0; }
+  .bc-line-num { color: #94a3b8; user-select: none; margin-right: 8px; }
+  .bc-line-hi { display: inline-block; width: 100%; background: rgba(254, 240, 138, 0.25); border-left: 3px solid #facc15; padding-left: 4px; }
+  .bc-pair-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 6px; }
+  .bc-pair-table th, .bc-pair-table td { border: 1px solid #dcd8cf; padding: 6px 8px; text-align: left; }
+  .bc-pair-table th { background: #f5f3ee; }
+  .bc-btn-active { background: #0f766e !important; color: #fff !important; border-color: #0f766e !important; }
+  .na-banner { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 8px 12px; font-size: 0.86rem; margin-bottom: 10px; }
+  .na-side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .na-path-card { background: #faf9f7; border: 1px solid #dcd8cf; border-radius: 8px; padding: 10px 12px; font-size: 0.9rem; }
+  .na-aspects { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .na-hi-event { background: #ccfbf1; color: #115e59; padding: 1px 3px; border-radius: 3px; }
+  .na-hi-rel { background: #fef08a; color: #854d0e; padding: 1px 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<main class="bc-wrap">
+  <nav class="bc-nav">
+    <a href="/">← 返回主工作台 (Workbench)</a>
+    <span>·</span>
+    <a href="/research.html">语料研究面板</a>
+    <span>·</span>
+    <strong>独立分支比较 Pilot（No-Code）</strong>
+  </nav>
+
+  <div class="bc-card">
+    <h1 style="margin:0 0 6px;font-size:1.42rem;">双路径分支后果比较 Pilot（No-Code Demo）</h1>
+    <p class="muted" style="margin:0;font-size:0.9rem;">
+      分别显示：<strong>汇合后状态差异</strong>、<strong>指定范围 K 内的读取</strong>、<strong>条件文字是否不同</strong>与<strong>导航选项是否不同</strong>。
+      静态分析不执行任何脚本；所有判定均可点击直达原文与具体代码行；对动态语法、暂未支持格式或超出分析范围的结果一律标注「证据不足」。
+    </p>
+  </div>
+
+  <section class="bc-card" aria-labelledby="bc-setup-title">
+    <h2 id="bc-setup-title" style="margin:0 0 8px;font-size:1.05rem;">1 · 可录屏演示路径 &amp; 可编辑假设</h2>
+
+    <div class="bc-stepper" role="group" aria-label="三步演示路径切换（保留同一条假设）">
+      <strong style="font-size:0.88rem;color:#0f766e;">三步录屏路径（保留同一条假设）：</strong>
+      <button type="button" class="bc-step-btn" data-demo-step="persistent_original">① 原版（文字不同，导航相同）</button>
+      <button type="button" class="bc-step-btn" data-demo-step="persistent_reset_control">② 汇合重置版（Hall 第 1 行重置）</button>
+      <button type="button" class="bc-step-btn" data-demo-step="branching_outcome_changed">③ 导航改变版（Vault 选项不同）</button>
+    </div>
+
+    <div class="bc-row">
+      <label>全部预设案例
+        <select id="bc-case-select"></select>
+      </label>
+      <span id="bc-case-desc" class="muted" style="font-size:0.85rem;"></span>
+    </div>
+
+    <div class="bc-row">
+      <label>选择点 <select id="bc-choice-select"></select></label>
+      <label>路径 A <select id="bc-opt-a"></select></label>
+      <label>路径 B <select id="bc-opt-b"></select></label>
+      <label>目标变量 $<input id="bc-var-input" size="10" value="trust"></label>
+      <label>查看范围 K（步）<input id="bc-k-input" type="number" min="1" max="50" value="25" style="width:62px;"></label>
+      <label>核查范围
+        <select id="bc-aspect">
+          <option value="variable_condition_option" selected>状态差异、条件文字与导航选项</option>
+          <option value="condition_only">仅汇合后条件读取</option>
+          <option value="variable_only">仅汇合处状态差异</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="bc-hypothesis-box" class="bc-hypothesis"></div>
+    <div id="bc-preview-box" class="bc-preview"></div>
+
+    <div class="bc-row">
+      <button id="bc-run-btn" class="primary" type="button">运行双路径比较</button>
+      <button id="bc-semantic-btn" type="button">可选：运行本地语义对照（Embedding）</button>
+      <span id="bc-status" class="muted" role="status"></span>
+    </div>
+  </section>
+
+  <section class="bc-grid">
+    <div>
+      <section class="bc-card" aria-labelledby="bc-align-title">
+        <h2 id="bc-align-title" style="margin:0 0 8px;font-size:1.05rem;">2 · 分项判定与双路径对齐：选择 → 汇合 → 后续条件</h2>
+        <div id="bc-summary-banner" class="bc-summary-banner"></div>
+        <div id="bc-verdicts" class="bc-verdicts"></div>
+        <div id="bc-align-stages" class="bc-align"></div>
+        <p id="bc-m1-gap-note" class="muted" style="font-size:0.83rem;margin:6px 0 0;"></p>
+      </section>
+
+      <section id="bc-pair-section" class="bc-card">
+        <h2 style="margin:0 0 6px;font-size:1.02rem;">3 · 三版本并排对比（同一条假设）</h2>
+        <table class="bc-pair-table">
+          <thead>
+            <tr>
+              <th>版本</th>
+              <th>汇合后状态差异</th>
+              <th>范围 K 内读取</th>
+              <th>条件文字</th>
+              <th>导航选项</th>
+              <th>覆盖代码行</th>
+            </tr>
+          </thead>
+          <tbody id="bc-pair-tbody"></tbody>
+        </table>
+      </section>
+
+      <section id="bc-semantic-section" class="bc-card" hidden>
+        <h2 style="margin:0 0 6px;font-size:1.02rem;">4 · 可选语义对照（辅助观察）</h2>
+        <div id="bc-semantic-body" style="font-size:0.88rem;"></div>
+      </section>
+    </div>
+
+    <aside class="bc-card bc-inspector" aria-labelledby="bc-ev-title">
+      <h2 id="bc-ev-title" style="margin:0 0 6px;font-size:1.02rem;">Evidence Inspector · 原文与代码行核查</h2>
+      <p id="bc-ev-hint" class="muted" style="font-size:0.84rem;margin:0 0 6px;">点击左侧任意写入、覆盖、条件或结果证据，直达对应段落与高亮行号。</p>
+      <div id="bc-ev-passages" class="bc-row" style="margin-bottom:6px;"></div>
+      <div id="bc-ev-detail"></div>
+    </aside>
+  </section>
+
+  <details id="na-optional-panel" class="bc-card" style="margin-top:14px;">
+    <summary style="cursor:pointer;font-weight:600;font-size:1.02rem;color:#0f766e;">
+      Optional Panel · Narrative-Aspect Comparison (Events vs. Character Relationships — Separate from Verified Structural Analyzer)
+    </summary>
+    <div style="margin-top:10px;">
+      <div class="bc-row">
+        <label>Rendered comparison fixture <select id="na-case-select"></select></label>
+      </div>
+      <div id="na-panel-body"></div>
+    </div>
+  </details>
+</main>
+<script type="module" src="branch-compare-ui.js"></script>
+<script type="module" src="narrative-aspect-ui.js"></script>
+</body>
+</html>

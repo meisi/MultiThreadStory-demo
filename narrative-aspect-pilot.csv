@@ -1,0 +1,11 @@
+id,category,same_navigation,ref_events,llm_events,llm_events_ok,events_spans_exact,ref_rel,llm_rel,llm_rel_ok,rel_spans_exact,raw_cosine,event_sum_cosine,rel_sum_cosine
+"A01_vault_original","vault_event_diff_rel_unclear","true","different","different","true","true","insufficient_evidence","insufficient_evidence","true","true","0.7361","0.7382","missing"
+"A02_vault_merge_reset","merge_reset_erased","true","same","same","true","true","same","same","true","true","1","1","missing"
+"A03_paraphrase_warm","paraphrase_both_same","true","same","same","true","true","same","same","true","true","0.9003","0.9303","0.9554"
+"A04_paraphrase_tense","paraphrase_both_same","true","same","same","true","true","same","insufficient_evidence","false","true","0.9454","0.9631","missing"
+"A05_diff_event_same_rel_warm","diff_event_same_rel","true","different","different","true","true","same","same","true","true","0.8328","0.7674","0.9885"
+"A06_diff_event_same_rel_hostile","diff_event_same_rel","true","different","different","true","true","same","same","true","true","0.822","0.6486","0.9387"
+"A07_same_event_diff_rel_maya","same_event_diff_rel","true","same","same","true","true","different","different","true","true","0.9387","1","0.671"
+"A08_same_event_diff_rel_jonas","same_event_diff_rel","true","same","same","true","true","different","different","true","true","0.8649","0.7685","0.7596"
+"A09_both_diff_sora","both_different","true","different","different","true","true","different","different","true","true","0.8428","0.8371","0.7046"
+"A10_rel_unclear_neutral","rel_unclear","true","same","different","false","true","insufficient_evidence","insufficient_evidence","true","true","0.896","0.8865","missing"

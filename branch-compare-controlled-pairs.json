@@ -1,0 +1,898 @@
+{
+  "script_version": "branch-compare-controlled-pairs-1.0",
+  "experiment_type": "controlled_synthetic_fixture_pairs",
+  "generated_at_utc": "2026-11-25T21:59:27.064Z",
+  "fixed_K": 25,
+  "analyzers": {
+    "v1_1_frozen_copy_sha256": "6127ee447db3fb13f1b15ba4a02f975a397674f62a1699a0a7495b28b02858d7",
+    "v1_2_version": "branch-compare-model-1.2",
+    "v1_2_sha256": "ed3beaa34afd0b625f7d180ea5d17b273e20a712a3895268d22b8c68aa631adc"
+  },
+  "reproduction_commands": [
+    "node --test",
+    "node scripts/run-branch-compare-controlled-pairs.mjs"
+  ],
+  "summary": {
+    "v1_1": {
+      "text": {
+        "reference_positive": {
+          "total": 8,
+          "correct": 4,
+          "opposite": 0,
+          "abstain": 4
+        },
+        "reference_negative": {
+          "total": 6,
+          "correct": 4,
+          "opposite": 0,
+          "abstain": 2
+        },
+        "false_equivalence_despite_runtime_diff": []
+      },
+      "nav": {
+        "reference_positive": {
+          "total": 8,
+          "correct": 4,
+          "opposite": 0,
+          "abstain": 4
+        },
+        "reference_negative": {
+          "total": 6,
+          "correct": 4,
+          "opposite": 0,
+          "abstain": 2
+        },
+        "false_equivalence_despite_runtime_diff": []
+      }
+    },
+    "v1_2": {
+      "text": {
+        "reference_positive": {
+          "total": 8,
+          "correct": 5,
+          "opposite": 0,
+          "abstain": 3
+        },
+        "reference_negative": {
+          "total": 6,
+          "correct": 5,
+          "opposite": 0,
+          "abstain": 1
+        },
+        "false_equivalence_despite_runtime_diff": []
+      },
+      "nav": {
+        "reference_positive": {
+          "total": 8,
+          "correct": 5,
+          "opposite": 0,
+          "abstain": 3
+        },
+        "reference_negative": {
+          "total": 6,
+          "correct": 5,
+          "opposite": 0,
+          "abstain": 1
+        },
+        "false_equivalence_despite_runtime_diff": []
+      }
+    }
+  },
+  "worked_real_positive_example": {
+    "note": "Shareable prose-free structural record from the real IF Archive corpus (original text stays local).",
+    "work_id": "htxgxs184utyqvvn",
+    "choice_id": "htxgxs184utyqvvn::cp_0010",
+    "engine": "SugarCube",
+    "variable": "prewarjames",
+    "differs_at_merge": "confirmed (Branch A sets \"guilty\" at L1, Branch B sets \"relieved\" at L1; merge passage has no overwrite)",
+    "read_after_merge_at_K25": "insufficient_evidence (horizon truncated at K=25; condition read exists beyond bound in character profile passage)"
+  },
+  "cases": [
+    {
+      "id": "P1a_text_diff_same_nav",
+      "pair_id": "P1",
+      "variant": "positive_text_only",
+      "targeted_change": "Baseline: PathA sets $trust=true, PathB sets $trust=false; Vault conditional changes text only.",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@35",
+        "optionIndex": 0,
+        "target": "TrustMaya",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@61",
+        "optionIndex": 1,
+        "target": "KeepKey",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "trust": false
+        },
+        "target_passage": "Vault",
+        "pathA_rendered_text": "Maya unlocks the inner drawer.",
+        "pathB_rendered_text": "You unlock the door alone.",
+        "pathA_links": [],
+        "pathB_links": [],
+        "text_differs": true,
+        "nav_differs": false
+      },
+      "expected_static": {
+        "text": "confirmed",
+        "nav": "refuted"
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "refuted"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nYou meet Maya outside the archive.\n[[Trust Maya->TrustMaya]]\n[[Keep the key->KeepKey]]\n\n:: TrustMaya\n<<set $trust to true>>\nMaya pockets the brass key.\n[[Enter hall->Hall]]\n\n:: KeepKey\n<<set $trust to false>>\nYou keep the brass key.\n[[Enter hall->Hall]]\n\n:: Hall\nThe corridor opens into the hall.\n[[Approach vault->Vault]]\n\n:: Vault\n<<if $trust>>Maya unlocks the inner drawer.<<else>>You unlock the door alone.<</if>>"
+    },
+    {
+      "id": "P1b_merge_reset",
+      "pair_id": "P1",
+      "variant": "control_reset",
+      "targeted_change": "Added <<set $trust to false>> on Hall line 1.",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@35",
+        "optionIndex": 0,
+        "target": "TrustMaya",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@61",
+        "optionIndex": 1,
+        "target": "KeepKey",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "trust": false
+        },
+        "target_passage": "Vault",
+        "pathA_rendered_text": "You unlock the door alone.",
+        "pathB_rendered_text": "You unlock the door alone.",
+        "pathA_links": [],
+        "pathB_links": [],
+        "text_differs": false,
+        "nav_differs": false
+      },
+      "expected_static": {
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nYou meet Maya outside the archive.\n[[Trust Maya->TrustMaya]]\n[[Keep the key->KeepKey]]\n\n:: TrustMaya\n<<set $trust to true>>\nMaya pockets the brass key.\n[[Enter hall->Hall]]\n\n:: KeepKey\n<<set $trust to false>>\nYou keep the brass key.\n[[Enter hall->Hall]]\n\n:: Hall\n<<set $trust to false>>\nThe corridor opens into the hall.\n[[Approach vault->Vault]]\n\n:: Vault\n<<if $trust>>Maya unlocks the inner drawer.<<else>>You unlock the door alone.<</if>>"
+    },
+    {
+      "id": "P2a_nav_diff",
+      "pair_id": "P2",
+      "variant": "positive_nav_and_text",
+      "targeted_change": "Baseline: Vault <<if $trust>> offers different destinations (SharedLedger vs SoloExit).",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@35",
+        "optionIndex": 0,
+        "target": "TrustMaya",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@61",
+        "optionIndex": 1,
+        "target": "KeepKey",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "trust": false
+        },
+        "target_passage": "Vault",
+        "pathA_rendered_text": "Maya opens the ledger. Read Ledger",
+        "pathB_rendered_text": "You step outside. Leave Alone",
+        "pathA_links": [
+          {
+            "label": "Read Ledger",
+            "target": "SharedLedger"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Leave Alone",
+            "target": "SoloExit"
+          }
+        ],
+        "text_differs": true,
+        "nav_differs": true
+      },
+      "expected_static": {
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nYou meet Maya outside the archive.\n[[Trust Maya->TrustMaya]]\n[[Keep the key->KeepKey]]\n\n:: TrustMaya\n<<set $trust to true>>\nMaya pockets the brass key.\n[[Enter hall->Hall]]\n\n:: KeepKey\n<<set $trust to false>>\nYou keep the brass key.\n[[Enter hall->Hall]]\n\n:: Hall\nThe corridor opens into the hall.\n[[Approach vault->Vault]]\n\n:: Vault\n<<if $trust>>Maya opens the ledger. [[Read Ledger->SharedLedger]]<<else>>You step outside. [[Leave Alone->SoloExit]]<</if>>\n\n:: SharedLedger\nYou inspect the hidden entries.\n\n:: SoloExit\nYou walk into the rain."
+    },
+    {
+      "id": "P2b_nav_reset",
+      "pair_id": "P2",
+      "variant": "control_reset",
+      "targeted_change": "Added <<set $trust to false>> on Hall line 1.",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@35",
+        "optionIndex": 0,
+        "target": "TrustMaya",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@61",
+        "optionIndex": 1,
+        "target": "KeepKey",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "trust": false
+        },
+        "target_passage": "Vault",
+        "pathA_rendered_text": "You step outside. Leave Alone",
+        "pathB_rendered_text": "You step outside. Leave Alone",
+        "pathA_links": [
+          {
+            "label": "Leave Alone",
+            "target": "SoloExit"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Leave Alone",
+            "target": "SoloExit"
+          }
+        ],
+        "text_differs": false,
+        "nav_differs": false
+      },
+      "expected_static": {
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nYou meet Maya outside the archive.\n[[Trust Maya->TrustMaya]]\n[[Keep the key->KeepKey]]\n\n:: TrustMaya\n<<set $trust to true>>\nMaya pockets the brass key.\n[[Enter hall->Hall]]\n\n:: KeepKey\n<<set $trust to false>>\nYou keep the brass key.\n[[Enter hall->Hall]]\n\n:: Hall\n<<set $trust to false>>\nThe corridor opens into the hall.\n[[Approach vault->Vault]]\n\n:: Vault\n<<if $trust>>Maya opens the ledger. [[Read Ledger->SharedLedger]]<<else>>You step outside. [[Leave Alone->SoloExit]]<</if>>\n\n:: SharedLedger\nYou inspect the hidden entries.\n\n:: SoloExit\nYou walk into the rain."
+    },
+    {
+      "id": "P3a_link_setter_nav_only",
+      "pair_id": "P3",
+      "variant": "positive_nav_only",
+      "targeted_change": "Baseline: Bullet link-setters set $key=\"brass\" vs \"iron\"; Vault has identical text \"Open door\" but different destinations (EastWing vs WestWing).",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@32",
+        "optionIndex": 0,
+        "target": "Hall",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@79",
+        "optionIndex": 1,
+        "target": "Hall",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "key": "none"
+        },
+        "target_passage": "Vault",
+        "pathA_rendered_text": "Open door",
+        "pathB_rendered_text": "Open door",
+        "pathA_links": [
+          {
+            "label": "Open door",
+            "target": "EastWing"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Open door",
+            "target": "WestWing"
+          }
+        ],
+        "text_differs": false,
+        "nav_differs": true
+      },
+      "expected_static": {
+        "text": "refuted",
+        "nav": "confirmed"
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "confirmed"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "confirmed"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nChoose a tool from the bench.\n* [[Take the brass key|Hall][$key to \"brass\"]]\n* [[Take the iron key|Hall][$key to \"iron\"]]\n\n:: Hall\nYou reach the locked junction.\n[[Try the door->Vault]]\n\n:: Vault\n<<if $key is \"brass\">>[[Open door->EastWing]]<<else>>[[Open door->WestWing]]<</if>>\n\n:: EastWing\nThe east archive opens.\n\n:: WestWing\nThe west cellar opens."
+    },
+    {
+      "id": "P3b_link_setter_same_dest",
+      "pair_id": "P3",
+      "variant": "control_same_dest",
+      "targeted_change": "Changed <<else>> destination from WestWing to EastWing so both branches offer the same link.",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@32",
+        "optionIndex": 0,
+        "target": "Hall",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@79",
+        "optionIndex": 1,
+        "target": "Hall",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "key": "none"
+        },
+        "target_passage": "Vault",
+        "pathA_rendered_text": "Open door",
+        "pathB_rendered_text": "Open door",
+        "pathA_links": [
+          {
+            "label": "Open door",
+            "target": "EastWing"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Open door",
+            "target": "EastWing"
+          }
+        ],
+        "text_differs": false,
+        "nav_differs": false
+      },
+      "expected_static": {
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nChoose a tool from the bench.\n* [[Take the brass key|Hall][$key to \"brass\"]]\n* [[Take the iron key|Hall][$key to \"iron\"]]\n\n:: Hall\nYou reach the locked junction.\n[[Try the door->Vault]]\n\n:: Vault\n<<if $key is \"brass\">>[[Open door->EastWing]]<<else>>[[Open door->EastWing]]<</if>>\n\n:: EastWing\nThe east archive opens."
+    },
+    {
+      "id": "P4a_dup_target_with_setter",
+      "pair_id": "P4",
+      "variant": "positive_bound_setter",
+      "targeted_change": "Two links share target Hub; select index 1 (has [$clue to true]) vs index 2 ([$clue to false]).",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L3@52",
+        "optionIndex": 1,
+        "target": "Hub",
+        "line": 3
+      },
+      "chosen_link_B": {
+        "linkId": "start::L4@94",
+        "optionIndex": 2,
+        "target": "Bypass",
+        "line": 4
+      },
+      "runtime": {
+        "initial_state": {
+          "clue": false
+        },
+        "target_passage": "Check",
+        "pathA_rendered_text": "You spot the forgery. Confront",
+        "pathB_rendered_text": "Nothing stands out. Move on",
+        "pathA_links": [
+          {
+            "label": "Confront",
+            "target": "Confront"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Move on",
+            "target": "MoveOn"
+          }
+        ],
+        "text_differs": true,
+        "nav_differs": true
+      },
+      "expected_static": {
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nYou examine the wax seal.\n* [[Glance around|Hub]]\n* [[Inspect the seal|Hub][$clue to true]]\n* [[Walk past|Bypass][$clue to false]]\n\n:: Hub\n[[Proceed->Check]]\n\n:: Bypass\n[[Proceed->Check]]\n\n:: Check\n<<if $clue is true>>You spot the forgery. [[Confront->Confront]]<<else>>Nothing stands out. [[Move on->MoveOn]]<</if>>\n\n:: Confront\nThe clerk falters.\n\n:: MoveOn\nYou exit quietly."
+    },
+    {
+      "id": "P4b_dup_target_no_setter",
+      "pair_id": "P4",
+      "variant": "control_no_setter_instance",
+      "targeted_change": "Changed selected option A from index 1 (setter) to index 0 (no setter, inherits initial $clue=false).",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@28",
+        "optionIndex": 0,
+        "target": "Hub",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L4@94",
+        "optionIndex": 2,
+        "target": "Bypass",
+        "line": 4
+      },
+      "runtime": {
+        "initial_state": {
+          "clue": false
+        },
+        "target_passage": "Check",
+        "pathA_rendered_text": "Nothing stands out. Move on",
+        "pathB_rendered_text": "Nothing stands out. Move on",
+        "pathA_links": [
+          {
+            "label": "Move on",
+            "target": "MoveOn"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Move on",
+            "target": "MoveOn"
+          }
+        ],
+        "text_differs": false,
+        "nav_differs": false
+      },
+      "expected_static": {
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nYou examine the wax seal.\n* [[Glance around|Hub]]\n* [[Inspect the seal|Hub][$clue to true]]\n* [[Walk past|Bypass][$clue to false]]\n\n:: Hub\n[[Proceed->Check]]\n\n:: Bypass\n[[Proceed->Check]]\n\n:: Check\n<<if $clue is true>>You spot the forgery. [[Confront->Confront]]<<else>>Nothing stands out. [[Move on->MoveOn]]<</if>>\n\n:: Confront\nThe clerk falters.\n\n:: MoveOn\nYou exit quietly."
+    },
+    {
+      "id": "P5a_shared_unknown_equiv",
+      "pair_id": "P5",
+      "variant": "control_shared_unknown",
+      "targeted_change": "Baseline: neither PathA nor PathB writes $badge; both carry the same unknown initial value into Checkpoint.",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@28",
+        "optionIndex": 0,
+        "target": "PathA",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@55",
+        "optionIndex": 1,
+        "target": "PathB",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "badge": false
+        },
+        "target_passage": "Checkpoint",
+        "pathA_rendered_text": "Guard stops you. Wait in lobby",
+        "pathB_rendered_text": "Guard stops you. Wait in lobby",
+        "pathA_links": [
+          {
+            "label": "Wait in lobby",
+            "target": "Lobby"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Wait in lobby",
+            "target": "Lobby"
+          }
+        ],
+        "text_differs": false,
+        "nav_differs": false
+      },
+      "expected_static": {
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_1": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "refuted",
+        "read_after_merge": "confirmed",
+        "text": "refuted",
+        "nav": "refuted"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nYou approach the east wing.\n[[Take the stairs->PathA]]\n[[Take the lift->PathB]]\n\n:: PathA\nYour footsteps echo on stone.\n[[Arrive at gate->Gate]]\n\n:: PathB\nThe brass cage hums upward.\n[[Arrive at gate->Gate]]\n\n:: Gate\nA guard checks credentials.\n[[Step forward->Checkpoint]]\n\n:: Checkpoint\n<<if $badge is true>>Guard salutes. [[Enter VIP->VIP]]<<else>>Guard stops you. [[Wait in lobby->Lobby]]<</if>>\n\n:: VIP\nPrivate gallery.\n\n:: Lobby\nWaiting bench."
+    },
+    {
+      "id": "P5b_one_sided_write_breaks_equiv",
+      "pair_id": "P5",
+      "variant": "positive_one_sided_write",
+      "targeted_change": "Added <<set $badge to true>> on PathA only (creates runtime difference from initial $badge=false; static must abstain, NOT claim equivalence).",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@28",
+        "optionIndex": 0,
+        "target": "PathA",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@55",
+        "optionIndex": 1,
+        "target": "PathB",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "badge": false
+        },
+        "target_passage": "Checkpoint",
+        "pathA_rendered_text": "Guard salutes. Enter VIP",
+        "pathB_rendered_text": "Guard stops you. Wait in lobby",
+        "pathA_links": [
+          {
+            "label": "Enter VIP",
+            "target": "VIP"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Wait in lobby",
+            "target": "Lobby"
+          }
+        ],
+        "text_differs": true,
+        "nav_differs": true
+      },
+      "expected_static": {
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_1": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "insufficient_evidence",
+        "read_after_merge": "confirmed",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nYou approach the east wing.\n[[Take the stairs->PathA]]\n[[Take the lift->PathB]]\n\n:: PathA\n<<set $badge to true>>\nYou pick up a fallen pass on the stairs.\n[[Arrive at gate->Gate]]\n\n:: PathB\nThe brass cage hums upward.\n[[Arrive at gate->Gate]]\n\n:: Gate\nA guard checks credentials.\n[[Step forward->Checkpoint]]\n\n:: Checkpoint\n<<if $badge is true>>Guard salutes. [[Enter VIP->VIP]]<<else>>Guard stops you. [[Wait in lobby->Lobby]]<</if>>\n\n:: VIP\nPrivate gallery.\n\n:: Lobby\nWaiting bench."
+    },
+    {
+      "id": "P6a_include_read",
+      "pair_id": "P6",
+      "variant": "positive_include",
+      "targeted_change": "Baseline: Hall uses supported <<include \"Verdict\">> containing <<if $pass>>.",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@34",
+        "optionIndex": 0,
+        "target": "PathA",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@68",
+        "optionIndex": 1,
+        "target": "PathB",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "pass": false
+        },
+        "target_passage": "Hall",
+        "pathA_rendered_text": "Approved. Proceed",
+        "pathB_rendered_text": "Denied. Turn back",
+        "pathA_links": [
+          {
+            "label": "Proceed",
+            "target": "Inside"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Turn back",
+            "target": "Outside"
+          }
+        ],
+        "text_differs": true,
+        "nav_differs": true
+      },
+      "expected_static": {
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nThe registrar checks your papers.\n[[Present stamped permit->PathA]]\n[[Present blank slip->PathB]]\n\n:: PathA\n<<set $pass to true>>\nThe stamp gleams in the lamplight.\n[[Walk to hall->Hall]]\n\n:: PathB\n<<set $pass to false>>\nThe paper is unsigned.\n[[Walk to hall->Hall]]\n\n:: Hall\n<<include \"Verdict\">>\n\n:: Verdict\n<<if $pass>>Approved. [[Proceed->Inside]]<<else>>Denied. [[Turn back->Outside]]<</if>>\n\n:: Inside\nInner stacks.\n\n:: Outside\nCourtyard."
+    },
+    {
+      "id": "P6b_unsupported_macro_abstain",
+      "pair_id": "P6",
+      "variant": "abstain_unmodeled_macro",
+      "targeted_change": "Replaced <<include \"Verdict\">> with unmodeled custom widget <<audit_gate>> (runtime still branches on $pass; static must abstain).",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@34",
+        "optionIndex": 0,
+        "target": "PathA",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@68",
+        "optionIndex": 1,
+        "target": "PathB",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "pass": false
+        },
+        "target_passage": "Hall",
+        "pathA_rendered_text": "Approved. Proceed",
+        "pathB_rendered_text": "Denied. Turn back",
+        "pathA_links": [
+          {
+            "label": "Proceed",
+            "target": "Inside"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Turn back",
+            "target": "Outside"
+          }
+        ],
+        "text_differs": true,
+        "nav_differs": true
+      },
+      "expected_static": {
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "insufficient_evidence",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "insufficient_evidence",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nThe registrar checks your papers.\n[[Present stamped permit->PathA]]\n[[Present blank slip->PathB]]\n\n:: PathA\n<<set $pass to true>>\nThe stamp gleams in the lamplight.\n[[Walk to hall->Hall]]\n\n:: PathB\n<<set $pass to false>>\nThe paper is unsigned.\n[[Walk to hall->Hall]]\n\n:: Hall\n<<audit_gate>>\n\n:: Inside\nInner stacks.\n\n:: Outside\nCourtyard."
+    },
+    {
+      "id": "P7a_within_K25",
+      "pair_id": "P7",
+      "variant": "positive_within_bound",
+      "targeted_change": "Baseline: Vault is 2 steps after merge Hall (within K=25).",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@21",
+        "optionIndex": 0,
+        "target": "PathA",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@46",
+        "optionIndex": 1,
+        "target": "PathB",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "seal": false
+        },
+        "target_passage": "Vault",
+        "pathA_rendered_text": "Seal intact. Open",
+        "pathB_rendered_text": "Seal broken. Flee",
+        "pathA_links": [
+          {
+            "label": "Open",
+            "target": "Open"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Flee",
+            "target": "Flee"
+          }
+        ],
+        "text_differs": true,
+        "nav_differs": true
+      },
+      "expected_static": {
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "confirmed",
+        "text": "confirmed",
+        "nav": "confirmed"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nInspect the lockbox.\n[[Preserve seal->PathA]]\n[[Break seal->PathB]]\n\n:: PathA\n<<set $seal to true>>\nThe wax remains whole.\n[[Enter hall->Hall]]\n\n:: PathB\n<<set $seal to false>>\nThe wax cracks open.\n[[Enter hall->Hall]]\n\n:: Hall\n[[Step forward->Step1]]\n\n:: Step1\n[[Reach vault->Vault]]\n\n:: Vault\n<<if $seal>>Seal intact. [[Open->Open]]<<else>>Seal broken. [[Flee->Flee]]<</if>>\n\n:: Open\nArchive opened.\n\n:: Flee\nYou escape."
+    },
+    {
+      "id": "P7b_beyond_K25",
+      "pair_id": "P7",
+      "variant": "abstain_beyond_bound",
+      "targeted_change": "Extended corridor to 26 intermediate passages so Vault is at distance 27 > K=25 (runtime still differs; static at K=25 must abstain).",
+      "max_steps_K": 25,
+      "chosen_link_A": {
+        "linkId": "start::L2@21",
+        "optionIndex": 0,
+        "target": "PathA",
+        "line": 2
+      },
+      "chosen_link_B": {
+        "linkId": "start::L3@46",
+        "optionIndex": 1,
+        "target": "PathB",
+        "line": 3
+      },
+      "runtime": {
+        "initial_state": {
+          "seal": false
+        },
+        "target_passage": "Vault",
+        "pathA_rendered_text": "Seal intact. Open",
+        "pathB_rendered_text": "Seal broken. Flee",
+        "pathA_links": [
+          {
+            "label": "Open",
+            "target": "Open"
+          }
+        ],
+        "pathB_links": [
+          {
+            "label": "Flee",
+            "target": "Flee"
+          }
+        ],
+        "text_differs": true,
+        "nav_differs": true
+      },
+      "expected_static": {
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_1": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "insufficient_evidence",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2": {
+        "differs_at_merge": "confirmed",
+        "read_after_merge": "insufficient_evidence",
+        "text": "insufficient_evidence",
+        "nav": "insufficient_evidence"
+      },
+      "v1_2_matches_expected_static": true,
+      "fixture_source": ":: Start [start]\nInspect the lockbox.\n[[Preserve seal->PathA]]\n[[Break seal->PathB]]\n\n:: PathA\n<<set $seal to true>>\nThe wax remains whole.\n[[Enter hall->Hall]]\n\n:: PathB\n<<set $seal to false>>\nThe wax cracks open.\n[[Enter hall->Hall]]\n\n:: Hall\n[[Step forward->Step1]]\n\n:: Step1\nCorridor segment 1.\n[[Continue->Step2]]\n\n:: Step2\nCorridor segment 2.\n[[Continue->Step3]]\n\n:: Step3\nCorridor segment 3.\n[[Continue->Step4]]\n\n:: Step4\nCorridor segment 4.\n[[Continue->Step5]]\n\n:: Step5\nCorridor segment 5.\n[[Continue->Step6]]\n\n:: Step6\nCorridor segment 6.\n[[Continue->Step7]]\n\n:: Step7\nCorridor segment 7.\n[[Continue->Step8]]\n\n:: Step8\nCorridor segment 8.\n[[Continue->Step9]]\n\n:: Step9\nCorridor segment 9.\n[[Continue->Step10]]\n\n:: Step10\nCorridor segment 10.\n[[Continue->Step11]]\n\n:: Step11\nCorridor segment 11.\n[[Continue->Step12]]\n\n:: Step12\nCorridor segment 12.\n[[Continue->Step13]]\n\n:: Step13\nCorridor segment 13.\n[[Continue->Step14]]\n\n:: Step14\nCorridor segment 14.\n[[Continue->Step15]]\n\n:: Step15\nCorridor segment 15.\n[[Continue->Step16]]\n\n:: Step16\nCorridor segment 16.\n[[Continue->Step17]]\n\n:: Step17\nCorridor segment 17.\n[[Continue->Step18]]\n\n:: Step18\nCorridor segment 18.\n[[Continue->Step19]]\n\n:: Step19\nCorridor segment 19.\n[[Continue->Step20]]\n\n:: Step20\nCorridor segment 20.\n[[Continue->Step21]]\n\n:: Step21\nCorridor segment 21.\n[[Continue->Step22]]\n\n:: Step22\nCorridor segment 22.\n[[Continue->Step23]]\n\n:: Step23\nCorridor segment 23.\n[[Continue->Step24]]\n\n:: Step24\nCorridor segment 24.\n[[Continue->Step25]]\n\n:: Step25\nCorridor segment 25.\n[[Continue->Step26]]\n\n:: Step26\nCorridor segment 26.\n[[Continue->Vault]]\n\n:: Vault\n<<if $seal>>Seal intact. [[Open->Open]]<<else>>Seal broken. [[Flee->Flee]]<</if>>\n\n:: Open\nArchive opened.\n\n:: Flee\nYou escape."
+    }
+  ]
+}
